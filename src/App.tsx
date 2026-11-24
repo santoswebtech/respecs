@@ -1,0 +1,231 @@
+import React, { useState } from 'react';
+import { Header, NavSelection } from './components/Header';
+import { EconomicTicker } from './components/EconomicTicker';
+import { LiveNewsTicker } from './components/LiveNewsTicker';
+import { HomeSummaryView } from './components/views/HomeSummaryView';
+import { MarketLowDownView } from './components/views/MarketLowDownView';
+import { HousingInventoryView } from './components/views/HousingInventoryView';
+import { FinancingOptionsView } from './components/views/FinancingOptionsView';
+import { CalculatorsView } from './components/views/CalculatorsView';
+import { LearnView } from './components/views/LearnView';
+import { LOCATIONS } from './data/marketsData';
+import { useLiveMarketData } from './hooks/useLiveMarketData';
+import {
+  CalculatorsTab,
+  FinancingOptionsTab,
+  HousingInventoryTab,
+  LearnTab,
+  LocationData,
+  MarketLowDownTab,
+  PrimaryNavSection,
+} from './types';
+
+export default function App() {
+  const [selectedLocationId, setSelectedLocationId] = useState<string>('las-vegas-nv');
+  const [activeSection, setActiveSection] = useState<PrimaryNavSection>('home');
+
+  // Sub-tab state per primary navigation menu
+  const [marketTab, setMarketTab] = useState<MarketLowDownTab>('capital_markets');
+  const [inventoryTab, setInventoryTab] = useState<HousingInventoryTab>('supply');
+  const [financingTab, setFinancingTab] = useState<FinancingOptionsTab>('loan_programs');
+  const [calculatorsTab, setCalculatorsTab] = useState<CalculatorsTab>('rent_vs_own');
+  const [learnTab, setLearnTab] = useState<LearnTab>('definitions');
+
+  const market = useLiveMarketData();
+
+  const currentLocation: LocationData =
+    LOCATIONS.find((loc) => loc.id === selectedLocationId) || LOCATIONS[0];
+
+  const activeSubTab =
+    activeSection === 'market_low_down'
+      ? marketTab
+      : activeSection === 'housing_inventory'
+      ? inventoryTab
+      : activeSection === 'financing_options'
+      ? financingTab
+      : activeSection === 'calculators'
+      ? calculatorsTab
+      : activeSection === 'learn'
+      ? learnTab
+      : '';
+
+  const handleNavigate = ({ section, subTab }: NavSelection) => {
+    setActiveSection(section);
+
+    if (section === 'market_low_down' && subTab) {
+      setMarketTab(subTab as MarketLowDownTab);
+    } else if (section === 'housing_inventory' && subTab) {
+      setInventoryTab(subTab as HousingInventoryTab);
+    } else if (section === 'financing_options' && subTab) {
+      setFinancingTab(subTab as FinancingOptionsTab);
+    } else if (section === 'calculators' && subTab) {
+      setCalculatorsTab(subTab as CalculatorsTab);
+    } else if (section === 'learn' && subTab) {
+      setLearnTab(subTab as LearnTab);
+    }
+
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+      {/* 1. Top Navigation Menu Bar with Hover/Click Submenus */}
+      <Header
+        activeSection={activeSection}
+        activeSubTab={activeSubTab}
+        onNavigate={handleNavigate}
+      />
+
+      {/* 2. Live Market Ticker Bar */}
+      <EconomicTicker
+        indicators={market.indicators}
+        sources={market.sources}
+        lastUpdated={market.lastUpdated}
+        isLoading={market.isLoading}
+        isRefreshing={market.isRefreshing}
+        onRefreshNow={market.refreshNow}
+        onSelectMarketTab={(tab) =>
+          handleNavigate({ section: 'market_low_down', subTab: tab })
+        }
+        onOpenDefinitions={() =>
+          handleNavigate({ section: 'learn', subTab: 'definitions' })
+        }
+      />
+
+      {/* 3. Live News Ticker Bar */}
+      <LiveNewsTicker
+        newsFeed={market.newsFeed}
+        isLive={market.sources.news?.status === 'live'}
+      />
+
+      {/* 4. Dynamic View Content Based on Selected Navigation Menu */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        {market.errorMessage && (
+          <div className="px-4 py-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-200">
+            <span>
+              Live market feed temporarily unavailable ({market.errorMessage}). Displaying
+              baseline reference values.
+            </span>
+            <button
+              type="button"
+              onClick={market.refreshNow}
+              className="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 rounded font-semibold text-amber-100 whitespace-nowrap cursor-pointer"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        {activeSection === 'home' && (
+          <HomeSummaryView
+            market={market}
+            locations={LOCATIONS}
+            currentLocation={currentLocation}
+            selectedLocationId={selectedLocationId}
+            onSelectLocation={setSelectedLocationId}
+            onNavigateMarketLowDown={(tab) =>
+              handleNavigate({ section: 'market_low_down', subTab: tab })
+            }
+            onNavigateHousingInventory={(tab) =>
+              handleNavigate({ section: 'housing_inventory', subTab: tab })
+            }
+          />
+        )}
+
+        {activeSection === 'market_low_down' && (
+          <MarketLowDownView
+            activeTab={marketTab}
+            onChangeTab={setMarketTab}
+            market={market}
+          />
+        )}
+
+        {activeSection === 'housing_inventory' && (
+          <HousingInventoryView
+            activeTab={inventoryTab}
+            onChangeTab={setInventoryTab}
+            locations={LOCATIONS}
+            currentLocation={currentLocation}
+            selectedLocationId={selectedLocationId}
+            onSelectLocation={setSelectedLocationId}
+          />
+        )}
+
+        {activeSection === 'financing_options' && (
+          <FinancingOptionsView
+            activeTab={financingTab}
+            onChangeTab={setFinancingTab}
+            locations={LOCATIONS}
+            currentLocation={currentLocation}
+            selectedLocationId={selectedLocationId}
+            onSelectLocation={setSelectedLocationId}
+            onOpenCalculator={(calcTab) =>
+              handleNavigate({ section: 'calculators', subTab: calcTab })
+            }
+          />
+        )}
+
+        {activeSection === 'calculators' && (
+          <CalculatorsView
+            activeTab={calculatorsTab}
+            onChangeTab={setCalculatorsTab}
+            locations={LOCATIONS}
+            currentLocation={currentLocation}
+            selectedLocationId={selectedLocationId}
+            onSelectLocation={setSelectedLocationId}
+            live30YearRate={market.current30YearRate}
+          />
+        )}
+
+        {activeSection === 'learn' && (
+          <LearnView activeTab={learnTab} onChangeTab={setLearnTab} />
+        )}
+      </main>
+
+      {/* Clean Minimal Footer */}
+      <footer className="mt-12 border-t border-slate-800/80 bg-slate-950/80 py-7 text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-slate-300">RealtySpecs</span>
+            <span>·</span>
+            <span>Real Estate & Mortgage Market Intelligence Platform</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 text-[11px]">
+            <button
+              type="button"
+              onClick={() =>
+                handleNavigate({ section: 'market_low_down', subTab: 'capital_markets' })
+              }
+              className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+            >
+              Market Low Down
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() =>
+                handleNavigate({ section: 'calculators', subTab: 'side_by_side' })
+              }
+              className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+            >
+              Payment Calculators
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() =>
+                handleNavigate({ section: 'learn', subTab: 'definitions' })
+              }
+              className="text-cyan-400 hover:underline cursor-pointer"
+            >
+              Definitions & Formulas
+            </button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

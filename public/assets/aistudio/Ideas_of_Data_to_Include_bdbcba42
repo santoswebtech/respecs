@@ -1,0 +1,77 @@
+﻿Ideas of Data to Include
+1. Local active inventory
+2. Mortgage payment scenarios
+   1. What buying down the rate can look like
+   2. FHA vs Conventional
+      1. DTI limits
+      2. LTV limits
+      3. FHA MI and Conv MI (would have to average the cons. FHA is consistent)
+   3. Rent vs Own
+3. Financing options they may not know exist. Maybe just listing programs and listing what they mean.
+   1. ITIN
+   2. FHA vs CONV
+   3. DPA
+   4. NON-QM- 12 month bank statement programs and DSCR
+   5. Condos and what investors look for
+4. Economic news that will affect the Real Estate Market
+   1. Inflation
+   2. FED Announcements
+      1. Calendar of when, what is anticipated and how it could effect
+   3. Current 30-year and 15-year fixed mortgage averages.
+   4. The 10-year Treasury yield and its daily movement
+   5. Cost of oil, unemployment rate, GDP, etc.  (those might be a bit too much, but they do impact real estate)
+   6. Mortgage-backed securities (MBS) market movements.
+   7. Why rates moved today and what could move them next.
+Mortgage products would be something static. We can just enter that and update as needed
+Mortgage payment scenarios would be a calculator 
+Rent vs Own would also be a calculation based on average rent in the market, they would input loan amount, interest rate, term then show savings for 1 year, 5 years, 10 years.
+All economic data would need a live feed. The chart on the front page of Housingwire is a good set up, but maybe clean it up so it looks more approachable, then if they hover over a certain number we can add why it matters or what it means. Just a thought. 
+
+
+
+
+
+
+1. Current 30 year fixed rate
+2. Mortgage bond yields
+3. Stock yields
+4. 10 year treasury
+5. 5 year treasury
+
+
+
+
+
+
+
+
+
+
+
+
+Definitions
+
+
+* DTI- debt to income ratio
+* FHA- government backed loans
+* CONV- Conventional loans. These are loans generally sold to Fannie Mae or Freddie Mac. Considered kinda like a normal loan.
+* DPA- Down Payment Assistance programs, created by states, counties, credit unions,  based on geography or sometimes for like Native Americans
+* NON-QM- non-qualifying mortgage- it does not follow Fannie or Freddie guides. Most of the time it is for a person who owns a business, calculating income just on bank statements or rental income. Those can be considered higher risk and are created by banks. 
+* DSCR- debt service coverage ratio- for investors so they can qualify just on rental income
+* ITIN- individual tax identification number- people in this country who do not qualify for a social security number use this in place so they can pay taxes
+* MI- mortgage insurance- any loan with an 81% LTV is required to have mortgage insurance. It is basically an insurance for the investor they charge because they think you are a higher risk. It is automatically canceled when you get to 78% LTV
+* MIP- FHA has MI as well but it is a standard 1.75% added to the loan amount, and yearly 0.55%. Divide that by 12 months and you get the monthly payment. This is on for the life of the loan. 
+
+
+
+
+
+
+FUTURE ADDITIONS
+1. Housing trends by market
+2. CRM for LO to Realtor and Realtor to Customer
+   1. Pull in contacts from phone and be able to do a data dump
+3. What do we call it
+   1. Color scheme
+   2. Logo
+4.

@@ -1,0 +1,6 @@
+{
+  "name": "RealtySpecs",
+  "description": "Location-based residential real estate market trends, interactive mortgage payment scenario simulators, bond yields, and financing intelligence dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
