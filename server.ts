@@ -1057,7 +1057,7 @@ async function buildLiveMarketData(): Promise<MarketDataPayload> {
   };
 }
 
-async function startServer() {
+export function createMarketDataApp() {
   const app = express();
   app.disable('x-powered-by');
 
@@ -1086,6 +1086,12 @@ async function startServer() {
     }
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createMarketDataApp();
+
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -1106,4 +1112,9 @@ async function startServer() {
   });
 }
 
-startServer();
+if (
+  typeof process.argv[1] === 'string' &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  void startServer();
+}
