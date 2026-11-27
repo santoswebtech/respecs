@@ -36,14 +36,22 @@ export const CalculatorsView: React.FC<Props> = ({
   live30YearRate,
 }) => {
   const [homePrice, setHomePrice] = useState<number>(currentLocation.medianListingPrice);
-  const [monthlyRent, setMonthlyRent] = useState<number>(currentLocation.averageRent);
+  const [monthlyRent, setMonthlyRent] = useState<number>(
+    currentLocation.medianGrossRent ?? currentLocation.averageRent
+  );
   const [noteRate, setNoteRate] = useState<number>(Number(live30YearRate.toFixed(2)));
   const [creditScore, setCreditScore] = useState<number>(700);
   const [downPct, setDownPct] = useState<number>(5);
-  const [appreciationPct, setAppreciationPct] = useState<number>(3.5);
-  const [rentInflationPct, setRentInflationPct] = useState<number>(3.5);
+  const [appreciationPct, setAppreciationPct] = useState<number>(
+    currentLocation.appreciationAssumption ?? 3.5
+  );
+  const [rentInflationPct, setRentInflationPct] = useState<number>(
+    currentLocation.rentInflationAssumption ?? 3.5
+  );
   const [hoaMonthly, setHoaMonthly] = useState<number>(85);
-  const [taxRatePct, setTaxRatePct] = useState<number>(1.15);
+  const [taxRatePct, setTaxRatePct] = useState<number>(
+    currentLocation.propertyTaxRate ?? 1.15
+  );
   const [insuranceAnnual, setInsuranceAnnual] = useState<number>(1500);
   const [selectedLoanType, setSelectedLoanType] = useState<'conventional' | 'fha' | 'va'>(
     'conventional'
@@ -52,7 +60,10 @@ export const CalculatorsView: React.FC<Props> = ({
 
   useEffect(() => {
     setHomePrice(currentLocation.medianListingPrice);
-    setMonthlyRent(currentLocation.averageRent);
+    setMonthlyRent(currentLocation.medianGrossRent ?? currentLocation.averageRent);
+    setAppreciationPct(currentLocation.appreciationAssumption ?? 3.5);
+    setRentInflationPct(currentLocation.rentInflationAssumption ?? 3.5);
+    setTaxRatePct(currentLocation.propertyTaxRate ?? 1.15);
   }, [currentLocation]);
 
   useEffect(() => {
@@ -304,6 +315,16 @@ export const CalculatorsView: React.FC<Props> = ({
             </div>
           </div>
 
+          {currentLocation.calculatorAssumptionsProvider && (
+            <div className="px-5 pb-5 -mt-4 text-[10px] text-slate-500 font-mono">
+              Live defaults: {currentLocation.calculatorAssumptionsProvider}
+              {currentLocation.calculatorAssumptionsAsOf
+                ? ` · ${currentLocation.calculatorAssumptionsAsOf}`
+                : ''}
+              . You can override every value below.
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono tabular-nums">
             <div className="p-5 bg-slate-900/80 border border-slate-800 rounded-2xl">
               <span className="text-xs font-sans text-slate-400 block mb-1">Year 1 Home Equity</span>
@@ -382,7 +403,12 @@ export const CalculatorsView: React.FC<Props> = ({
 
             <div className="grid grid-cols-3 gap-3 text-xs">
               <div>
-                <label className="text-slate-400 block mb-1">Property Tax %</label>
+                <label className="text-slate-400 block mb-1">
+                  Property Tax %
+                  {currentLocation.propertyTaxRate !== undefined
+                    ? ` · Census ACS ${currentLocation.demographicsAsOf ?? ''}`
+                    : ' · Reference'}
+                </label>
                 <input
                   type="number"
                   step="0.05"
@@ -412,6 +438,10 @@ export const CalculatorsView: React.FC<Props> = ({
                 />
               </div>
             </div>
+            <p className="text-[10px] text-slate-500">
+              Property tax, insurance, and HOA are reference assumptions until a verified
+              property-level source is connected.
+            </p>
 
             {selectedLoanType === 'va' && (
               <label className="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">

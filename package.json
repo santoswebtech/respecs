@@ -9,7 +9,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "node -e \"import('node:fs').then(({ rmSync }) => { rmSync('dist', { recursive: true, force: true }); rmSync('server.js', { force: true }); })\"",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "ingest:official-data": "tsx scripts/official-data-refresh.ts",
+    "validate:official-data": "tsx scripts/validate-official-data.ts",
+    "validate:data": "tsx scripts/validate-static-data.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

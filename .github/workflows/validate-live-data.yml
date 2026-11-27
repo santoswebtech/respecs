@@ -1,0 +1,45 @@
+name: Refresh and validate official data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  refresh-and-validate:
+    runs-on: ubuntu-latest
+    env:
+      CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Refresh official data
+        run: npm run ingest:official-data
+
+      - name: Validate official data
+        run: npm run validate:official-data
+
+      - name: Validate curated static data
+        run: npm run validate:data
+
+      - name: Build app
+        run: npm run build
+
+      - name: Upload official data snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-data-snapshot
+          path: src/data/official-data-snapshot.json

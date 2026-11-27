@@ -95,6 +95,9 @@ export const HomeSummaryView: React.FC<Props> = ({
   const spreadBps = Math.round(
     (market.current30YearRate - market.current10YearTreasury) * 100
   );
+  const rentValue = currentLocation.medianGrossRent ?? currentLocation.averageRent;
+  const rentLabel =
+    currentLocation.medianGrossRent !== undefined ? 'MEDIAN GROSS RENT' : 'REFERENCE RENT';
 
   const handleHeroCardClick = (metricId: HomeHeroMetricId) => {
     if (selectedMetric === metricId) {
@@ -592,6 +595,15 @@ export const HomeSummaryView: React.FC<Props> = ({
                 <span className="text-slate-400">{currentLocation.region}</span>
                 <span className="text-slate-600">·</span>
                 <span className="text-amber-300 font-mono">{currentLocation.marketType}</span>
+                {currentLocation.demographicsAsOf && (
+                  <>
+                    <span className="text-slate-600">·</span>
+                    <span className="text-emerald-400 font-mono">
+                      {currentLocation.demographicsProvider ?? 'Census ACS'} (
+                      {currentLocation.demographicsAsOf})
+                    </span>
+                  </>
+                )}
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-white">
                 {currentLocation.name}, {currentLocation.state}
@@ -599,6 +611,13 @@ export const HomeSummaryView: React.FC<Props> = ({
               <p className="text-xs text-slate-400 max-w-3xl leading-relaxed">
                 {currentLocation.tagline}
               </p>
+              {market.sources.census.status !== 'live' && (
+                <p className="text-xs text-amber-300">
+                  Census rent and income estimates unavailable (
+                  {market.sources.census.message ?? 'showing reference values'}); displaying
+                  reference data.
+                </p>
+              )}
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 shrink-0">
@@ -680,10 +699,16 @@ export const HomeSummaryView: React.FC<Props> = ({
               onClick={() => onNavigateHousingInventory('local_market')}
               className="text-left p-3 bg-slate-950/70 hover:bg-slate-950 border border-slate-800/80 rounded-xl transition-colors cursor-pointer"
             >
-              <span className="text-slate-500 block text-[10px]">AVG LOCAL RENT</span>
+              <span className="text-slate-500 block text-[10px]">{rentLabel}</span>
               <span className="font-bold text-emerald-400 text-sm">
-                ${currentLocation.averageRent.toLocaleString()}/mo
+                ${rentValue.toLocaleString()}/mo
               </span>
+              {currentLocation.medianGrossRentYoY !== undefined && (
+                <span className="text-[10px] text-slate-400 block">
+                  {currentLocation.medianGrossRentYoY > 0 ? '+' : ''}
+                  {currentLocation.medianGrossRentYoY}% YoY
+                </span>
+              )}
             </button>
           </div>
 

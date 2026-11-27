@@ -31,19 +31,39 @@ export const HousingInventoryView: React.FC<Props> = ({
   const priceToIncome = (
     currentLocation.medianListingPrice / currentLocation.medianHouseholdIncome
   ).toFixed(1);
+  const rentValue = currentLocation.medianGrossRent ?? currentLocation.averageRent;
+  const rentLabel =
+    currentLocation.medianGrossRent !== undefined ? 'Median Gross Rent' : 'Reference Rent';
 
   return (
     <div className="space-y-6">
       {/* View Header + Metro Switcher + Submenu Tabs */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-slate-800 pb-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-cyan-400 font-semibold">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-cyan-400 font-semibold">
             <MapPin className="w-3.5 h-3.5" />
             <span>Housing Inventory</span>
             <span className="text-slate-600">·</span>
             <span className="text-slate-400">
               {currentLocation.name}, {currentLocation.state}
             </span>
+            {currentLocation.isLive && currentLocation.liveAsOf && (
+              <>
+                <span className="text-slate-600">·</span>
+                <span className="text-emerald-400 font-mono">
+                  Realtor.com ({currentLocation.liveAsOf})
+                </span>
+              </>
+            )}
+            {currentLocation.demographicsAsOf && (
+              <>
+                <span className="text-slate-600">·</span>
+                <span className="text-emerald-400 font-mono">
+                  {currentLocation.demographicsProvider ?? 'Census ACS'} (
+                  {currentLocation.demographicsAsOf})
+                </span>
+              </>
+            )}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
             {currentLocation.name} Supply, Value & Velocity
@@ -129,7 +149,7 @@ export const HousingInventoryView: React.FC<Props> = ({
           <div className="p-5 bg-slate-900/80 border border-slate-800 rounded-2xl">
             <InteractiveChart
               data={currentLocation.historicalInventory}
-              title={`12-Month Active Inventory & Pending Sales (${currentLocation.name})`}
+              title={`${currentLocation.historicalInventory.length}-Month Active Inventory & Pending Sales (${currentLocation.name})`}
               primaryLabel="Active Inventory"
               secondaryLabel="Pending Sales"
               color="cyan"
@@ -195,7 +215,11 @@ export const HousingInventoryView: React.FC<Props> = ({
                 {priceToIncome}x
               </div>
               <span className="text-xs text-slate-400">
-                Median HH Income: ${currentLocation.medianHouseholdIncome.toLocaleString()}
+                Median HH Income
+                {currentLocation.demographicsAsOf
+                  ? ` · Census ACS ${currentLocation.demographicsAsOf}`
+                  : ' · Reference'}
+                : ${currentLocation.medianHouseholdIncome.toLocaleString()}
               </span>
             </div>
           </div>
@@ -203,7 +227,7 @@ export const HousingInventoryView: React.FC<Props> = ({
           <div className="p-5 bg-slate-900/80 border border-slate-800 rounded-2xl">
             <InteractiveChart
               data={currentLocation.historicalPrices}
-              title={`12-Month Median Listing Price Trend (${currentLocation.name})`}
+              title={`${currentLocation.historicalPrices.length}-Month Median Listing Price Trend (${currentLocation.name})`}
               primaryLabel="Median Price"
               unitPrefix="$"
               color="emerald"
@@ -217,7 +241,7 @@ export const HousingInventoryView: React.FC<Props> = ({
               <span>Valuation & Negotiation Power</span>
             </div>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              With homes closing at {currentLocation.listToSaleRatio}% of asking price and average local rents at ${currentLocation.averageRent.toLocaleString()}/mo, buyers can benchmark seller concessions against monthly payment relief.
+              With homes closing at {currentLocation.listToSaleRatio}% of asking price and the {rentLabel.toLowerCase()} at ${rentValue.toLocaleString()}/mo, buyers can benchmark seller concessions against monthly payment relief.
             </p>
           </div>
         </div>
@@ -259,7 +283,7 @@ export const HousingInventoryView: React.FC<Props> = ({
           <div className="p-5 bg-slate-900/80 border border-slate-800 rounded-2xl">
             <InteractiveChart
               data={currentLocation.historicalDaysOnMarket}
-              title={`12-Month Days on Market Velocity (${currentLocation.name})`}
+              title={`${currentLocation.historicalDaysOnMarket.length}-Month Days on Market Velocity (${currentLocation.name})`}
               primaryLabel="Median DOM"
               unitSuffix=" d"
               color="amber"
@@ -294,6 +318,7 @@ export const HousingInventoryView: React.FC<Props> = ({
               </h2>
               <p className="text-xs text-slate-400">
                 Click any metro row to switch all local housing metrics, DPA grants, and calculators.
+                Rent uses Census ACS median gross rent when available; otherwise it shows the reference estimate.
               </p>
             </div>
             <div className="overflow-x-auto">
@@ -307,7 +332,7 @@ export const HousingInventoryView: React.FC<Props> = ({
                     <th className="py-3 px-4 text-right">Supply</th>
                     <th className="py-3 px-4 text-right">Median DOM</th>
                     <th className="py-3 px-4 text-right">Price Cuts</th>
-                    <th className="py-3 px-4 text-right">Avg Rent</th>
+                    <th className="py-3 px-4 text-right">Rent Benchmark</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/80 font-mono tabular-nums">
@@ -341,7 +366,7 @@ export const HousingInventoryView: React.FC<Props> = ({
                           {loc.priceCutPercent}%
                         </td>
                         <td className="py-3 px-4 text-right text-emerald-400">
-                          ${loc.averageRent.toLocaleString()}
+                          ${(loc.medianGrossRent ?? loc.averageRent).toLocaleString()}
                         </td>
                       </tr>
                     );

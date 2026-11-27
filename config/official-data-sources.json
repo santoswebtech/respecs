@@ -1,0 +1,18 @@
+[
+  {
+    "id": "census-acs-2025",
+    "name": "U.S. Census Bureau ACS 1-Year Estimates",
+    "url": "https://api.census.gov/data/2025/acs/acs1",
+    "kind": "census-json",
+    "refreshHours": 24,
+    "enabled": true
+  },
+  {
+    "id": "realtor-metro-inventory",
+    "name": "Realtor.com Monthly Metro Housing Inventory",
+    "url": "https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/RDC_Inventory_Core_Metrics_Metro.csv",
+    "kind": "csv",
+    "refreshHours": 24,
+    "enabled": true
+  }
+]

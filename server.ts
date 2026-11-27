@@ -2,6 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
+import { refreshOfficialDataSources } from './scripts/official-data-refresh';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,6 +90,36 @@ export interface HistoricalSeriesMap {
   macro: TimeSeriesPoint[];
 }
 
+export interface LiveHousingMarketUpdate {
+  locationId: string;
+  cbsaCode?: string;
+  cbsaTitle: string;
+  monthDate: string; // YYYY-MM
+  marketType: 'Seller Market' | 'Balanced Market' | 'Strong Buyer Market';
+  medianListingPrice: number;
+  medianListingPriceYoY: number;
+  pricePerSqFt: number;
+  pricePerSqFtYoY: number;
+  activeInventory: number;
+  activeInventoryYoY: number;
+  newListingCount: number;
+  pendingSalesCount: number;
+  monthsOfSupply: number;
+  medianDaysOnMarket: number;
+  medianDaysOnMarketYoY: number;
+  priceCutPercent: number;
+  historicalInventory: Array<{ date: string; value: number; secondaryValue?: number }>;
+  historicalPrices: Array<{ date: string; value: number; secondaryValue?: number }>;
+  historicalDaysOnMarket: Array<{ date: string; value: number }>;
+}
+
+export interface LiveLocationDemographicUpdate {
+  medianGrossRent?: number;
+  medianGrossRentYoY?: number;
+  medianHouseholdIncome?: number;
+  propertyTaxRate?: number;
+}
+
 export interface MarketDataPayload {
   fetchedAt: string;
   sources: {
@@ -119,6 +151,20 @@ export interface MarketDataPayload {
       status: 'live' | 'fallback';
       provider: string;
       count: number;
+    };
+    housing: {
+      status: 'live' | 'fallback';
+      provider: string;
+      asOf?: string;
+      metroCount: number;
+      error?: string;
+    };
+    census: {
+      status: 'live' | 'unconfigured' | 'error';
+      provider: string;
+      asOf?: string;
+      locationCount: number;
+      message?: string;
     };
     fred: {
       status: 'live' | 'unconfigured' | 'error';
@@ -157,11 +203,36 @@ export interface MarketDataPayload {
   }>;
   historicalSeries: HistoricalSeriesMap;
   newsFeed: NewsItem[];
+  housingMarkets: Record<string, LiveHousingMarketUpdate>;
+  locationDemographics: Record<string, LiveLocationDemographicUpdate>;
 }
 
 let cachedPayload: MarketDataPayload | null = null;
 let cacheTimestamp = 0;
 let lastForcedRefresh = 0;
+let officialDataRefreshPromise: Promise<unknown> | null = null;
+
+async function refreshOfficialDataSafely() {
+  if (officialDataRefreshPromise) return officialDataRefreshPromise;
+  officialDataRefreshPromise = refreshOfficialDataSources().finally(() => {
+    officialDataRefreshPromise = null;
+  });
+  return officialDataRefreshPromise;
+}
+
+// Realtor.com public monthly housing data cache (6 hours for 33MB history stream)
+const HOUSING_HISTORY_TTL_MS = 6 * 60 * 60 * 1000;
+let cachedHousingHistory: {
+  byLocId: Record<
+    string,
+    {
+      historicalInventory: Array<{ date: string; value: number; secondaryValue?: number }>;
+      historicalPrices: Array<{ date: string; value: number; secondaryValue?: number }>;
+      historicalDaysOnMarket: Array<{ date: string; value: number }>;
+    }
+  >;
+  timestamp: number;
+} | null = null;
 
 function parseCsvLine(line: string): string[] {
   const result: string[] = [];
@@ -594,6 +665,640 @@ const BASELINE_MACRO_SERIES: TimeSeriesPoint[] = [
   { isoDate: '2026-09-30', value: 4.1, secondaryValue: 2.8 },
 ];
 
+// Hardcoded allowlisted Realtor.com Economic Research public S3 CSV endpoints
+const REALTOR_METRO_CURRENT_URL =
+  'https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/RDC_Inventory_Core_Metrics_Metro.csv';
+const REALTOR_COUNTRY_CURRENT_URL =
+  'https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/RDC_Inventory_Core_Metrics_Country.csv';
+const REALTOR_METRO_HISTORY_URL =
+  'https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/RDC_Inventory_Core_Metrics_Metro_History.csv';
+const REALTOR_COUNTRY_HISTORY_URL =
+  'https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/RDC_Inventory_Core_Metrics_Country_History.csv';
+
+const METRO_CBSA_MAP: Record<string, string> = {
+  'las-vegas-nv': '29820',
+  'austin-tx': '12420',
+  'seattle-wa': '42660',
+  'miami-fl': '33100',
+  'phoenix-az': '38060',
+  'denver-co': '19740',
+  'atlanta-ga': '12060',
+  'san-diego-ca': '41740',
+};
+
+const CENSUS_CBSA_GEOGRAPHY =
+  'metropolitan statistical area/micropolitan statistical area';
+const CENSUS_US_GEOGRAPHY = 'us';
+const CENSUS_PROVIDER = 'U.S. Census Bureau American Community Survey 1-Year Estimates';
+const CENSUS_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+let cachedCensusResult: CensusLocationDemographicsResult | null = null;
+let cachedCensusTimestamp = 0;
+
+const CBSA_TO_LOCATION_ID = new Map<string, string>(
+  Object.entries(METRO_CBSA_MAP).map(([locId, cbsa]) => [cbsa, locId])
+);
+
+interface CensusAcsEstimate {
+  medianGrossRent?: number;
+  medianHouseholdIncome?: number;
+  propertyTaxRate?: number;
+}
+
+interface CensusLocationDemographicsResult {
+  locations: Record<string, LiveLocationDemographicUpdate>;
+  status: 'live' | 'unconfigured' | 'error';
+  asOf?: string;
+  locationCount: number;
+  message?: string;
+}
+
+interface CensusAcsYearEstimates {
+  metros: Map<string, CensusAcsEstimate>;
+  national?: CensusAcsEstimate;
+}
+
+async function fetchCensusAcsGeographyYear(
+  year: number,
+  apiKey: string,
+  geography: string,
+  geographyFilter: string,
+  supportedCodes: Set<string>
+): Promise<Map<string, CensusAcsEstimate>> {
+  const params = new URLSearchParams({
+    get: 'NAME,B25064_001E,B19013_001E,B25103_001E,B25077_001E',
+    for: `${geography}:${geographyFilter}`,
+    key: apiKey,
+  });
+  let response: Response;
+
+  try {
+    response = await fetch(`https://api.census.gov/data/${year}/acs/acs1?${params}`, {
+      headers: { 'User-Agent': 'RealtySpecs/1.0' },
+      signal: AbortSignal.timeout(10000),
+    });
+  } catch {
+    throw new Error('Unable to reach the Census ACS API');
+  }
+
+  if (!response.ok) {
+    throw new Error(`Census ACS API returned HTTP ${response.status}`);
+  }
+
+  if (!response.headers.get('content-type')?.includes('application/json')) {
+    throw new Error('Census ACS API returned an unexpected response; check CENSUS_API_KEY');
+  }
+
+  let payload: unknown;
+  try {
+    payload = await response.json();
+  } catch {
+    throw new Error('Census ACS API returned invalid JSON');
+  }
+
+  if (!Array.isArray(payload) || payload.length < 2 || !Array.isArray(payload[0])) {
+    throw new Error('Census ACS API returned an unexpected response format');
+  }
+
+  const headers = payload[0] as string[];
+  const geographyIndex = headers.indexOf(geography);
+  const rentIndex = headers.indexOf('B25064_001E');
+  const incomeIndex = headers.indexOf('B19013_001E');
+  const annualTaxIndex = headers.indexOf('B25103_001E');
+  const medianValueIndex = headers.indexOf('B25077_001E');
+  if (
+    geographyIndex === -1 ||
+    rentIndex === -1 ||
+    incomeIndex === -1 ||
+    annualTaxIndex === -1 ||
+    medianValueIndex === -1
+  ) {
+    throw new Error('Census ACS response is missing required estimate columns');
+  }
+
+  const estimates = new Map<string, CensusAcsEstimate>();
+
+  for (const rowValue of payload.slice(1)) {
+    if (!Array.isArray(rowValue)) continue;
+    const row = rowValue as string[];
+    const geographyCode = row[geographyIndex];
+    if (!supportedCodes.has(geographyCode)) continue;
+
+    const rawMedianGrossRent = Number(row[rentIndex]);
+    const rawMedianHouseholdIncome = Number(row[incomeIndex]);
+    const rawAnnualPropertyTax = Number(row[annualTaxIndex]);
+    const rawMedianHomeValue = Number(row[medianValueIndex]);
+    const estimate: CensusAcsEstimate = {};
+    if (Number.isFinite(rawMedianGrossRent) && rawMedianGrossRent > 0) {
+      estimate.medianGrossRent = Math.round(rawMedianGrossRent);
+    }
+    if (Number.isFinite(rawMedianHouseholdIncome) && rawMedianHouseholdIncome > 0) {
+      estimate.medianHouseholdIncome = Math.round(rawMedianHouseholdIncome);
+    }
+    if (
+      Number.isFinite(rawAnnualPropertyTax) &&
+      rawAnnualPropertyTax > 0 &&
+      Number.isFinite(rawMedianHomeValue) &&
+      rawMedianHomeValue > 0
+    ) {
+      estimate.propertyTaxRate = Number(
+        ((rawAnnualPropertyTax / rawMedianHomeValue) * 100).toFixed(2)
+      );
+    }
+    if (Object.keys(estimate).length > 0) {
+      estimates.set(geographyCode, {
+        ...estimate,
+      });
+    }
+  }
+
+  if (estimates.size === 0) {
+    throw new Error(`Census ACS ${year} returned no estimates for the requested geography`);
+  }
+
+  return estimates;
+}
+
+async function fetchCensusAcsYear(
+  year: number,
+  apiKey: string
+): Promise<CensusAcsYearEstimates> {
+  const [metros, national] = await Promise.all([
+    fetchCensusAcsGeographyYear(
+      year,
+      apiKey,
+      CENSUS_CBSA_GEOGRAPHY,
+      '*',
+      new Set(Object.values(METRO_CBSA_MAP))
+    ),
+    fetchCensusAcsGeographyYear(year, apiKey, CENSUS_US_GEOGRAPHY, '1', new Set(['1'])),
+  ]);
+  return { metros, national: national.get('1') };
+}
+
+async function fetchCensusAcsLocationDemographics(): Promise<CensusLocationDemographicsResult> {
+  const apiKey = process.env.CENSUS_API_KEY?.trim();
+  if (!apiKey) {
+    return {
+      locations: {},
+      status: 'unconfigured',
+      locationCount: 0,
+      message: 'Set CENSUS_API_KEY to enable Census ACS rent and income estimates',
+    };
+  }
+  if (cachedCensusResult && Date.now() - cachedCensusTimestamp < CENSUS_CACHE_TTL_MS) {
+    return cachedCensusResult;
+  }
+
+  const latestAvailableYear = new Date().getUTCFullYear() - 1;
+  let latestEstimates: CensusAcsYearEstimates | undefined;
+  let asOf: number | undefined;
+  let latestError = 'No recent Census ACS 1-year dataset was available';
+
+  for (let year = latestAvailableYear; year >= latestAvailableYear - 2; year--) {
+    try {
+      latestEstimates = await fetchCensusAcsYear(year, apiKey);
+      asOf = year;
+      break;
+    } catch (error) {
+      latestError = error instanceof Error ? error.message : 'Census ACS request failed';
+    }
+  }
+
+  if (!latestEstimates || asOf === undefined) {
+    return { locations: {}, status: 'error', locationCount: 0, message: latestError };
+  }
+
+  let previousEstimates: CensusAcsYearEstimates | undefined;
+  let previousYearError: string | undefined;
+  try {
+    previousEstimates = await fetchCensusAcsYear(asOf - 1, apiKey);
+  } catch (error) {
+    previousYearError =
+      error instanceof Error ? error.message : 'Previous-year Census ACS request failed';
+  }
+
+  const locations: Record<string, LiveLocationDemographicUpdate> = {};
+  for (const [locationId, cbsaCode] of Object.entries(METRO_CBSA_MAP)) {
+    const current = latestEstimates.metros.get(cbsaCode);
+    if (!current) continue;
+
+    const previous = previousEstimates?.metros.get(cbsaCode);
+    locations[locationId] = {
+      medianGrossRent: current.medianGrossRent,
+      medianHouseholdIncome: current.medianHouseholdIncome,
+      propertyTaxRate: current.propertyTaxRate,
+      medianGrossRentYoY:
+        current.medianGrossRent !== undefined && previous?.medianGrossRent !== undefined
+          ? Number(
+              (
+                ((current.medianGrossRent - previous.medianGrossRent) /
+                  previous.medianGrossRent) *
+                100
+              ).toFixed(1)
+            )
+          : undefined,
+    };
+  }
+
+  if (latestEstimates.national) {
+    const previous = previousEstimates?.national;
+    locations['us-national'] = {
+      medianGrossRent: latestEstimates.national.medianGrossRent,
+      medianHouseholdIncome: latestEstimates.national.medianHouseholdIncome,
+      propertyTaxRate: latestEstimates.national.propertyTaxRate,
+      medianGrossRentYoY:
+        latestEstimates.national.medianGrossRent !== undefined &&
+        previous?.medianGrossRent !== undefined
+          ? Number(
+              (
+                ((latestEstimates.national.medianGrossRent - previous.medianGrossRent) /
+                  previous.medianGrossRent) *
+                100
+              ).toFixed(1)
+            )
+          : undefined,
+    };
+  }
+
+  if (Object.keys(locations).length === 0) {
+    return {
+      locations: {},
+      status: 'error',
+      asOf: String(asOf),
+      locationCount: 0,
+      message: 'Census ACS returned no estimates for configured locations',
+    };
+  }
+
+  const messages = [];
+  if (previousYearError) messages.push(`Rent YoY unavailable: ${previousYearError}`);
+  const configuredLocationCount = Object.keys(METRO_CBSA_MAP).length + 1;
+  if (Object.keys(locations).length < configuredLocationCount) {
+    messages.push(
+      `ACS estimates returned for ${Object.keys(locations).length} of ${configuredLocationCount} configured locations`
+    );
+  }
+
+  const result: CensusLocationDemographicsResult = {
+    locations,
+    status: 'live',
+    asOf: String(asOf),
+    locationCount: Object.keys(locations).length,
+    message: messages.length > 0 ? messages.join('; ') : undefined,
+  };
+  cachedCensusResult = result;
+  cachedCensusTimestamp = Date.now();
+  return result;
+}
+
+function formatRealtorMonth(yyyymm: string): string {
+  const clean = yyyymm.trim();
+  if (clean.length !== 6) return clean;
+  const year = clean.slice(0, 4);
+  const monthIdx = Number.parseInt(clean.slice(4, 6), 10) - 1;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${months[monthIdx] || clean.slice(4, 6)} ${year.slice(2)}`;
+}
+
+function formatRealtorIsoMonth(yyyymm: string): string {
+  const clean = yyyymm.trim();
+  if (clean.length !== 6) return clean;
+  return `${clean.slice(0, 4)}-${clean.slice(4, 6)}`;
+}
+
+interface ParsedRealtorRow {
+  monthDate: string; // YYYYMM
+  cbsaCode?: string;
+  title: string;
+  medianListingPrice: number;
+  medianListingPriceYoY: number;
+  pricePerSqFt: number;
+  pricePerSqFtYoY: number;
+  activeInventory: number;
+  activeInventoryYoY: number;
+  newListingCount: number;
+  pendingSalesCount: number;
+  medianDaysOnMarket: number;
+  medianDaysOnMarketYoY: number;
+  priceCutPercent: number;
+}
+
+function parseRealtorRowFromCols(
+  cols: string[],
+  colIdx: Record<string, number>,
+  isCountry: boolean
+): ParsedRealtorRow | null {
+  const num = (key: string): number => {
+    const i = colIdx[key];
+    if (i === undefined) return Number.NaN;
+    const v = Number.parseFloat(cols[i] || '');
+    return Number.isFinite(v) ? v : Number.NaN;
+  };
+  const str = (key: string): string => {
+    const i = colIdx[key];
+    return i === undefined ? '' : (cols[i] || '').replace(/\r/g, '').trim();
+  };
+
+  const monthDate = str('month_date_yyyymm');
+  if (!/^\d{6}$/.test(monthDate)) return null;
+
+  const medianPrice = num('median_listing_price');
+  const activeCount = num('active_listing_count');
+  if (Number.isNaN(medianPrice) || Number.isNaN(activeCount)) return null;
+
+  const ppsf = num('median_listing_price_per_square_foot');
+  const dom = num('median_days_on_market');
+  const domYyFrac = num('median_days_on_market_yy');
+  const domDays = Number.isNaN(dom) ? 45 : Math.round(dom);
+  const domYoYDays =
+    !Number.isNaN(domYyFrac) && 1 + domYyFrac > 0.05
+      ? Math.round(domDays - domDays / (1 + domYyFrac))
+      : 0;
+
+  const priceCutFrac = num('price_reduced_share');
+  const newListings = num('new_listing_count');
+  const pendingListings = num('pending_listing_count');
+
+  return {
+    monthDate,
+    cbsaCode: isCountry ? undefined : str('cbsa_code'),
+    title: isCountry ? str('country') || 'United States' : str('cbsa_title'),
+    medianListingPrice: Math.round(medianPrice),
+    medianListingPriceYoY: Number.isNaN(num('median_listing_price_yy'))
+      ? 0
+      : Number((num('median_listing_price_yy') * 100).toFixed(1)),
+    pricePerSqFt: Number.isNaN(ppsf) ? 0 : Math.round(ppsf),
+    pricePerSqFtYoY: Number.isNaN(num('median_listing_price_per_square_foot_yy'))
+      ? 0
+      : Number((num('median_listing_price_per_square_foot_yy') * 100).toFixed(1)),
+    activeInventory: Math.round(activeCount),
+    activeInventoryYoY: Number.isNaN(num('active_listing_count_yy'))
+      ? 0
+      : Number((num('active_listing_count_yy') * 100).toFixed(1)),
+    newListingCount: Number.isNaN(newListings) ? 0 : Math.round(newListings),
+    pendingSalesCount: Number.isNaN(pendingListings) ? 0 : Math.round(pendingListings),
+    medianDaysOnMarket: domDays,
+    medianDaysOnMarketYoY: domYoYDays,
+    priceCutPercent: Number.isNaN(priceCutFrac)
+      ? 0
+      : Number((priceCutFrac * 100).toFixed(1)),
+  };
+}
+
+function buildColIndex(headerLine: string): Record<string, number> {
+  const headers = parseCsvLine(headerLine.replace(/\r/g, ''));
+  const map: Record<string, number> = {};
+  headers.forEach((h, i) => {
+    map[h.trim()] = i;
+  });
+  return map;
+}
+
+async function fetchRealtorHistory(): Promise<
+  Record<
+    string,
+    {
+      historicalInventory: Array<{ date: string; value: number; secondaryValue?: number }>;
+      historicalPrices: Array<{ date: string; value: number; secondaryValue?: number }>;
+      historicalDaysOnMarket: Array<{ date: string; value: number }>;
+    }
+  >
+> {
+  const now = Date.now();
+  if (
+    cachedHousingHistory &&
+    now - cachedHousingHistory.timestamp < HOUSING_HISTORY_TTL_MS
+  ) {
+    return cachedHousingHistory.byLocId;
+  }
+
+  const perLocRows = new Map<string, Map<string, ParsedRealtorRow>>();
+  for (const locId of [...Object.keys(METRO_CBSA_MAP), 'us-national']) {
+    perLocRows.set(locId, new Map());
+  }
+
+  // Fetch Country history (39 KB) + stream Metro history (33.7 MB, filtering only target CBSAs)
+  const [countryRes, metroRes] = await Promise.all([
+    fetch(REALTOR_COUNTRY_HISTORY_URL, {
+      headers: { 'User-Agent': 'RealtySpecs/1.0' },
+      signal: AbortSignal.timeout(15000),
+    }),
+    fetch(REALTOR_METRO_HISTORY_URL, {
+      headers: { 'User-Agent': 'RealtySpecs/1.0' },
+      signal: AbortSignal.timeout(25000),
+    }),
+  ]);
+
+  if (countryRes.ok) {
+    const csvText = await countryRes.text();
+    const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+    if (lines.length > 1) {
+      const colIdx = buildColIndex(lines[0]);
+      const natMap = perLocRows.get('us-national')!;
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseCsvLine(lines[i]);
+        const row = parseRealtorRowFromCols(cols, colIdx, true);
+        if (row && row.title === 'United States') {
+          natMap.set(row.monthDate, row);
+        }
+      }
+    }
+  }
+
+  if (metroRes.ok && metroRes.body) {
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let colIdx: Record<string, number> | null = null;
+
+    for await (const chunk of metroRes.body as AsyncIterable<Uint8Array>) {
+      buffer += decoder.decode(chunk, { stream: true });
+      let newlineIdx: number;
+      while ((newlineIdx = buffer.indexOf('\n')) !== -1) {
+        const line = buffer.slice(0, newlineIdx).replace(/\r/g, '');
+        buffer = buffer.slice(newlineIdx + 1);
+        if (!line) continue;
+
+        if (!colIdx) {
+          colIdx = buildColIndex(line);
+          continue;
+        }
+
+        // Fast pre-check on 2nd CSV field (cbsa_code) before full CSV parsing
+        const firstComma = line.indexOf(',');
+        const secondComma = firstComma !== -1 ? line.indexOf(',', firstComma + 1) : -1;
+        if (firstComma === -1 || secondComma === -1) continue;
+        const cbsa = line.slice(firstComma + 1, secondComma).trim();
+        const locId = CBSA_TO_LOCATION_ID.get(cbsa);
+        if (!locId) continue;
+
+        const cols = parseCsvLine(line);
+        const row = parseRealtorRowFromCols(cols, colIdx, false);
+        if (row) {
+          perLocRows.get(locId)!.set(row.monthDate, row);
+        }
+      }
+    }
+  }
+
+  const byLocId: Record<
+    string,
+    {
+      historicalInventory: Array<{ date: string; value: number; secondaryValue?: number }>;
+      historicalPrices: Array<{ date: string; value: number; secondaryValue?: number }>;
+      historicalDaysOnMarket: Array<{ date: string; value: number }>;
+    }
+  > = {};
+
+  for (const [locId, monthMap] of perLocRows.entries()) {
+    const sorted = Array.from(monthMap.values())
+      .sort((a, b) => a.monthDate.localeCompare(b.monthDate))
+      .slice(-24);
+
+    if (sorted.length > 0) {
+      byLocId[locId] = {
+        historicalInventory: sorted.map((r) => ({
+          date: formatRealtorMonth(r.monthDate),
+          value: r.activeInventory,
+          secondaryValue: r.pendingSalesCount > 0 ? r.pendingSalesCount : undefined,
+        })),
+        historicalPrices: sorted.map((r) => ({
+          date: formatRealtorMonth(r.monthDate),
+          value: r.medianListingPrice,
+          secondaryValue: r.pricePerSqFt > 0 ? r.pricePerSqFt : undefined,
+        })),
+        historicalDaysOnMarket: sorted.map((r) => ({
+          date: formatRealtorMonth(r.monthDate),
+          value: r.medianDaysOnMarket,
+        })),
+      };
+    }
+  }
+
+  if (Object.keys(byLocId).length > 0) {
+    cachedHousingHistory = { byLocId, timestamp: now };
+  }
+
+  return byLocId;
+}
+
+async function fetchRealtorComHousingMarkets(): Promise<{
+  markets: Record<string, LiveHousingMarketUpdate>;
+  asOf?: string;
+  isLive: boolean;
+  error?: string;
+}> {
+  try {
+    const [metroCurrRes, countryCurrRes, historyByLoc] = await Promise.all([
+      fetch(REALTOR_METRO_CURRENT_URL, {
+        headers: { 'User-Agent': 'RealtySpecs/1.0' },
+        signal: AbortSignal.timeout(10000),
+      }),
+      fetch(REALTOR_COUNTRY_CURRENT_URL, {
+        headers: { 'User-Agent': 'RealtySpecs/1.0' },
+        signal: AbortSignal.timeout(10000),
+      }),
+      fetchRealtorHistory().catch(() => ({} as Record<string, {
+        historicalInventory: Array<{ date: string; value: number; secondaryValue?: number }>;
+        historicalPrices: Array<{ date: string; value: number; secondaryValue?: number }>;
+        historicalDaysOnMarket: Array<{ date: string; value: number }>;
+      }>)),
+    ]);
+
+    if (!metroCurrRes.ok) {
+      throw new Error(`Realtor.com Metro CSV HTTP ${metroCurrRes.status}`);
+    }
+
+    const markets: Record<string, LiveHousingMarketUpdate> = {};
+    let latestMonth = '';
+
+    const toUpdate = (locId: string, row: ParsedRealtorRow): LiveHousingMarketUpdate => {
+      const mos =
+        row.pendingSalesCount > 0
+          ? Number((row.activeInventory / row.pendingSalesCount).toFixed(1))
+          : 4.0;
+      const marketType: LiveHousingMarketUpdate['marketType'] =
+        mos < 3.0 ? 'Seller Market' : mos <= 4.5 ? 'Balanced Market' : 'Strong Buyer Market';
+      const isoMonth = formatRealtorIsoMonth(row.monthDate);
+      if (isoMonth > latestMonth) latestMonth = isoMonth;
+
+      const hist = historyByLoc[locId];
+      return {
+        locationId: locId,
+        cbsaCode: row.cbsaCode,
+        cbsaTitle: row.title,
+        monthDate: isoMonth,
+        marketType,
+        medianListingPrice: row.medianListingPrice,
+        medianListingPriceYoY: row.medianListingPriceYoY,
+        pricePerSqFt: row.pricePerSqFt,
+        pricePerSqFtYoY: row.pricePerSqFtYoY,
+        activeInventory: row.activeInventory,
+        activeInventoryYoY: row.activeInventoryYoY,
+        newListingCount: row.newListingCount,
+        pendingSalesCount: row.pendingSalesCount,
+        monthsOfSupply: mos,
+        medianDaysOnMarket: row.medianDaysOnMarket,
+        medianDaysOnMarketYoY: row.medianDaysOnMarketYoY,
+        priceCutPercent: row.priceCutPercent,
+        historicalInventory: hist?.historicalInventory || [],
+        historicalPrices: hist?.historicalPrices || [],
+        historicalDaysOnMarket: hist?.historicalDaysOnMarket || [],
+      };
+    };
+
+    const metroCsv = await metroCurrRes.text();
+    const metroLines = metroCsv.split(/\r?\n/).filter((l) => l.trim().length > 0);
+    if (metroLines.length > 1) {
+      const colIdx = buildColIndex(metroLines[0]);
+      for (let i = 1; i < metroLines.length; i++) {
+        const line = metroLines[i];
+        const firstComma = line.indexOf(',');
+        const secondComma = firstComma !== -1 ? line.indexOf(',', firstComma + 1) : -1;
+        if (firstComma === -1 || secondComma === -1) continue;
+        const cbsa = line.slice(firstComma + 1, secondComma).trim();
+        const locId = CBSA_TO_LOCATION_ID.get(cbsa);
+        if (!locId) continue;
+
+        const cols = parseCsvLine(line);
+        const row = parseRealtorRowFromCols(cols, colIdx, false);
+        if (row) {
+          markets[locId] = toUpdate(locId, row);
+        }
+      }
+    }
+
+    if (countryCurrRes.ok) {
+      const countryCsv = await countryCurrRes.text();
+      const countryLines = countryCsv.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (countryLines.length > 1) {
+        const colIdx = buildColIndex(countryLines[0]);
+        for (let i = 1; i < countryLines.length; i++) {
+          const cols = parseCsvLine(countryLines[i]);
+          const row = parseRealtorRowFromCols(cols, colIdx, true);
+          if (row && row.title === 'United States') {
+            markets['us-national'] = toUpdate('us-national', row);
+            break;
+          }
+        }
+      }
+    }
+
+    const metroCount = Object.keys(markets).length;
+    return {
+      markets,
+      asOf: latestMonth || undefined,
+      isLive: metroCount > 0,
+      error: metroCount === 0 ? 'No matching metro rows found in CSV' : undefined,
+    };
+  } catch (err) {
+    return {
+      markets: {},
+      isLive: false,
+      error: err instanceof Error ? err.message : 'Realtor.com housing fetch failed',
+    };
+  }
+}
+
 async function buildLiveMarketData(): Promise<MarketDataPayload> {
   const currentYear = new Date().getFullYear();
   const treasuryYears = [
@@ -624,9 +1329,29 @@ async function buildLiveMarketData(): Promise<MarketDataPayload> {
   let sp500Error: string | undefined;
 
   let newsResult: { items: NewsItem[]; isLive: boolean } = { items: [], isLive: false };
+  let housingResult: {
+    markets: Record<string, LiveHousingMarketUpdate>;
+    asOf?: string;
+    isLive: boolean;
+    error?: string;
+  } = { markets: {}, isLive: false };
+  let censusResult: CensusLocationDemographicsResult = {
+    locations: {},
+    status: 'unconfigured',
+    locationCount: 0,
+    message: 'Set CENSUS_API_KEY to enable Census ACS rent and income estimates',
+  };
 
   try {
-    const [treasuryResults, pmmsRes, mbbRes, sp500Res, newsRes] = await Promise.all([
+    const [
+      treasuryResults,
+      pmmsRes,
+      mbbRes,
+      sp500Res,
+      newsRes,
+      housingRes,
+      censusRes,
+    ] = await Promise.all([
       Promise.allSettled(treasuryYears.map((y) => fetchTreasuryYearCsv(y))),
       fetchFreddieMacPmms().then(
         (val) => ({ status: 'fulfilled' as const, value: val }),
@@ -641,6 +1366,14 @@ async function buildLiveMarketData(): Promise<MarketDataPayload> {
         (err) => ({ status: 'rejected' as const, reason: err })
       ),
       fetchLiveNews().then(
+        (val) => ({ status: 'fulfilled' as const, value: val }),
+        (err) => ({ status: 'rejected' as const, reason: err })
+      ),
+      fetchRealtorComHousingMarkets().then(
+        (val) => ({ status: 'fulfilled' as const, value: val }),
+        (err) => ({ status: 'rejected' as const, reason: err })
+      ),
+      fetchCensusAcsLocationDemographics().then(
         (val) => ({ status: 'fulfilled' as const, value: val }),
         (err) => ({ status: 'rejected' as const, reason: err })
       ),
@@ -691,6 +1424,33 @@ async function buildLiveMarketData(): Promise<MarketDataPayload> {
 
     if (newsRes.status === 'fulfilled') {
       newsResult = newsRes.value;
+    }
+
+    if (housingRes.status === 'fulfilled') {
+      housingResult = housingRes.value;
+    } else {
+      housingResult = {
+        markets: {},
+        isLive: false,
+        error:
+          housingRes.reason instanceof Error
+            ? housingRes.reason.message
+            : 'Housing data fetch failed',
+      };
+    }
+
+    if (censusRes.status === 'fulfilled') {
+      censusResult = censusRes.value;
+    } else {
+      censusResult = {
+        locations: {},
+        status: 'error',
+        locationCount: 0,
+        message:
+            censusRes.reason instanceof Error
+              ? censusRes.reason.message
+              : 'Census ACS data fetch failed',
+      };
     }
   } catch (err) {
     treasuryError = err instanceof Error ? err.message : 'Market data fetch failed';
@@ -1027,6 +1787,20 @@ async function buildLiveMarketData(): Promise<MarketDataPayload> {
         provider: 'Yahoo Finance & Federal Reserve RSS',
         count: newsResult.items.length,
       },
+      housing: {
+        status: housingResult.isLive ? 'live' : 'fallback',
+        provider: 'Realtor.com Economic Research (Monthly Metro & National CSV)',
+        asOf: housingResult.asOf,
+        metroCount: Object.keys(housingResult.markets).length,
+        error: housingResult.error,
+      },
+      census: {
+        status: censusResult.status,
+        provider: CENSUS_PROVIDER,
+        asOf: censusResult.asOf,
+        locationCount: censusResult.locationCount,
+        message: censusResult.message,
+      },
       fred: {
         status: fredStatus,
         provider: 'Federal Reserve Economic Data (FRED)',
@@ -1054,6 +1828,8 @@ async function buildLiveMarketData(): Promise<MarketDataPayload> {
       macro: macroSeries,
     },
     newsFeed: newsResult.items,
+    housingMarkets: housingResult.markets,
+    locationDemographics: censusResult.locations,
   };
 }
 
@@ -1063,6 +1839,43 @@ export function createMarketDataApp() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });
+  });
+
+  app.get('/api/official-data-status', async (_req, res) => {
+    try {
+      const snapshotPath = path.join(
+        __dirname,
+        'src',
+        'data',
+        'official-data-snapshot.json'
+      );
+      const snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
+      res.setHeader('Cache-Control', 'public, max-age=300');
+      res.json(snapshot);
+    } catch (error) {
+      res.status(503).json({
+        schemaVersion: 1,
+        sources: {},
+        error: error instanceof Error ? error.message : 'Official data status unavailable',
+      });
+    }
+  });
+
+  app.post('/api/official-data-refresh', async (_req, res) => {
+    if (process.env.K_SERVICE) {
+      res.status(503).json({
+        error: 'Use scheduled refresh or CI for deployed official data ingestion',
+      });
+      return;
+    }
+    try {
+      const snapshot = await refreshOfficialDataSafely();
+      res.json(snapshot);
+    } catch (error) {
+      res.status(500).json({
+        error: error instanceof Error ? error.message : 'Official data refresh failed',
+      });
+    }
   });
 
   app.get('/api/market-data', async (req, res) => {
@@ -1086,6 +1899,14 @@ export function createMarketDataApp() {
     }
   });
 
+  if (IS_PROD) {
+    const distDir = path.resolve(__dirname, 'dist');
+    app.use(express.static(distDir));
+    app.get('*', (_req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
   return app;
 }
 
@@ -1099,22 +1920,30 @@ async function startServer() {
       appType: 'spa',
     });
     app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
-    });
   }
+
+  void refreshOfficialDataSafely().catch((error) => {
+    console.error(
+      'Official data startup refresh failed:',
+      error instanceof Error ? error.message : 'Unknown error'
+    );
+  });
+  const refreshTimer = setInterval(() => {
+    void refreshOfficialDataSafely().catch((error) => {
+      console.error(
+        'Scheduled official data refresh failed:',
+        error instanceof Error ? error.message : 'Unknown error'
+      );
+    });
+  }, 24 * 60 * 60 * 1000);
+  refreshTimer.unref();
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`RealtySpecs server running at http://0.0.0.0:${PORT}`);
   });
 }
 
-if (
-  typeof process.argv[1] === 'string' &&
-  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
-  void startServer();
+const entryPath = process.argv[1] ? path.resolve(process.argv[1]) : '';
+if (entryPath === fileURLToPath(import.meta.url)) {
+  startServer();
 }

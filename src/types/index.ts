@@ -21,11 +21,54 @@ export interface LocationData {
   averageRent: number;
   averageRentYoY: number;
   medianHouseholdIncome: number;
+  medianGrossRent?: number;
+  medianGrossRentYoY?: number;
+  demographicsAsOf?: string;
+  demographicsProvider?: string;
+  propertyTaxRate?: number;
+  appreciationAssumption?: number;
+  rentInflationAssumption?: number;
+  calculatorAssumptionsAsOf?: string;
+  calculatorAssumptionsProvider?: string;
   submarkets: SubmarketData[];
   historicalInventory: HistoricalPoint[];
   historicalPrices: HistoricalPoint[];
   historicalDaysOnMarket: HistoricalPoint[];
   localDpaPrograms: DpaProgram[];
+  isLive?: boolean;
+  liveAsOf?: string;
+  liveProvider?: string;
+  cbsaTitle?: string;
+}
+
+export interface LiveHousingMarketUpdate {
+  locationId: string;
+  cbsaCode?: string;
+  cbsaTitle: string;
+  monthDate: string;
+  marketType: 'Strong Buyer Market' | 'Balanced Market' | 'Seller Market';
+  medianListingPrice: number;
+  medianListingPriceYoY: number;
+  pricePerSqFt: number;
+  pricePerSqFtYoY: number;
+  activeInventory: number;
+  activeInventoryYoY: number;
+  newListingCount: number;
+  pendingSalesCount: number;
+  monthsOfSupply: number;
+  medianDaysOnMarket: number;
+  medianDaysOnMarketYoY: number;
+  priceCutPercent: number;
+  historicalInventory: HistoricalPoint[];
+  historicalPrices: HistoricalPoint[];
+  historicalDaysOnMarket: HistoricalPoint[];
+}
+
+export interface LiveLocationDemographicUpdate {
+  medianGrossRent?: number;
+  medianGrossRentYoY?: number;
+  medianHouseholdIncome?: number;
+  propertyTaxRate?: number;
 }
 
 export interface SubmarketData {
@@ -159,6 +202,20 @@ export interface MarketFeedSources {
     status: 'live' | 'fallback';
     provider: string;
     count: number;
+  };
+  housing?: {
+    status: 'live' | 'fallback';
+    provider: string;
+    asOf?: string;
+    metroCount: number;
+    error?: string;
+  };
+  census: {
+    status: 'live' | 'unconfigured' | 'error';
+    provider: string;
+    asOf?: string;
+    locationCount: number;
+    message?: string;
   };
   fred: {
     status: 'live' | 'unconfigured' | 'error';

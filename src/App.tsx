@@ -8,7 +8,6 @@ import { HousingInventoryView } from './components/views/HousingInventoryView';
 import { FinancingOptionsView } from './components/views/FinancingOptionsView';
 import { CalculatorsView } from './components/views/CalculatorsView';
 import { LearnView } from './components/views/LearnView';
-import { LOCATIONS } from './data/marketsData';
 import { useLiveMarketData } from './hooks/useLiveMarketData';
 import {
   CalculatorsTab,
@@ -32,9 +31,10 @@ export default function App() {
   const [learnTab, setLearnTab] = useState<LearnTab>('definitions');
 
   const market = useLiveMarketData();
+  const locations = market.locations;
 
   const currentLocation: LocationData =
-    LOCATIONS.find((loc) => loc.id === selectedLocationId) || LOCATIONS[0];
+    locations.find((loc) => loc.id === selectedLocationId) || locations[0];
 
   const activeSubTab =
     activeSection === 'market_low_down'
@@ -121,7 +121,7 @@ export default function App() {
         {activeSection === 'home' && (
           <HomeSummaryView
             market={market}
-            locations={LOCATIONS}
+            locations={locations}
             currentLocation={currentLocation}
             selectedLocationId={selectedLocationId}
             onSelectLocation={setSelectedLocationId}
@@ -146,7 +146,7 @@ export default function App() {
           <HousingInventoryView
             activeTab={inventoryTab}
             onChangeTab={setInventoryTab}
-            locations={LOCATIONS}
+            locations={locations}
             currentLocation={currentLocation}
             selectedLocationId={selectedLocationId}
             onSelectLocation={setSelectedLocationId}
@@ -157,7 +157,7 @@ export default function App() {
           <FinancingOptionsView
             activeTab={financingTab}
             onChangeTab={setFinancingTab}
-            locations={LOCATIONS}
+            locations={locations}
             currentLocation={currentLocation}
             selectedLocationId={selectedLocationId}
             onSelectLocation={setSelectedLocationId}
@@ -171,7 +171,7 @@ export default function App() {
           <CalculatorsView
             activeTab={calculatorsTab}
             onChangeTab={setCalculatorsTab}
-            locations={LOCATIONS}
+            locations={locations}
             currentLocation={currentLocation}
             selectedLocationId={selectedLocationId}
             onSelectLocation={setSelectedLocationId}

@@ -1,14 +1,18 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   ECONOMIC_INDICATORS as initialIndicators,
   HISTORICAL_RATES_VS_TREASURY as initialHistoricalRates,
 } from '../data/economicData';
+import { LOCATIONS } from '../data/marketsData';
 import {
   EconomicIndicator,
   HistoricalPoint,
   HistoricalSeriesMap,
+  LiveLocationDemographicUpdate,
+  LiveHousingMarketUpdate,
   MarketFeedSources,
   MbbQuote,
+  LocationData,
   NewsItem,
   Sp500Quote,
   YieldCurveSnapshot,
@@ -44,9 +48,12 @@ interface ApiMarketDataResponse {
   historicalRatesVsTreasury: HistoricalPoint[];
   historicalSeries?: HistoricalSeriesMap;
   newsFeed?: NewsItem[];
+  housingMarkets?: Record<string, LiveHousingMarketUpdate>;
+  locationDemographics?: Record<string, LiveLocationDemographicUpdate>;
 }
 
 export interface LiveMarketState {
+  locations: LocationData[];
   indicators: EconomicIndicator[];
   yieldCurve: YieldCurveSnapshot;
   historicalRates: HistoricalPoint[];
@@ -103,6 +110,12 @@ const DEFAULT_SOURCES: MarketFeedSources = {
     provider: 'Yahoo Finance & Federal Reserve RSS',
     count: 0,
   },
+  census: {
+    status: 'unconfigured',
+    provider: 'U.S. Census Bureau American Community Survey 1-Year Estimates',
+    locationCount: 0,
+    message: 'Set CENSUS_API_KEY to enable live rent and income estimates',
+  },
   fred: {
     status: 'unconfigured',
     provider: 'Federal Reserve Economic Data (FRED)',
@@ -130,6 +143,12 @@ export function useLiveMarketData(): LiveMarketState {
   const [historicalSeries, setHistoricalSeries] =
     useState<HistoricalSeriesMap>(DEFAULT_HISTORICAL_SERIES);
   const [sources, setSources] = useState<MarketFeedSources>(DEFAULT_SOURCES);
+  const [housingMarkets, setHousingMarkets] = useState<
+    Record<string, LiveHousingMarketUpdate>
+  >({});
+  const [locationDemographics, setLocationDemographics] = useState<
+    Record<string, LiveLocationDemographicUpdate>
+  >({});
   const [mbsEtf, setMbsEtf] = useState<MbbQuote | undefined>(undefined);
   const [sp500, setSp500] = useState<Sp500Quote | undefined>(undefined);
   const [gdpGrowth, setGdpGrowth] = useState<ApiLiveSeriesPoint | undefined>(undefined);
@@ -157,6 +176,8 @@ export function useLiveMarketData(): LiveMarketState {
       const data = (await resp.json()) as ApiMarketDataResponse;
 
       setSources(data.sources);
+      setHousingMarkets(data.housingMarkets ?? {});
+      setLocationDemographics(data.locationDemographics ?? {});
       setYieldCurve(data.yieldCurve);
       setMbsEtf(data.mbsEtf);
       setSp500(data.sp500);
@@ -382,8 +403,125 @@ export function useLiveMarketData(): LiveMarketState {
   const currentUnemployment =
     indicators.find((i) => i.id === 'unemployment')?.numericValue || 4.1;
   const currentGdpGrowth = gdpGrowth?.value ?? 2.8;
+  const locations = useMemo(
+    () =>
+      LOCATIONS.map((location) => {
+        const live = housingMarkets[location.id];
+        const demographics = locationDemographics[location.id];
+        if (!live && !demographics) return location;
+        const historicalPrices = live?.historicalPrices?.length
+          ? live.historicalPrices
+          : location.historicalPrices;
+        let appreciationAssumption: number | undefined;
+        if (historicalPrices.length >= 2) {
+          const oldest = historicalPrices[0];
+          const newest = historicalPrices[historicalPrices.length - 1];
+          if (oldest.value > 0 && newest.value > 0) {
+            const observationCount = historicalPrices.length - 1;
+            const years = observationCount / 12;
+            if (years > 0) {
+              const annualized =
+                (Math.pow(newest.value / oldest.value, 1 / years) - 1) * 100;
+              appreciationAssumption = Number(
+                Math.min(8, Math.max(0, annualized)).toFixed(1)
+              );
+            }
+          }
+        }
+        const rentInflationAssumption =
+          demographics?.medianGrossRentYoY !== undefined
+            ? Number(
+                Math.min(8, Math.max(0, demographics.medianGrossRentYoY)).toFixed(1)
+              )
+            : undefined;
+
+        return {
+          ...location,
+          ...(live
+            ? {
+                tagline: `${live.cbsaTitle} currently shows ${live.activeInventory.toLocaleString()} active listings, ${live.monthsOfSupply.toFixed(1)} months of supply, and ${live.medianDaysOnMarket} median days on market based on the latest Realtor.com release.`,
+                marketType: live.marketType,
+                medianListingPrice: live.medianListingPrice,
+                medianListingPriceYoY: live.medianListingPriceYoY,
+                pricePerSqFt: live.pricePerSqFt || location.pricePerSqFt,
+                pricePerSqFtYoY: live.pricePerSqFtYoY,
+                activeInventory: live.activeInventory,
+                activeInventoryYoY: live.activeInventoryYoY,
+                newListingCount: live.newListingCount,
+                pendingSalesCount: live.pendingSalesCount,
+                monthsOfSupply: live.monthsOfSupply,
+                medianDaysOnMarket: live.medianDaysOnMarket,
+                medianDaysOnMarketYoY: live.medianDaysOnMarketYoY,
+                priceCutPercent: live.priceCutPercent,
+                historicalInventory:
+                  live.historicalInventory.length > 0
+                    ? live.historicalInventory
+                    : location.historicalInventory,
+                historicalPrices:
+                  live.historicalPrices.length > 0
+                    ? live.historicalPrices
+                    : location.historicalPrices,
+                historicalDaysOnMarket:
+                  live.historicalDaysOnMarket.length > 0
+                    ? live.historicalDaysOnMarket
+                    : location.historicalDaysOnMarket,
+                isLive: true,
+                liveAsOf: live.monthDate,
+                liveProvider: sources.housing?.provider,
+                cbsaTitle: live.cbsaTitle,
+              }
+            : {}),
+          ...(demographics?.medianGrossRent !== undefined
+            ? { medianGrossRent: demographics.medianGrossRent }
+            : {}),
+          ...(demographics?.medianGrossRentYoY !== undefined
+            ? { medianGrossRentYoY: demographics.medianGrossRentYoY }
+            : {}),
+          ...(demographics?.medianHouseholdIncome !== undefined
+            ? { medianHouseholdIncome: demographics.medianHouseholdIncome }
+            : {}),
+          ...(demographics?.propertyTaxRate !== undefined
+            ? { propertyTaxRate: demographics.propertyTaxRate }
+            : {}),
+          ...(demographics
+            ? {
+                demographicsAsOf: sources.census.asOf,
+                demographicsProvider: sources.census.provider,
+              }
+            : {}),
+          ...(appreciationAssumption !== undefined
+            ? { appreciationAssumption }
+            : {}),
+          ...(rentInflationAssumption !== undefined
+            ? { rentInflationAssumption }
+            : {}),
+          ...(
+            appreciationAssumption !== undefined ||
+            rentInflationAssumption !== undefined
+              ? {
+                  calculatorAssumptionsAsOf:
+                    live?.monthDate || sources.census.asOf,
+                  calculatorAssumptionsProvider:
+                    [
+                      appreciationAssumption !== undefined
+                        ? 'Realtor.com monthly median price history'
+                        : '',
+                      rentInflationAssumption !== undefined
+                        ? 'Census ACS 1-Year median gross rent'
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' + '),
+                }
+              : {}
+          ),
+        };
+      }),
+    [housingMarkets, locationDemographics, sources.housing?.provider, sources.census]
+  );
 
   return {
+    locations,
     indicators,
     yieldCurve,
     historicalRates,
