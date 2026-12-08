@@ -166,7 +166,7 @@ export const BuydownCalculatorModal: React.FC<Props> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Year 1 Card */}
-          <div className="p-4 bg-gradient-to-b from-cyan-950/30 to-slate-900 border border-cyan-500/30 rounded-xl relative overflow-hidden">
+          <div className="p-4 bg-[#F1FAF7] border border-cyan-500/30 rounded-xl relative overflow-hidden">
             <div className="flex items-center justify-between text-xs text-cyan-400 font-semibold mb-2">
               <span>Year 1 (Months 1–12)</span>
               <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">

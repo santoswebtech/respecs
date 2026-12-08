@@ -8,6 +8,101 @@
 
 body {
   font-family: var(--font-sans);
+  background: #FFF8EE;
+}
+
+/* Normalize legacy component utilities to the PlotPulse light palette. */
+.plotpulse-theme [class*="bg-slate-950"] {
+  background-color: #FFFCF7;
+}
+.plotpulse-theme [class*="bg-slate-950"][class*="backdrop-blur"] {
+  background-color: rgba(30, 41, 59, 0.48);
+}
+.plotpulse-theme [class*="bg-slate-900"] {
+  background-color: #FFFFFF;
+}
+.plotpulse-theme [class*="bg-slate-800"] {
+  background-color: #F1F6F3;
+}
+.plotpulse-theme [class*="bg-slate-700"] {
+  background-color: #E8F0EC;
+}
+.plotpulse-theme [class*="border-slate-900"],
+.plotpulse-theme [class*="border-slate-800"] {
+  border-color: #DCE9E3;
+}
+.plotpulse-theme [class*="border-slate-700"],
+.plotpulse-theme [class*="border-slate-600"] {
+  border-color: #CFE3DC;
+}
+.plotpulse-theme [class*="hover:bg-slate-900"]:hover,
+.plotpulse-theme [class*="hover:bg-slate-800"]:hover,
+.plotpulse-theme [class*="hover:bg-slate-700"]:hover {
+  background-color: #EDF6F2;
+}
+.plotpulse-theme [class*="hover:border-slate-700"]:hover,
+.plotpulse-theme [class*="hover:border-cyan-500"]:hover {
+  border-color: #0F766E;
+}
+.plotpulse-theme [class~="text-white"],
+.plotpulse-theme [class*="text-slate-100"] {
+  color: #1E293B;
+}
+.plotpulse-theme [class~="text-white"][class~="bg-[#0F766E]"],
+.plotpulse-theme [class~="text-white"][class~="bg-[#1E293B]"] {
+  color: #FFFFFF;
+}
+.plotpulse-theme [class*="text-slate-200"] {
+  color: #334155;
+}
+.plotpulse-theme [class*="text-slate-300"] {
+  color: #475569;
+}
+.plotpulse-theme [class*="text-slate-400"],
+.plotpulse-theme [class*="text-slate-500"],
+.plotpulse-theme [class*="text-slate-600"] {
+  color: #64748B;
+}
+.plotpulse-theme [class*="text-cyan-"] {
+  color: #0F766E;
+}
+.plotpulse-theme [class*="text-emerald-"] {
+  color: #0F766E;
+}
+.plotpulse-theme [class*="text-amber-"] {
+  color: #A84F16;
+}
+.plotpulse-theme [class*="text-rose-"] {
+  color: #BE123C;
+}
+.plotpulse-theme [class*="text-indigo-"] {
+  color: #4F46E5;
+}
+.plotpulse-theme [class*="hover:text-white"]:hover,
+.plotpulse-theme [class*="hover:text-cyan-"]:hover,
+.plotpulse-theme .group:hover [class*="group-hover:text-cyan-"] {
+  color: #0F766E;
+}
+.plotpulse-theme [class*="placeholder:text-slate-500"]::placeholder {
+  color: #64748B;
+}
+.plotpulse-theme [class~="bg-cyan-400"],
+.plotpulse-theme [class~="bg-cyan-500"] {
+  background-color: #0F766E;
+}
+.plotpulse-theme [class*="border-cyan-"] {
+  border-color: #9ACFC3;
+}
+.plotpulse-theme [class*="ring-cyan-"] {
+  --tw-ring-color: #0F766E;
+}
+.plotpulse-theme [class~="text-[9px]"] {
+  font-size: 10px;
+  line-height: 1.4;
+}
+.plotpulse-theme [class~="text-[10px]"] {
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 /* Custom subtle scrollbar */

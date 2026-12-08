@@ -25,7 +25,7 @@ export const FedCalendarModal: React.FC<Props> = ({ isOpen, onClose, indicators 
       maxWidth="max-w-5xl"
     >
       {/* Current Policy Overview */}
-      <div className="p-4 bg-gradient-to-r from-slate-900 to-indigo-950/40 border border-slate-800 rounded-xl flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 bg-[#F1FAF7] border border-slate-800 rounded-xl flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider block mb-1">
             Current Monetary Stance {fedFunds?.isLive ? `· FRED Live (${fedFunds.asOf})` : ''}

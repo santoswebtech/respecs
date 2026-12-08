@@ -43,7 +43,7 @@ export const MetricTile: React.FC<MetricTileProps> = ({
       onClick={onClick}
       className={`group w-full text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
         highlight
-          ? 'bg-gradient-to-b from-cyan-950/20 via-slate-900 to-slate-950 border-cyan-500/40 hover:border-cyan-400 shadow-md'
+          ? 'bg-[#F1FAF7] border-cyan-500/40 hover:border-cyan-400 shadow-md'
           : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-900 shadow-sm'
       }`}
     >

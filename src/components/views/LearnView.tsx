@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { GLOSSARY_TERMS } from '../../data/glossaryData';
 import { LearnTab } from '../../types';
 import { BookOpen, CheckCircle2, FileText, Layers, Search, ShieldCheck } from 'lucide-react';
@@ -88,17 +88,45 @@ const ARTICLES = [
 export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [glossaryCat, setGlossaryCat] = useState<string>('All');
+  const [glossaryStage, setGlossaryStage] = useState<string>('All');
+  const [glossaryPage, setGlossaryPage] = useState(1);
 
-  const filteredTerms = GLOSSARY_TERMS.filter((t) => {
-    const matchesCat = glossaryCat === 'All' || t.category === glossaryCat;
-    const q = searchTerm.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      t.term.toLowerCase().includes(q) ||
-      t.fullName.toLowerCase().includes(q) ||
-      t.definition.toLowerCase().includes(q);
-    return matchesCat && matchesQuery;
-  });
+  const categories = useMemo(
+    () => [...new Set(GLOSSARY_TERMS.map((item) => item.category))].sort((a, b) => a.localeCompare(b)),
+    []
+  );
+  const stages = useMemo(
+    () =>
+      [...new Set(GLOSSARY_TERMS.map((item) => item.stage))].sort((a, b) => {
+        const orderA = Number(a.match(/^\d+/)?.[0] ?? 99);
+        const orderB = Number(b.match(/^\d+/)?.[0] ?? 99);
+        return orderA - orderB || a.localeCompare(b);
+      }),
+    []
+  );
+  const filteredTerms = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
+    return GLOSSARY_TERMS.filter((item) => {
+      const matchesCategory = glossaryCat === 'All' || item.category === glossaryCat;
+      const matchesStage = glossaryStage === 'All' || item.stage === glossaryStage;
+      const matchesQuery =
+        !query ||
+        [
+          item.term,
+          item.category,
+          item.stage,
+          item.definition,
+          item.comparison,
+          item.whyItMatters,
+        ].some((value) => value.toLowerCase().includes(query));
+      return matchesCategory && matchesStage && matchesQuery;
+    });
+  }, [glossaryCat, glossaryStage, searchTerm]);
+  const pageSize = 24;
+  const pageCount = Math.max(1, Math.ceil(filteredTerms.length / pageSize));
+  const visibleTerms = filteredTerms.slice((glossaryPage - 1) * pageSize, glossaryPage * pageSize);
+  const firstVisibleTerm = filteredTerms.length === 0 ? 0 : (glossaryPage - 1) * pageSize + 1;
+  const lastVisibleTerm = Math.min(glossaryPage * pageSize, filteredTerms.length);
 
   return (
     <div className="space-y-6">
@@ -138,59 +166,91 @@ export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
               <input
                 type="text"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search DTI, LTV, MIP, DSCR, MBS..."
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setGlossaryPage(1);
+                }}
+                placeholder="Search a term, category, stage, or meaning..."
                 className="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
               />
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
-              {['All', 'Lending Rules', 'Loan Products', 'Markets & Bonds', 'Calculations'].map(
-                (cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setGlossaryCat(cat)}
-                    className={`px-3 py-1.5 text-xs rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
-                      glossaryCat === cat
-                        ? 'bg-cyan-400 border-cyan-400 text-slate-950 font-bold'
-                        : 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                )
-              )}
+            <div className="flex flex-wrap gap-2">
+              <select
+                value={glossaryCat}
+                onChange={(event) => {
+                  setGlossaryCat(event.target.value);
+                  setGlossaryPage(1);
+                }}
+                aria-label="Filter Word Bank by category"
+                className="rounded-lg border border-slate-700 bg-white px-3 py-2 text-xs text-slate-800"
+              >
+                <option value="All">All categories</option>
+                {categories.map((category) => <option key={category} value={category}>{category}</option>)}
+              </select>
+              <select
+                value={glossaryStage}
+                onChange={(event) => {
+                  setGlossaryStage(event.target.value);
+                  setGlossaryPage(1);
+                }}
+                aria-label="Filter Word Bank by stage"
+                className="rounded-lg border border-slate-700 bg-white px-3 py-2 text-xs text-slate-800"
+              >
+                <option value="All">All stages</option>
+                {stages.map((stage) => <option key={stage} value={stage}>{stage}</option>)}
+              </select>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredTerms.map((item) => (
+            {visibleTerms.map((item) => (
               <div
                 key={item.term}
-                className="p-5 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-2.5 text-xs"
+                className="p-5 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3"
               >
-                <div className="flex items-baseline justify-between gap-2 border-b border-slate-800 pb-2">
-                  <div>
-                    <span className="font-mono font-bold text-base text-cyan-400">
-                      {item.term}
-                    </span>
-                    <span className="text-slate-400 ml-2 font-medium">{item.fullName}</span>
-                  </div>
-                  <span className="text-[11px] text-slate-500 shrink-0">{item.category}</span>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-slate-800 pb-2">
+                  <h2 className="font-bold text-base text-cyan-700">{item.term}</h2>
+                  <span className="text-xs font-medium text-slate-600">{item.category} · {item.stage}</span>
                 </div>
-                <p className="text-slate-200 leading-relaxed">{item.definition}</p>
+                <p className="text-sm text-slate-700 leading-relaxed">{item.definition}</p>
                 <div className="p-3 bg-slate-950/70 rounded-xl space-y-1">
-                  <strong className="text-slate-300 block">Example:</strong>
-                  <p className="text-slate-400 leading-relaxed">{item.example}</p>
+                  <strong className="text-slate-700 block">Think of it like</strong>
+                  <p className="text-sm text-slate-700 leading-relaxed">{item.comparison}</p>
                 </div>
-                {item.keyFormula && (
-                  <div className="text-[11px] font-mono text-emerald-300 pt-1">
-                    {item.keyFormula}
-                  </div>
-                )}
+                <div className="text-sm text-slate-700 leading-relaxed">
+                  <strong className="text-emerald-700 block">Why a realtor cares</strong>
+                  {item.whyItMatters}
+                </div>
               </div>
             ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+            <span>
+              {filteredTerms.length === 0
+                ? 'No matching terms'
+                : `Showing ${firstVisibleTerm}–${lastVisibleTerm} of ${filteredTerms.length} terms`}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setGlossaryPage((page) => Math.max(1, page - 1))}
+                disabled={glossaryPage === 1}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <span aria-live="polite">Page {glossaryPage} of {pageCount}</span>
+              <button
+                type="button"
+                onClick={() => setGlossaryPage((page) => Math.min(pageCount, page + 1))}
+                disabled={glossaryPage >= pageCount}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
           </div>
         </div>
       )}

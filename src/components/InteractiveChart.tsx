@@ -83,22 +83,22 @@ export const InteractiveChart: React.FC<ChartProps> = ({
 
   const colorThemes = {
     cyan: {
-      stroke: '#06b6d4',
-      fillStart: 'rgba(6, 182, 212, 0.30)',
-      fillEnd: 'rgba(6, 182, 212, 0.01)',
-      dot: '#22d3ee',
+      stroke: '#0F766E',
+      fillStart: 'rgba(15, 118, 110, 0.24)',
+      fillEnd: 'rgba(15, 118, 110, 0.01)',
+      dot: '#2DB8A6',
     },
     emerald: {
-      stroke: '#10b981',
-      fillStart: 'rgba(16, 185, 129, 0.30)',
-      fillEnd: 'rgba(16, 185, 129, 0.01)',
-      dot: '#34d399',
+      stroke: '#2DB8A6',
+      fillStart: 'rgba(45, 184, 166, 0.24)',
+      fillEnd: 'rgba(45, 184, 166, 0.01)',
+      dot: '#0F766E',
     },
     amber: {
-      stroke: '#f59e0b',
-      fillStart: 'rgba(245, 158, 11, 0.30)',
-      fillEnd: 'rgba(245, 158, 11, 0.01)',
-      dot: '#fbbf24',
+      stroke: '#F59E2B',
+      fillStart: 'rgba(245, 158, 43, 0.24)',
+      fillEnd: 'rgba(245, 158, 43, 0.01)',
+      dot: '#F59E2B',
     },
     indigo: {
       stroke: '#6366f1',
@@ -188,20 +188,22 @@ export const InteractiveChart: React.FC<ChartProps> = ({
                   y1={y}
                   x2={width - paddingRight}
                   y2={y}
-                  stroke="rgba(255,255,255,0.06)"
+                  stroke="rgba(30,41,59,0.10)"
                   strokeDasharray="2 3"
                 />
                 <text
                   x={paddingLeft - 6}
                   y={y + 3}
                   textAnchor="end"
-                  fill="rgba(148, 163, 184, 0.65)"
+                  fill="rgba(71, 85, 105, 0.8)"
                   fontSize="9"
                   fontFamily="JetBrains Mono, monospace"
                 >
-                  {Math.abs(gridVal) >= 1000
-                    ? `${Math.round(gridVal).toLocaleString()}`
-                    : gridVal.toFixed(2)}
+                  {`${unitPrefix}${
+                    Math.abs(gridVal) >= 1000
+                      ? Math.round(gridVal).toLocaleString()
+                      : gridVal.toFixed(2)
+                  }${unitSuffix}`}
                 </text>
               </g>
             );
@@ -232,7 +234,7 @@ export const InteractiveChart: React.FC<ChartProps> = ({
                       x={getX(i)}
                       y={paddingTop + chartHeight + 16}
                       textAnchor="middle"
-                      fill="rgba(148, 163, 184, 0.7)"
+                      fill="rgba(71, 85, 105, 0.8)"
                       fontSize="9"
                       fontFamily="JetBrains Mono, monospace"
                     >
@@ -274,7 +276,7 @@ export const InteractiveChart: React.FC<ChartProps> = ({
                     x={getX(i)}
                     y={paddingTop + chartHeight + 16}
                     textAnchor="middle"
-                    fill={hoverIndex === i ? '#f1f5f9' : 'rgba(148, 163, 184, 0.65)'}
+                    fill={hoverIndex === i ? '#1E293B' : 'rgba(71, 85, 105, 0.8)'}
                     fontSize="9"
                     fontFamily="JetBrains Mono, monospace"
                   >
@@ -307,7 +309,7 @@ export const InteractiveChart: React.FC<ChartProps> = ({
                     y1={paddingTop}
                     x2={getX(hoverIndex)}
                     y2={paddingTop + chartHeight}
-                    stroke="rgba(255,255,255,0.3)"
+                    stroke="rgba(30,41,59,0.35)"
                     strokeDasharray="2 2"
                   />
                   <circle
@@ -315,7 +317,7 @@ export const InteractiveChart: React.FC<ChartProps> = ({
                     cy={getY(data[hoverIndex].value)}
                     r="4.5"
                     fill={theme.dot}
-                    stroke="#020617"
+                    stroke="#FFFFFF"
                     strokeWidth="2"
                   />
                   {hasSecondary && (
@@ -324,7 +326,7 @@ export const InteractiveChart: React.FC<ChartProps> = ({
                       cy={getSecY(data[hoverIndex].secondaryValue || 0)}
                       r="4"
                       fill="#fbbf24"
-                      stroke="#020617"
+                      stroke="#FFFFFF"
                       strokeWidth="2"
                     />
                   )}

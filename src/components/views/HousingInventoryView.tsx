@@ -349,7 +349,17 @@ export const HousingInventoryView: React.FC<Props> = ({
                         }`}
                       >
                         <td className="py-3 px-4 font-sans font-semibold text-white">
-                          {loc.name}, {loc.state}
+                          <button
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              onSelectLocation(loc.id);
+                            }}
+                            className="text-left font-semibold text-inherit underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500"
+                          >
+                            {loc.name}, {loc.state}
+                          </button>
                         </td>
                         <td className="py-3 px-4 text-right">
                           ${loc.medianListingPrice.toLocaleString()}

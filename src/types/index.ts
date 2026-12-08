@@ -257,12 +257,11 @@ export interface FinancingProgram {
 
 export interface GlossaryTerm {
   term: string;
-  fullName: string;
-  category: 'Lending Rules' | 'Loan Products' | 'Markets & Bonds' | 'Calculations';
+  category: string;
+  stage: string;
   definition: string;
-  example: string;
+  comparison: string;
   whyItMatters: string;
-  keyFormula?: string;
 }
 
 export type PrimaryNavSection =
@@ -272,6 +271,8 @@ export type PrimaryNavSection =
   | 'financing_options'
   | 'calculators'
   | 'learn';
+
+export type DepthLevel = 'short' | 'more' | 'dirty';
 
 export type MarketLowDownTab = 'capital_markets' | 'bonds' | 'monetary' | 'fed_calendar';
 export type HousingInventoryTab = 'supply' | 'value' | 'velocity' | 'local_market';

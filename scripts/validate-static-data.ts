@@ -58,7 +58,14 @@ for (const program of FINANCING_PROGRAMS) {
 }
 
 for (const term of GLOSSARY_TERMS) {
-  if (!term.term || !term.fullName || !term.definition || !term.example || !term.whyItMatters) {
+  if (
+    !term.category ||
+    !term.stage ||
+    !term.term ||
+    !term.definition ||
+    !term.comparison ||
+    !term.whyItMatters
+  ) {
     failures.push(`Invalid glossary term: ${term.term || '(missing)'}`);
   }
 }

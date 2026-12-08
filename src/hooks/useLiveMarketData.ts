@@ -114,7 +114,7 @@ const DEFAULT_SOURCES: MarketFeedSources = {
     status: 'unconfigured',
     provider: 'U.S. Census Bureau American Community Survey 1-Year Estimates',
     locationCount: 0,
-    message: 'Set CENSUS_API_KEY to enable live rent and income estimates',
+    message: 'Live rent and income estimates are temporarily unavailable',
   },
   fred: {
     status: 'unconfigured',

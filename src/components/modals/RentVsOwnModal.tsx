@@ -198,7 +198,7 @@ export const RentVsOwnModal: React.FC<Props> = ({
         </div>
 
         {/* 5 Years */}
-        <div className="p-4 bg-gradient-to-b from-cyan-950/20 to-slate-950 border border-cyan-500/30 rounded-xl relative overflow-hidden">
+        <div className="p-4 bg-[#F1FAF7] border border-cyan-500/30 rounded-xl relative overflow-hidden">
           <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider block mb-1">
             5-Year Wealth Milestone
           </span>

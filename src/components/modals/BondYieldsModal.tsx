@@ -47,7 +47,7 @@ export const BondYieldsModal: React.FC<Props> = ({
       maxWidth="max-w-5xl"
     >
       {/* Golden Rule Callout */}
-      <div className="p-4 bg-gradient-to-r from-cyan-950/40 via-slate-900 to-indigo-950/40 border border-cyan-500/30 rounded-xl">
+      <div className="p-4 bg-[#EAF7F2] border border-cyan-500/30 rounded-xl">
         <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
           <Info className="w-4 h-4" />
           The Fundamental Law of Mortgage Bonds

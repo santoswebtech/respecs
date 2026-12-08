@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Header, NavSelection } from './components/Header';
 import { EconomicTicker } from './components/EconomicTicker';
-import { LiveNewsTicker } from './components/LiveNewsTicker';
 import { HomeSummaryView } from './components/views/HomeSummaryView';
 import { MarketLowDownView } from './components/views/MarketLowDownView';
 import { HousingInventoryView } from './components/views/HousingInventoryView';
@@ -17,11 +16,16 @@ import {
   LocationData,
   MarketLowDownTab,
   PrimaryNavSection,
+  DepthLevel,
 } from './types';
 
 export default function App() {
   const [selectedLocationId, setSelectedLocationId] = useState<string>('las-vegas-nv');
   const [activeSection, setActiveSection] = useState<PrimaryNavSection>('home');
+  const [depth, setDepth] = useState<DepthLevel>(() => {
+    const saved = window.localStorage.getItem('plotpulse-depth');
+    return saved === 'more' || saved === 'dirty' ? saved : 'short';
+  });
 
   // Sub-tab state per primary navigation menu
   const [marketTab, setMarketTab] = useState<MarketLowDownTab>('capital_markets');
@@ -69,36 +73,42 @@ export default function App() {
     }
   };
 
+  const handleDepthChange = (nextDepth: DepthLevel) => {
+    setDepth(nextDepth);
+    window.localStorage.setItem('plotpulse-depth', nextDepth);
+  };
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="plotpulse-theme min-h-screen bg-[#FFF8EE] text-[#1E293B] flex flex-col font-sans">
       {/* 1. Top Navigation Menu Bar with Hover/Click Submenus */}
       <Header
         activeSection={activeSection}
         activeSubTab={activeSubTab}
         onNavigate={handleNavigate}
+        depth={depth}
+        onDepthChange={handleDepthChange}
+        onSelectLocation={setSelectedLocationId}
+        selectedLocationId={selectedLocationId}
+        locations={locations}
       />
 
       {/* 2. Live Market Ticker Bar */}
-      <EconomicTicker
-        indicators={market.indicators}
-        sources={market.sources}
-        lastUpdated={market.lastUpdated}
-        isLoading={market.isLoading}
-        isRefreshing={market.isRefreshing}
-        onRefreshNow={market.refreshNow}
-        onSelectMarketTab={(tab) =>
-          handleNavigate({ section: 'market_low_down', subTab: tab })
-        }
-        onOpenDefinitions={() =>
-          handleNavigate({ section: 'learn', subTab: 'definitions' })
-        }
-      />
-
-      {/* 3. Live News Ticker Bar */}
-      <LiveNewsTicker
-        newsFeed={market.newsFeed}
-        isLive={market.sources.news?.status === 'live'}
-      />
+      {depth === 'dirty' && (
+        <EconomicTicker
+          indicators={market.indicators}
+          sources={market.sources}
+          lastUpdated={market.lastUpdated}
+          isLoading={market.isLoading}
+          isRefreshing={market.isRefreshing}
+          onRefreshNow={market.refreshNow}
+          onSelectMarketTab={(tab) =>
+            handleNavigate({ section: 'market_low_down', subTab: tab })
+          }
+          onOpenDefinitions={() =>
+            handleNavigate({ section: 'learn', subTab: 'definitions' })
+          }
+        />
+      )}
 
       {/* 4. Dynamic View Content Based on Selected Navigation Menu */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -131,6 +141,7 @@ export default function App() {
             onNavigateHousingInventory={(tab) =>
               handleNavigate({ section: 'housing_inventory', subTab: tab })
             }
+            depth={depth}
           />
         )}
 
@@ -185,10 +196,10 @@ export default function App() {
       </main>
 
       {/* Clean Minimal Footer */}
-      <footer className="mt-12 border-t border-slate-800/80 bg-slate-950/80 py-7 text-xs text-slate-500">
+      <footer className="mt-12 border-t border-[#D9E5DF] bg-white/70 py-7 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-300">RealtySpecs</span>
+            <span className="font-bold text-[#1E293B]">PlotPulse</span>
             <span>·</span>
             <span>Real Estate & Mortgage Market Intelligence Platform</span>
           </div>

@@ -48,14 +48,14 @@ export const SubmarketHeatMap: React.FC<Props> = ({ location, onSelectSubmarket 
     if (activeMetric === 'priceCutRate' || activeMetric === 'inventoryYoY') {
       // higher is warmer amber
       return {
-        backgroundColor: `rgba(245, 158, 11, ${0.1 + intensity * 0.35})`,
-        borderColor: `rgba(245, 158, 11, ${0.2 + intensity * 0.6})`,
+        backgroundColor: `rgba(245, 158, 43, ${0.1 + intensity * 0.35})`,
+        borderColor: `rgba(245, 158, 43, ${0.2 + intensity * 0.6})`,
       };
     }
     // standard cyan/emerald heat
     return {
-      backgroundColor: `rgba(6, 182, 212, ${0.1 + intensity * 0.35})`,
-      borderColor: `rgba(6, 182, 212, ${0.2 + intensity * 0.6})`,
+      backgroundColor: `rgba(15, 118, 110, ${0.1 + intensity * 0.35})`,
+      borderColor: `rgba(15, 118, 110, ${0.2 + intensity * 0.6})`,
     };
   };
 
@@ -80,6 +80,8 @@ export const SubmarketHeatMap: React.FC<Props> = ({ location, onSelectSubmarket 
           {metrics.map((m) => (
             <button
               key={m.id}
+              type="button"
+              aria-pressed={activeMetric === m.id}
               onClick={() => setActiveMetric(m.id)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap ${
                 activeMetric === m.id
@@ -102,14 +104,17 @@ export const SubmarketHeatMap: React.FC<Props> = ({ location, onSelectSubmarket 
           const isSelected = selectedSubmarket.id === sub.id;
 
           return (
-            <div
+            <button
               key={sub.id}
+              type="button"
               onClick={() => {
                 setSelectedSubmarketId(sub.id);
                 if (onSelectSubmarket) onSelectSubmarket(sub);
               }}
+              aria-pressed={isSelected}
+              aria-label={`${sub.name}, ${currentMetricDef.format(val)}`}
               style={heatStyle}
-              className={`p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden group ${
+              className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer relative overflow-hidden group ${
                 isSelected ? 'ring-2 ring-cyan-400 shadow-lg' : 'hover:scale-[1.01]'
               }`}
             >
@@ -124,8 +129,8 @@ export const SubmarketHeatMap: React.FC<Props> = ({ location, onSelectSubmarket 
                   <span className="text-sm font-bold font-mono text-white tabular-nums block">
                     {currentMetricDef.format(val)}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
-                    Heat: {Math.round(intensity * 100)}%
+                  <span className="text-[10px] text-slate-500 font-mono" title="Heat score: 100 is hottest in the valley">
+                    {Math.round(intensity * 100)}% = {intensity >= 0.67 ? 'hottest' : intensity >= 0.34 ? 'active' : 'cooler'}
                   </span>
                 </div>
               </div>
@@ -145,7 +150,7 @@ export const SubmarketHeatMap: React.FC<Props> = ({ location, onSelectSubmarket 
                   <span>{sub.daysOnMarket}d</span>
                 </div>
               </div>
-            </div>
+            </button>
           );
         })}
       </div>
