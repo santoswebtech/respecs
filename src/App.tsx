@@ -199,7 +199,9 @@ export default function App() {
       <footer className="mt-12 border-t border-[#D9E5DF] bg-white/70 py-7 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-bold text-[#1E293B]">PlotPulse</span>
+            <span className="font-bold text-[#1E293B]">
+              Plot<span className="text-[#0F766E]">Pulse</span>
+            </span>
             <span>·</span>
             <span>Real Estate & Mortgage Market Intelligence Platform</span>
           </div>

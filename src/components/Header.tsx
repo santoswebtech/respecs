@@ -62,8 +62,10 @@ export const Header: React.FC<HeaderProps> = ({
             className="flex shrink-0 items-center gap-2 text-xl font-extrabold tracking-tight text-[#1E293B]"
             aria-label="PlotPulse home"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#0F766E] text-sm text-white">PP</span>
-            <span>PlotPulse</span>
+            <img src="/assets/plotpulse-mark.svg" alt="" aria-hidden="true" className="h-9 w-9 shrink-0" />
+            <span>
+              Plot<span className="text-[#0F766E]">Pulse</span>
+            </span>
           </button>
 
           <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex" aria-label="Primary navigation">
