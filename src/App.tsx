@@ -1,5 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { getIdTokenResult, onIdTokenChanged, User } from 'firebase/auth';
 import { Header, NavSelection } from './components/Header';
+import { AccountModal } from './components/AccountModal';
+import { auth } from './firebase';
 import { EconomicTicker } from './components/EconomicTicker';
 import { HomeSummaryView } from './components/views/HomeSummaryView';
 import { MarketLowDownView } from './components/views/MarketLowDownView';
@@ -20,6 +23,11 @@ import {
 } from './types';
 
 export default function App() {
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [authErrorMessage, setAuthErrorMessage] = useState('');
   const [selectedLocationId, setSelectedLocationId] = useState<string>('las-vegas-nv');
   const [activeSection, setActiveSection] = useState<PrimaryNavSection>('home');
   const [depth, setDepth] = useState<DepthLevel>(() => {
@@ -34,8 +42,63 @@ export default function App() {
   const [calculatorsTab, setCalculatorsTab] = useState<CalculatorsTab>('rent_vs_own');
   const [learnTab, setLearnTab] = useState<LearnTab>('definitions');
 
+  useEffect(() => {
+    let active = true;
+    const unsubscribe = onIdTokenChanged(auth, async (user) => {
+      if (!active) return;
+      setAuthUser(user);
+      setAuthErrorMessage('');
+      setIsAdmin(false);
+      if (!user) {
+        setAuthLoading(false);
+        return;
+      }
+
+      try {
+        const token = await getIdTokenResult(user);
+        if (active && auth.currentUser?.uid === user.uid) {
+          setIsAdmin(token.claims.admin === true);
+        }
+      } catch (error) {
+        if (active && auth.currentUser?.uid === user.uid) {
+          setIsAdmin(false);
+          setAuthErrorMessage(
+            error instanceof Error ? error.message : 'Unable to verify your account session.',
+          );
+        }
+      } finally {
+        if (active) setAuthLoading(false);
+      }
+    });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
+
   const market = useLiveMarketData();
   const locations = market.locations;
+
+  if (authLoading) {
+    return (
+      <div className="plotpulse-theme flex min-h-screen items-center justify-center bg-[#FFF8EE] text-[#1E293B] font-sans">
+        <p role="status" className="text-sm font-semibold text-[#475569]">Restoring your account session…</p>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <div className="plotpulse-theme min-h-screen bg-[#FFF8EE] text-[#1E293B] font-sans">
+        <AccountModal
+          user={null}
+          isAdmin={false}
+          required
+          onProfileUpdated={() => setAuthUser(auth.currentUser)}
+        />
+      </div>
+    );
+  }
 
   const currentLocation: LocationData =
     locations.find((loc) => loc.id === selectedLocationId) || locations[0];
@@ -90,6 +153,8 @@ export default function App() {
         onSelectLocation={setSelectedLocationId}
         selectedLocationId={selectedLocationId}
         locations={locations}
+        accountLabel={authUser?.displayName || (authUser ? 'Account' : 'Sign in')}
+        onOpenAccount={() => setAccountOpen(true)}
       />
 
       {/* 2. Live Market Ticker Bar */}
@@ -112,6 +177,11 @@ export default function App() {
 
       {/* 4. Dynamic View Content Based on Selected Navigation Menu */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        {authErrorMessage && (
+          <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            Unable to verify your account session: {authErrorMessage}
+          </div>
+        )}
         {market.errorMessage && (
           <div className="px-4 py-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-200">
             <span>
@@ -239,6 +309,14 @@ export default function App() {
           </div>
         </div>
       </footer>
+      {accountOpen && (
+        <AccountModal
+          user={authUser}
+          isAdmin={isAdmin}
+          onClose={() => setAccountOpen(false)}
+          onProfileUpdated={() => setAuthUser(auth.currentUser)}
+        />
+      )}
     </div>
   );
 }

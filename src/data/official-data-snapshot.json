@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "refreshedAt": "2026-12-08T07:03:47.952Z",
+  "refreshedAt": "2026-12-09T23:35:28.413Z",
   "sources": {
     "census-acs-2025": {
       "id": "census-acs-2025",
       "name": "U.S. Census Bureau ACS 1-Year Estimates",
       "url": "https://api.census.gov/data/2025/acs/acs1",
       "status": "live",
-      "refreshedAt": "2026-12-08T07:03:47.952Z",
+      "refreshedAt": "2026-12-09T23:35:28.413Z",
       "recordCount": 536,
       "sha256": "466f16c0688620c1467aaba0b8075b34d556637254ac068ef2e6a3acf23a4f54"
     },
@@ -16,7 +16,7 @@
       "name": "Realtor.com Monthly Metro Housing Inventory",
       "url": "https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/RDC_Inventory_Core_Metrics_Metro.csv",
       "status": "live",
-      "refreshedAt": "2026-12-08T07:03:47.952Z",
+      "refreshedAt": "2026-12-09T23:35:28.413Z",
       "recordCount": 936,
       "sha256": "b42eb18183c2ef08dc8eb2b2626b74c66bcbc9bf9351488b310ff36c0fb4fb32"
     }

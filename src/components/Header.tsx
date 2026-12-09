@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, UserRound, X } from 'lucide-react';
 import { DepthLevel, LocationData, PrimaryNavSection } from '../types';
 
 export interface NavSelection {
@@ -16,6 +16,8 @@ interface HeaderProps {
   onSelectLocation: (id: string) => void;
   selectedLocationId: string;
   locations: LocationData[];
+  accountLabel: string;
+  onOpenAccount: () => void;
 }
 
 const NAV_ITEMS: Array<{ id: PrimaryNavSection; label: string; subTab?: string }> = [
@@ -41,6 +43,8 @@ export const Header: React.FC<HeaderProps> = ({
   onSelectLocation,
   selectedLocationId,
   locations,
+  accountLabel,
+  onOpenAccount,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [depthNotice, setDepthNotice] = useState('');
@@ -104,8 +108,17 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             type="button"
+            onClick={onOpenAccount}
+            className="ml-auto flex shrink-0 items-center gap-1.5 rounded-lg border border-[#CBD5D1] px-2.5 py-2 text-xs font-bold text-[#334155] transition-colors hover:bg-[#EDF6F2] sm:px-3"
+          >
+            <UserRound className="h-4 w-4" aria-hidden="true" />
+            <span className="max-w-24 truncate sm:max-w-36">{accountLabel}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setMobileOpen((open) => !open)}
-            className="ml-auto rounded-lg border border-[#D9E5DF] p-2 lg:hidden"
+            className="rounded-lg border border-[#D9E5DF] p-2 lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
