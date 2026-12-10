@@ -1521,10 +1521,11 @@ async function getNonAdminUser(uid) {
 }
 var listManagedUsers = onCall(callableOptions, async (request) => {
   requireAdmin(request);
-  const pageToken = request.data?.pageToken;
-  if (pageToken !== void 0 && typeof pageToken !== "string") {
+  const rawPageToken = request.data?.pageToken;
+  if (rawPageToken !== void 0 && rawPageToken !== null && typeof rawPageToken !== "string") {
     throw new HttpsError("invalid-argument", "Invalid page token.");
   }
+  const pageToken = typeof rawPageToken === "string" ? rawPageToken : void 0;
   const result = await adminAuth.listUsers(MAX_PAGE_SIZE, pageToken || void 0);
   return {
     users: result.users.filter((user) => user.customClaims?.admin !== true).map(toManagedUser),

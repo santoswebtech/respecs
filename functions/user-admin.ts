@@ -56,11 +56,12 @@ async function getNonAdminUser(uid: string): Promise<UserRecord> {
 
 export const listManagedUsers = onCall(callableOptions, async (request) => {
   requireAdmin(request);
-  const pageToken = request.data?.pageToken;
-  if (pageToken !== undefined && typeof pageToken !== 'string') {
+  const rawPageToken = request.data?.pageToken;
+  if (rawPageToken !== undefined && rawPageToken !== null && typeof rawPageToken !== 'string') {
     throw new HttpsError('invalid-argument', 'Invalid page token.');
   }
 
+  const pageToken = typeof rawPageToken === 'string' ? rawPageToken : undefined;
   const result = await adminAuth.listUsers(MAX_PAGE_SIZE, pageToken || undefined);
   return {
     users: result.users

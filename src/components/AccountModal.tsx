@@ -60,7 +60,9 @@ function getErrorMessage(error: unknown): string {
     if (code === 'auth/too-many-requests') return 'Too many attempts. Wait a little and try again.';
     if (code === 'functions/permission-denied') return 'You do not have permission to manage this account.';
     if (code === 'functions/not-found') return 'That account no longer exists. Refresh the list and try again.';
-    if (code === 'functions/unauthenticated') return 'Your session expired. Sign in again and retry.';
+    if (code === 'functions/unauthenticated') {
+      return 'This request was rejected as unauthenticated. Check your sign-in and App Check configuration, then retry.';
+    }
   }
   return error instanceof Error ? error.message : 'Something went wrong. Please try again.';
 }
@@ -92,7 +94,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
     setUsersLoading(true);
     if (!preserveError) setErrorMessage('');
     try {
-      const result = await listManagedUsers({ pageToken });
+      const result = await listManagedUsers(pageToken === undefined ? {} : { pageToken });
       setUsers((current) => append ? [...current, ...result.data.users] : result.data.users);
       setNextPageToken(result.data.nextPageToken);
     } catch (error) {
