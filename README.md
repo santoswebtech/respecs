@@ -26,7 +26,7 @@ Set the `CENSUS_API_KEY` and `FRED_API_KEY` secrets with `firebase functions:sec
 
 ## Firebase Authentication and account security
 
-The app requires Firebase Authentication email/password sign-in before rendering market views. On startup it waits for Firebase to restore the current session, then shows the sign-in/sign-up screen if there is no authenticated user. Account profile names live in Firebase Authentication. Admin user management is performed by authenticated Cloud Functions using the Firebase Admin SDK; admin status is an Auth custom claim and cannot be granted from the browser. Account deletion removes the Firebase Authentication account (there is currently no per-user Firestore data to delete).
+The app requires Firebase Authentication email/password sign-in before rendering market views. On startup it waits for Firebase to restore the current session, then shows the sign-in/sign-up screen if there is no authenticated user. Account profile names live in Firebase Authentication. Admin user management is performed by authenticated Cloud Functions using the Firebase Admin SDK; admin status is an Auth custom claim and cannot be granted from the browser. Self-service account deletion is not currently available; admins can delete non-admin Firebase Authentication accounts. There is no per-user Firestore data to delete.
 
 ### Firebase Console setup
 

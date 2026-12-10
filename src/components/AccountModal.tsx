@@ -1,9 +1,6 @@
 import React, { FormEvent, useEffect, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
-  deleteUser,
-  EmailAuthProvider,
-  reauthenticateWithCredential,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -79,7 +76,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   const [email, setEmail] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [password, setPassword] = useState('');
-  const [deletePassword, setDeletePassword] = useState('');
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -148,25 +144,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
       await updateProfile(user, { displayName: displayName.trim() });
       onProfileUpdated();
       setMessage('Profile updated.');
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleDeleteOwnAccount = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!user?.email) return;
-    if (!window.confirm('Permanently delete your account? This cannot be undone.')) return;
-    setBusy(true);
-    setErrorMessage('');
-    setMessage('');
-    try {
-      const credential = EmailAuthProvider.credential(user.email, deletePassword);
-      await reauthenticateWithCredential(user, credential);
-      await deleteUser(user);
-      onClose?.();
     } catch (error) {
       setErrorMessage(getErrorMessage(error));
     } finally {
@@ -413,15 +390,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 <input required maxLength={80} autoComplete="name" className={inputClass} value={displayName || user.displayName || ''} onChange={(event) => setDisplayName(event.target.value)} />
               </label>
               <button type="submit" disabled={busy} className={primaryButtonClass}>Save profile</button>
-            </form>
-
-            <form onSubmit={handleDeleteOwnAccount} className="rounded-xl border border-red-200 bg-red-50/60 p-4">
-              <h3 className="font-bold text-red-900">Delete your account</h3>
-              <p className="mt-1 text-xs text-red-800">Re-enter your password to confirm. Your Firebase Authentication account will be permanently deleted.</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <input required type="password" autoComplete="current-password" aria-label="Current password to confirm account deletion" placeholder="Current password" className={`${inputClass} min-w-48 flex-1`} value={deletePassword} onChange={(event) => setDeletePassword(event.target.value)} />
-                <button type="submit" disabled={busy} className="rounded-lg bg-red-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-60">Delete account</button>
-              </div>
             </form>
 
             {isAdmin && (
