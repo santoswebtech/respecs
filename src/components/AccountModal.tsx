@@ -1,4 +1,4 @@
-import React, { FormEvent, useEffect, useState } from 'react';
+import React, { FormEvent, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   sendEmailVerification,
@@ -8,8 +8,7 @@ import {
   updateProfile,
   User,
 } from 'firebase/auth';
-import { httpsCallable } from 'firebase/functions';
-import { auth, functions } from '../firebase';
+import { auth } from '../firebase';
 
 interface AccountModalProps {
   user: User | null;
@@ -19,33 +18,7 @@ interface AccountModalProps {
   required?: boolean;
 }
 
-interface ManagedUser {
-  uid: string;
-  email: string;
-  displayName: string;
-  disabled: boolean;
-  creationTime: string;
-  lastSignInTime: string | null;
-}
-
 type AuthMode = 'sign-in' | 'sign-up' | 'reset-password';
-
-const listManagedUsers = httpsCallable<
-  { pageToken?: string },
-  { users: ManagedUser[]; nextPageToken: string | null }
->(functions, 'listManagedUsers');
-const createManagedUser = httpsCallable<
-  { email: string; displayName: string },
-  { uid: string; email: string; displayName: string }
->(functions, 'createManagedUser');
-const updateManagedUser = httpsCallable<
-  { uid: string; email: string; displayName: string; disabled: boolean },
-  ManagedUser
->(functions, 'updateManagedUser');
-const deleteManagedUser = httpsCallable<{ uid: string }, { uid: string }>(
-  functions,
-  'deleteManagedUser',
-);
 
 function getErrorMessage(error: unknown): string {
   if (error && typeof error === 'object' && 'code' in error) {
@@ -53,16 +26,11 @@ function getErrorMessage(error: unknown): string {
     if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
       return 'The email or password is incorrect.';
     }
-    if (code === 'auth/email-already-in-use' || code === 'functions/already-exists') {
+    if (code === 'auth/email-already-in-use') {
       return 'An account already uses that email address.';
     }
     if (code === 'auth/weak-password') return 'Choose a stronger password (at least 12 characters).';
     if (code === 'auth/too-many-requests') return 'Too many attempts. Wait a little and try again.';
-    if (code === 'functions/permission-denied') return 'You do not have permission to manage this account.';
-    if (code === 'functions/not-found') return 'That account no longer exists. Refresh the list and try again.';
-    if (code === 'functions/unauthenticated') {
-      return 'This request was rejected as unauthenticated. Check your sign-in and App Check configuration, then retry.';
-    }
   }
   return error instanceof Error ? error.message : 'Something went wrong. Please try again.';
 }
@@ -81,32 +49,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const [users, setUsers] = useState<ManagedUser[]>([]);
-  const [nextPageToken, setNextPageToken] = useState<string | null>(null);
-  const [usersLoading, setUsersLoading] = useState(false);
-  const [editingUser, setEditingUser] = useState<ManagedUser | null>(null);
-  const [newUserMode, setNewUserMode] = useState(false);
-  const [adminEmail, setAdminEmail] = useState('');
-  const [adminDisplayName, setAdminDisplayName] = useState('');
-  const [adminDisabled, setAdminDisabled] = useState(false);
-
-  const loadUsers = async (pageToken?: string, append = false, preserveError = false) => {
-    setUsersLoading(true);
-    if (!preserveError) setErrorMessage('');
-    try {
-      const result = await listManagedUsers(pageToken === undefined ? {} : { pageToken });
-      setUsers((current) => append ? [...current, ...result.data.users] : result.data.users);
-      setNextPageToken(result.data.nextPageToken);
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error));
-    } finally {
-      setUsersLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (user && isAdmin) void loadUsers();
-  }, [user?.uid, isAdmin]);
 
   const handleAuthSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -146,98 +88,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
       await updateProfile(user, { displayName: displayName.trim() });
       onProfileUpdated();
       setMessage('Profile updated.');
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleCreateManagedUser = async (event: FormEvent) => {
-    event.preventDefault();
-    setBusy(true);
-    setErrorMessage('');
-    setMessage('');
-    try {
-      const result = await createManagedUser({
-        email: adminEmail.trim(),
-        displayName: adminDisplayName.trim(),
-      });
-      let setupEmailError = '';
-      try {
-        await sendPasswordResetEmail(auth, result.data.email);
-        setMessage(`Account created. A password setup email was sent to ${result.data.email}.`);
-      } catch (emailError) {
-        setupEmailError = `Account created, but the password setup email could not be sent: ${getErrorMessage(emailError)}`;
-      }
-      setAdminEmail('');
-      setAdminDisplayName('');
-      setNewUserMode(false);
-      await loadUsers(undefined, false, true);
-      if (setupEmailError) setErrorMessage(setupEmailError);
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const beginEdit = (managedUser: ManagedUser) => {
-    setEditingUser(managedUser);
-    setAdminEmail(managedUser.email);
-    setAdminDisplayName(managedUser.displayName);
-    setAdminDisabled(managedUser.disabled);
-    setNewUserMode(false);
-    setMessage('');
-    setErrorMessage('');
-  };
-
-  const handleUpdateManagedUser = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!editingUser) return;
-    setBusy(true);
-    setErrorMessage('');
-    setMessage('');
-    try {
-      await updateManagedUser({
-        uid: editingUser.uid,
-        email: adminEmail.trim(),
-        displayName: adminDisplayName.trim(),
-        disabled: adminDisabled,
-      });
-      setEditingUser(null);
-      setMessage('Account updated.');
-      await loadUsers();
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleDeleteManagedUser = async (managedUser: ManagedUser) => {
-    if (!window.confirm(`Permanently delete ${managedUser.email}? This cannot be undone.`)) return;
-    setBusy(true);
-    setErrorMessage('');
-    setMessage('');
-    try {
-      await deleteManagedUser({ uid: managedUser.uid });
-      setUsers((current) => current.filter((entry) => entry.uid !== managedUser.uid));
-      setMessage('Account deleted.');
-    } catch (error) {
-      setErrorMessage(getErrorMessage(error));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const handleResendSetupEmail = async (managedUser: ManagedUser) => {
-    setBusy(true);
-    setErrorMessage('');
-    setMessage('');
-    try {
-      await sendPasswordResetEmail(auth, managedUser.email);
-      setMessage(`A password setup email was sent to ${managedUser.email}.`);
     } catch (error) {
       setErrorMessage(getErrorMessage(error));
     } finally {
@@ -394,81 +244,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               <button type="submit" disabled={busy} className={primaryButtonClass}>Save profile</button>
             </form>
 
-            {isAdmin && (
-              <section className="border-t border-[#D9E5DF] pt-5">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-lg font-extrabold text-[#1E293B]">User administration</h3>
-                    <p className="text-xs text-[#64748B]">Only non-admin accounts can be managed here.</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNewUserMode(true);
-                      setEditingUser(null);
-                      setAdminEmail('');
-                      setAdminDisplayName('');
-                      setErrorMessage('');
-                      setMessage('');
-                    }}
-                    className={primaryButtonClass}
-                  >
-                    Create user
-                  </button>
-                </div>
-
-                {(newUserMode || editingUser) && (
-                  <form onSubmit={newUserMode ? handleCreateManagedUser : handleUpdateManagedUser} className="mb-5 grid gap-3 rounded-xl border border-[#D9E5DF] bg-white p-4 sm:grid-cols-2">
-                    <label className="block space-y-1 text-sm font-semibold text-[#334155]">
-                      Email
-                      <input required type="email" autoComplete="email" className={inputClass} value={adminEmail} onChange={(event) => setAdminEmail(event.target.value)} />
-                    </label>
-                    <label className="block space-y-1 text-sm font-semibold text-[#334155]">
-                      Display name
-                      <input required maxLength={80} className={inputClass} value={adminDisplayName} onChange={(event) => setAdminDisplayName(event.target.value)} />
-                    </label>
-                    {editingUser && (
-                      <label className="flex items-center gap-2 text-sm font-semibold text-[#334155] sm:col-span-2">
-                        <input type="checkbox" checked={adminDisabled} onChange={(event) => setAdminDisabled(event.target.checked)} />
-                        Disable this account
-                      </label>
-                    )}
-                    <div className="flex gap-2 sm:col-span-2">
-                      <button type="submit" disabled={busy} className={primaryButtonClass}>{newUserMode ? 'Create and send setup email' : 'Save changes'}</button>
-                      <button type="button" onClick={() => { setNewUserMode(false); setEditingUser(null); }} className="rounded-lg border border-[#CBD5D1] px-4 py-2.5 text-sm font-bold text-[#475569]">Cancel</button>
-                    </div>
-                  </form>
-                )}
-
-                <div className="space-y-2">
-                  {users.map((managedUser) => (
-                    <article key={managedUser.uid} className="flex flex-col gap-3 rounded-xl border border-[#D9E5DF] bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-bold text-[#1E293B]">{managedUser.displayName || 'Unnamed account'}</p>
-                        <p className="truncate text-xs text-[#64748B]">{managedUser.email}</p>
-                        <p className="mt-1 text-[11px] text-[#64748B]">
-                          {managedUser.disabled ? 'Disabled' : 'Active'} · Last sign-in: {managedUser.lastSignInTime ? new Date(managedUser.lastSignInTime).toLocaleDateString() : 'Never'}
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 flex-wrap gap-2">
-                        <button type="button" disabled={busy} onClick={() => void handleResendSetupEmail(managedUser)} className="rounded-lg border border-[#CBD5D1] px-2.5 py-1.5 text-xs font-bold text-[#334155] disabled:opacity-60">Send setup email</button>
-                        <button type="button" disabled={busy} onClick={() => beginEdit(managedUser)} className="rounded-lg border border-[#CBD5D1] px-2.5 py-1.5 text-xs font-bold text-[#334155] disabled:opacity-60">Edit</button>
-                        <button type="button" disabled={busy} onClick={() => void handleDeleteManagedUser(managedUser)} className="rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-bold text-red-700 disabled:opacity-60">Delete</button>
-                      </div>
-                    </article>
-                  ))}
-                  {users.length === 0 && !usersLoading && (
-                    <p className="rounded-lg bg-white p-4 text-sm text-[#64748B]">No non-admin accounts found.</p>
-                  )}
-                  {usersLoading && <p className="text-sm text-[#64748B]">Loading accounts…</p>}
-                  {nextPageToken && (
-                    <button type="button" disabled={usersLoading} onClick={() => void loadUsers(nextPageToken, true)} className="rounded-lg border border-[#CBD5D1] px-3 py-2 text-sm font-bold text-[#334155] disabled:opacity-60">
-                      Load more
-                    </button>
-                  )}
-                </div>
-              </section>
-            )}
           </div>
         )}
       </section>
