@@ -33,7 +33,6 @@ interface AccountModalProps {
   live30YearRate: number;
   isAdmin: boolean;
   onClose?: () => void;
-  onContinueAsGuest?: () => void;
   onProfileUpdated: () => Promise<void> | void;
   onScenariosUpdated: () => Promise<void> | void;
   onApplyLocationAndDepth: (locationId: string, nextDepth: DepthLevel) => void;
@@ -97,7 +96,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   live30YearRate,
   isAdmin,
   onClose,
-  onContinueAsGuest,
   onProfileUpdated,
   onScenariosUpdated,
   onApplyLocationAndDepth,
@@ -452,15 +450,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 </button>
               )}
 
-              {required && onContinueAsGuest && (
-                <button
-                  type="button"
-                  onClick={onContinueAsGuest}
-                  className="font-semibold text-[#64748B] hover:text-[#1E293B] hover:underline cursor-pointer"
-                >
-                  Browse market preview
-                </button>
-              )}
             </div>
           </div>
         ) : (

@@ -33,7 +33,6 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
-  const [guestMode, setGuestMode] = useState(false);
   const [authErrorMessage, setAuthErrorMessage] = useState('');
   const [userProfile, setUserProfile] = useState<UserProfileRecord | null>(null);
   const [savedScenarios, setSavedScenarios] = useState<SavedScenarioRecord[]>([]);
@@ -157,7 +156,7 @@ export default function App() {
     );
   }
 
-  if (!authUser && !guestMode) {
+  if (!authUser) {
     return (
       <div className="plotpulse-theme min-h-screen bg-[#FFF8EE] text-[#1E293B] font-sans">
         <AccountModal
@@ -171,7 +170,6 @@ export default function App() {
           live30YearRate={market.current30YearRate}
           isAdmin={false}
           required
-          onContinueAsGuest={() => setGuestMode(true)}
           onProfileUpdated={() => {
             setAuthUser(auth.currentUser);
             return syncAccountData(auth.currentUser);
