@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { getIdTokenResult, onIdTokenChanged, User } from 'firebase/auth';
 import { Header, NavSelection } from './components/Header';
 import { AccountModal } from './components/AccountModal';
@@ -11,6 +11,12 @@ import { FinancingOptionsView } from './components/views/FinancingOptionsView';
 import { CalculatorsView } from './components/views/CalculatorsView';
 import { LearnView } from './components/views/LearnView';
 import { useLiveMarketData } from './hooks/useLiveMarketData';
+import {
+  ensureUserProfile,
+  listSavedScenarios,
+  SavedScenarioRecord,
+  UserProfileRecord,
+} from './services/userService';
 import {
   CalculatorsTab,
   FinancingOptionsTab,
@@ -27,7 +33,12 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [guestMode, setGuestMode] = useState(false);
   const [authErrorMessage, setAuthErrorMessage] = useState('');
+  const [userProfile, setUserProfile] = useState<UserProfileRecord | null>(null);
+  const [savedScenarios, setSavedScenarios] = useState<SavedScenarioRecord[]>([]);
+  const [scenariosLoading, setScenariosLoading] = useState(false);
+
   const [selectedLocationId, setSelectedLocationId] = useState<string>('las-vegas-nv');
   const [activeSection, setActiveSection] = useState<PrimaryNavSection>('home');
   const [depth, setDepth] = useState<DepthLevel>(() => {
@@ -42,6 +53,48 @@ export default function App() {
   const [calculatorsTab, setCalculatorsTab] = useState<CalculatorsTab>('rent_vs_own');
   const [learnTab, setLearnTab] = useState<LearnTab>('definitions');
 
+  const syncAccountData = useCallback(
+    async (user: User | null) => {
+      if (!user) {
+        setUserProfile(null);
+        setSavedScenarios([]);
+        return;
+      }
+
+      if (!user.emailVerified) {
+        setUserProfile(null);
+        setSavedScenarios([]);
+        return;
+      }
+
+      try {
+        const profile = await ensureUserProfile(user, {
+          preferredLocationId: selectedLocationId,
+          preferredDepth: depth,
+        });
+        if (profile && auth.currentUser?.uid === user.uid) {
+          setUserProfile(profile);
+          setSelectedLocationId(profile.preferredLocationId);
+          setDepth(profile.preferredDepth);
+          window.localStorage.setItem('plotpulse-depth', profile.preferredDepth);
+        }
+
+        setScenariosLoading(true);
+        const scenarios = await listSavedScenarios(user.uid);
+        if (auth.currentUser?.uid === user.uid) {
+          setSavedScenarios(scenarios);
+        }
+      } catch (error) {
+        setAuthErrorMessage(
+          error instanceof Error ? error.message : 'Unable to sync your saved account data.',
+        );
+      } finally {
+        setScenariosLoading(false);
+      }
+    },
+    [selectedLocationId, depth],
+  );
+
   useEffect(() => {
     let active = true;
     const unsubscribe = onIdTokenChanged(auth, async (user) => {
@@ -49,7 +102,10 @@ export default function App() {
       setAuthUser(user);
       setAuthErrorMessage('');
       setIsAdmin(false);
+
       if (!user) {
+        setUserProfile(null);
+        setSavedScenarios([]);
         setAuthLoading(false);
         return;
       }
@@ -70,11 +126,23 @@ export default function App() {
         if (active) setAuthLoading(false);
       }
     });
+
     return () => {
       active = false;
       unsubscribe();
     };
   }, []);
+
+  const authUid = authUser?.uid ?? null;
+  const authEmailVerified = authUser?.emailVerified ?? false;
+
+  useEffect(() => {
+    if (!authLoading && authUser && authEmailVerified) {
+      void syncAccountData(authUser);
+    }
+    // Intentionally keyed on uid & verification status to avoid re-fetching on state toggles
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authLoading, authUid, authEmailVerified]);
 
   const market = useLiveMarketData();
   const locations = market.locations;
@@ -82,19 +150,37 @@ export default function App() {
   if (authLoading) {
     return (
       <div className="plotpulse-theme flex min-h-screen items-center justify-center bg-[#FFF8EE] text-[#1E293B] font-sans">
-        <p role="status" className="text-sm font-semibold text-[#475569]">Restoring your account session…</p>
+        <p role="status" className="text-sm font-semibold text-[#475569]">
+          Restoring your account session…
+        </p>
       </div>
     );
   }
 
-  if (!authUser) {
+  if (!authUser && !guestMode) {
     return (
       <div className="plotpulse-theme min-h-screen bg-[#FFF8EE] text-[#1E293B] font-sans">
         <AccountModal
           user={null}
+          profile={null}
+          scenarios={[]}
+          scenariosLoading={false}
+          locations={locations}
+          selectedLocationId={selectedLocationId}
+          depth={depth}
+          live30YearRate={market.current30YearRate}
           isAdmin={false}
           required
-          onProfileUpdated={() => setAuthUser(auth.currentUser)}
+          onContinueAsGuest={() => setGuestMode(true)}
+          onProfileUpdated={() => {
+            setAuthUser(auth.currentUser);
+            return syncAccountData(auth.currentUser);
+          }}
+          onScenariosUpdated={() => syncAccountData(auth.currentUser)}
+          onApplyLocationAndDepth={(locId, nextDepth) => {
+            setSelectedLocationId(locId);
+            setDepth(nextDepth);
+          }}
         />
       </div>
     );
@@ -118,7 +204,6 @@ export default function App() {
 
   const handleNavigate = ({ section, subTab }: NavSelection) => {
     setActiveSection(section);
-
     if (section === 'market_low_down' && subTab) {
       setMarketTab(subTab as MarketLowDownTab);
     } else if (section === 'housing_inventory' && subTab) {
@@ -130,13 +215,18 @@ export default function App() {
     } else if (section === 'learn' && subTab) {
       setLearnTab(subTab as LearnTab);
     }
-
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   const handleDepthChange = (nextDepth: DepthLevel) => {
+    setDepth(nextDepth);
+    window.localStorage.setItem('plotpulse-depth', nextDepth);
+  };
+
+  const handleApplyLocationAndDepth = (locId: string, nextDepth: DepthLevel) => {
+    setSelectedLocationId(locId);
     setDepth(nextDepth);
     window.localStorage.setItem('plotpulse-depth', nextDepth);
   };
@@ -153,7 +243,11 @@ export default function App() {
         onSelectLocation={setSelectedLocationId}
         selectedLocationId={selectedLocationId}
         locations={locations}
-        accountLabel={authUser?.displayName || (authUser ? 'Account' : 'Sign in')}
+        accountLabel={
+          authUser?.displayName ||
+          userProfile?.displayName ||
+          (authUser ? authUser.email || 'Account' : 'Sign in')
+        }
         onOpenAccount={() => setAccountOpen(true)}
       />
 
@@ -178,10 +272,21 @@ export default function App() {
       {/* 4. Dynamic View Content Based on Selected Navigation Menu */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
         {authErrorMessage && (
-          <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-            Unable to verify your account session: {authErrorMessage}
+          <div
+            role="alert"
+            className="px-4 py-2.5 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between gap-3 text-xs text-red-800"
+          >
+            <span>{authErrorMessage}</span>
+            <button
+              type="button"
+              onClick={() => setAuthErrorMessage('')}
+              className="px-2.5 py-1 bg-red-100 hover:bg-red-200 rounded font-semibold text-red-900 whitespace-nowrap cursor-pointer"
+            >
+              Dismiss
+            </button>
           </div>
         )}
+
         {market.errorMessage && (
           <div className="px-4 py-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-200">
             <span>
@@ -275,7 +380,6 @@ export default function App() {
             <span>·</span>
             <span>Real Estate & Mortgage Market Intelligence Platform</span>
           </div>
-
           <div className="flex flex-wrap items-center gap-4 text-[11px]">
             <button
               type="button"
@@ -309,12 +413,25 @@ export default function App() {
           </div>
         </div>
       </footer>
+
       {accountOpen && (
         <AccountModal
           user={authUser}
+          profile={userProfile}
+          scenarios={savedScenarios}
+          scenariosLoading={scenariosLoading}
+          locations={locations}
+          selectedLocationId={selectedLocationId}
+          depth={depth}
+          live30YearRate={market.current30YearRate}
           isAdmin={isAdmin}
           onClose={() => setAccountOpen(false)}
-          onProfileUpdated={() => setAuthUser(auth.currentUser)}
+          onProfileUpdated={async () => {
+            setAuthUser(auth.currentUser);
+            await syncAccountData(auth.currentUser);
+          }}
+          onScenariosUpdated={() => syncAccountData(auth.currentUser)}
+          onApplyLocationAndDepth={handleApplyLocationAndDepth}
         />
       )}
     </div>

@@ -1,0 +1,168 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated PlotPulse user profile and dashboard preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in the header and account drawer.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User primary email address (PII, strictly owner-readable).",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "preferredLocationId": {
+          "type": "string",
+          "description": "Saved default metro market identifier.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "preferredDepth": {
+          "type": "string",
+          "description": "Saved dashboard detail depth level.",
+          "enum": ["short", "more", "dirty"]
+        },
+        "role": {
+          "type": "string",
+          "description": "Account role, locked to member on client creation.",
+          "enum": ["member"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "preferredLocationId",
+        "preferredDepth",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedScenario": {
+      "title": "SavedScenario",
+      "description": "Saved mortgage and housing affordability scenario owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Scenario document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short label for this saved scenario.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "locationId": {
+          "type": "string",
+          "description": "Selected metro market ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "locationName": {
+          "type": "string",
+          "description": "Human-readable metro market name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "homePrice": {
+          "type": "number",
+          "description": "Target purchase price in USD."
+        },
+        "downPaymentPercent": {
+          "type": "number",
+          "description": "Down payment percentage (0 to 100)."
+        },
+        "interestRate": {
+          "type": "number",
+          "description": "Annual mortgage interest rate percentage."
+        },
+        "loanTermYears": {
+          "type": "number",
+          "description": "Amortization term in years."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional personal notes for the scenario.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the scenario was saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the scenario was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "locationId",
+        "locationName",
+        "homePrice",
+        "downPaymentPercent",
+        "interestRate",
+        "loanTermYears",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile and saved preferences isolated by user UID."
+    },
+    "/users/{userId}/scenarios/{scenarioId}": {
+      "schema": {
+        "$ref": "#/entities/SavedScenario"
+      },
+      "description": "User-saved mortgage and affordability scenarios."
+    }
+  }
+}

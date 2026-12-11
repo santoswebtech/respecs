@@ -1,0 +1,208 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default-deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSlugId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'email',
+        'preferredLocationId',
+        'preferredDepth',
+        'role',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'email',
+        'preferredLocationId',
+        'preferredDepth',
+        'role',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == userId
+      && data.uid == request.auth.uid
+      && data.displayName is string
+      && data.displayName.size() >= 1
+      && data.displayName.size() <= 80
+      && data.email is string
+      && data.email.size() >= 3
+      && data.email.size() <= 254
+      && isValidSlugId(data.preferredLocationId)
+      && data.preferredDepth is string
+      && data.preferredDepth in ['short', 'more', 'dirty']
+      && data.role is string
+      && data.role == 'member'
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedScenario(data, userId, scenarioId) {
+      return data.keys().hasAll([
+        'id',
+        'userId',
+        'title',
+        'locationId',
+        'locationName',
+        'homePrice',
+        'downPaymentPercent',
+        'interestRate',
+        'loanTermYears',
+        'notes',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'id',
+        'userId',
+        'title',
+        'locationId',
+        'locationName',
+        'homePrice',
+        'downPaymentPercent',
+        'interestRate',
+        'loanTermYears',
+        'notes',
+        'createdAt',
+        'updatedAt'
+      ])
+      && isValidId(data.id)
+      && data.id.size() <= 64
+      && data.id == scenarioId
+      && isValidId(data.userId)
+      && data.userId == userId
+      && data.userId == request.auth.uid
+      && data.title is string
+      && data.title.size() >= 1
+      && data.title.size() <= 100
+      && isValidSlugId(data.locationId)
+      && data.locationName is string
+      && data.locationName.size() >= 1
+      && data.locationName.size() <= 80
+      && data.homePrice is number
+      && data.homePrice > 0
+      && data.homePrice <= 100000000
+      && data.downPaymentPercent is number
+      && data.downPaymentPercent >= 0
+      && data.downPaymentPercent <= 100
+      && data.interestRate is number
+      && data.interestRate > 0
+      && data.interestRate <= 30
+      && data.loanTermYears is number
+      && data.loanTermYears >= 5
+      && data.loanTermYears <= 40
+      && data.notes is string
+      && data.notes.size() <= 300
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'email',
+          'preferredLocationId',
+          'preferredDepth',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerified() && isValidId(userId) && isOwner(userId);
+
+      match /scenarios/{scenarioId} {
+        allow get: if isValidId(userId) && isValidId(scenarioId) && isOwner(userId);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(scenarioId)
+          && isOwner(userId)
+          && isValidSavedScenario(incoming(), userId, scenarioId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(scenarioId)
+          && isOwner(userId)
+          && isValidSavedScenario(incoming(), userId, scenarioId)
+          && incoming().id == existing().id
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title',
+            'locationId',
+            'locationName',
+            'homePrice',
+            'downPaymentPercent',
+            'interestRate',
+            'loanTermYears',
+            'notes',
+            'updatedAt'
+          ]);
+
+        allow delete: if isVerified()
+          && isValidId(userId)
+          && isValidId(scenarioId)
+          && isOwner(userId);
+      }
+    }
+  }
+}
