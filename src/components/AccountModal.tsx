@@ -1,6 +1,5 @@
 import React, { FormEvent, useEffect, useState } from 'react';
 import {
-  createUserWithEmailAndPassword,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
@@ -42,7 +41,7 @@ interface AccountModalProps {
   required?: boolean;
 }
 
-type AuthMode = 'sign-in' | 'sign-up' | 'reset-password';
+type AuthMode = 'sign-in' | 'reset-password';
 
 function getErrorMessage(error: unknown): string {
   if (error && typeof error === 'object' && 'code' in error) {
@@ -54,14 +53,8 @@ function getErrorMessage(error: unknown): string {
     ) {
       return 'The email or password is incorrect.';
     }
-    if (code === 'auth/email-already-in-use') {
-      return 'An account already uses that email address.';
-    }
     if (code === 'auth/invalid-email') {
       return 'Enter a valid email address.';
-    }
-    if (code === 'auth/weak-password') {
-      return 'Choose a stronger password (at least 12 characters).';
     }
     if (code === 'auth/too-many-requests') {
       return 'Too many attempts. Wait a little and try again.';
@@ -121,7 +114,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   const [email, setEmail] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   const [prefLocationId, setPrefLocationId] = useState(
@@ -163,7 +155,6 @@ export const AccountModal: React.FC<AccountModalProps> = ({
     setMode(nextMode);
     setErrorMessage('');
     setMessage('');
-    setConfirmPassword('');
   };
 
   const handleGoogleSignIn = async () => {
@@ -189,38 +180,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
     setMessage('');
 
     const trimmedEmail = email.trim();
-    const trimmedName = displayName.trim();
-
-    if (mode === 'sign-up') {
-      if (!trimmedName) {
-        setErrorMessage('Enter your display name.');
-        return;
-      }
-      if (password.length < 12) {
-        setErrorMessage('Password must be at least 12 characters.');
-        return;
-      }
-      if (password !== confirmPassword) {
-        setErrorMessage('Passwords do not match.');
-        return;
-      }
-    }
-
     setBusy(true);
     try {
-      if (mode === 'sign-up') {
-        const credential = await createUserWithEmailAndPassword(auth, trimmedEmail, password);
-        await updateProfile(credential.user, {
-          displayName: trimmedName.slice(0, DISPLAY_NAME_MAX_LENGTH),
-        });
-        await sendEmailVerification(credential.user);
-        setMessage(
-          'Account created! Check your inbox to verify your email address and unlock cloud scenario syncing.',
-        );
-        setPassword('');
-        setConfirmPassword('');
-        await onProfileUpdated();
-      } else if (mode === 'sign-in') {
+      if (mode === 'sign-in') {
         const credential = await signInWithEmailAndPassword(auth, trimmedEmail, password);
         setPassword('');
         if (!credential.user.emailVerified) {
@@ -406,13 +368,11 @@ export const AccountModal: React.FC<AccountModalProps> = ({
             />
             <div>
               <h2 id="account-modal-title" className="text-xl font-extrabold text-[#1E293B]">
-                {user ? 'Your PlotPulse Account' : mode === 'sign-up' ? 'Create your account' : mode === 'reset-password' ? 'Reset your password' : 'Sign in to PlotPulse'}
+                {user ? 'Your PlotPulse Account' : mode === 'reset-password' ? 'Reset your password' : 'Sign in to PlotPulse'}
               </h2>
               <p className="mt-0.5 text-sm text-[#64748B]">
                 {user
                   ? user.email
-                  : mode === 'sign-up'
-                  ? 'Save metro markets and mortgage affordability scenarios.'
                   : mode === 'reset-password'
                   ? 'We will email you a link to set a new password.'
                   : 'Access your saved markets, depth preferences, and payment scenarios.'}
@@ -482,57 +442,10 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                   <span className="h-px flex-1 bg-[#DCE9E3]" />
                 </div>
 
-                <div
-                  className="mb-4 grid grid-cols-2 gap-1 rounded-xl border border-[#DCE9E3] bg-[#F1F6F3] p-1 text-sm"
-                  role="tablist"
-                  aria-label="Authentication mode"
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === 'sign-in'}
-                    onClick={() => switchMode('sign-in')}
-                    className={`rounded-lg px-3 py-2 font-bold transition-colors cursor-pointer ${
-                      mode === 'sign-in'
-                        ? 'bg-white text-[#1E293B] shadow-xs'
-                        : 'text-[#64748B] hover:text-[#1E293B]'
-                    }`}
-                  >
-                    Sign in
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === 'sign-up'}
-                    onClick={() => switchMode('sign-up')}
-                    className={`rounded-lg px-3 py-2 font-bold transition-colors cursor-pointer ${
-                      mode === 'sign-up'
-                        ? 'bg-white text-[#1E293B] shadow-xs'
-                        : 'text-[#64748B] hover:text-[#1E293B]'
-                    }`}
-                  >
-                    Sign up
-                  </button>
-                </div>
               </>
             )}
 
             <form onSubmit={handleAuthSubmit} className="space-y-3.5">
-              {mode === 'sign-up' && (
-                <label className="block space-y-1 text-sm font-semibold text-[#334155]">
-                  <span>Display name</span>
-                  <input
-                    required
-                    maxLength={DISPLAY_NAME_MAX_LENGTH}
-                    autoComplete="name"
-                    placeholder="Alex Rivera"
-                    className={inputClass}
-                    value={displayName}
-                    onChange={(event) => setDisplayName(event.target.value)}
-                  />
-                </label>
-              )}
-
               <label className="block space-y-1 text-sm font-semibold text-[#334155]">
                 <span>Email</span>
                 <input
@@ -554,9 +467,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                     <input
                       required
                       type={showPassword ? 'text' : 'password'}
-                      minLength={mode === 'sign-up' ? 12 : 1}
-                      autoComplete={mode === 'sign-up' ? 'new-password' : 'current-password'}
-                      placeholder={mode === 'sign-up' ? 'At least 12 characters' : 'Enter your password'}
+                      minLength={1}
+                      autoComplete="current-password"
+                      placeholder="Enter your password"
                       className={`${inputClass} pr-10`}
                       value={password}
                       onChange={(event) => setPassword(event.target.value)}
@@ -573,27 +486,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 </label>
               )}
 
-              {mode === 'sign-up' && (
-                <label className="block space-y-1 text-sm font-semibold text-[#334155]">
-                  <span>Confirm password</span>
-                  <input
-                    required
-                    type={showPassword ? 'text' : 'password'}
-                    minLength={12}
-                    autoComplete="new-password"
-                    placeholder="Re-enter your password"
-                    className={inputClass}
-                    value={confirmPassword}
-                    onChange={(event) => setConfirmPassword(event.target.value)}
-                  />
-                </label>
-              )}
-
               <button type="submit" disabled={busy} className={`${primaryButtonClass} w-full`}>
                 {busy
                   ? 'Please wait…'
-                  : mode === 'sign-up'
-                  ? 'Create account'
                   : mode === 'reset-password'
                   ? 'Send reset email'
                   : 'Sign in with email'}
