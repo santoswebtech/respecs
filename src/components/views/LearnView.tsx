@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { GLOSSARY_TERMS } from '../../data/glossaryData';
+import { GLOSSARY_STAGE_ORDER, GLOSSARY_TERMS } from '../../data/glossaryData';
 import { LearnTab } from '../../types';
 import { BookOpen, CheckCircle2, FileText, Layers, Search, ShieldCheck } from 'lucide-react';
 
@@ -98,9 +98,13 @@ export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
   const stages = useMemo(
     () =>
       [...new Set(GLOSSARY_TERMS.map((item) => item.stage))].sort((a, b) => {
-        const orderA = Number(a.match(/^\d+/)?.[0] ?? 99);
-        const orderB = Number(b.match(/^\d+/)?.[0] ?? 99);
-        return orderA - orderB || a.localeCompare(b);
+        const orderA = GLOSSARY_STAGE_ORDER.indexOf(a);
+        const orderB = GLOSSARY_STAGE_ORDER.indexOf(b);
+        return (
+          (orderA === -1 ? GLOSSARY_STAGE_ORDER.length : orderA) -
+            (orderB === -1 ? GLOSSARY_STAGE_ORDER.length : orderB) ||
+          a.localeCompare(b)
+        );
       }),
     []
   );

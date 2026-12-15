@@ -1,9 +1,20 @@
 import { GlossaryTerm } from '../types';
 
+export const GLOSSARY_STAGE_ORDER = [
+  'Market Knowledge',
+  'Getting Ready',
+  'Searching & Listing',
+  'Offer & Negotiation',
+  'Under Contract',
+  'Closing',
+  'After Closing',
+  'Anytime',
+];
+
 export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "10-Year Treasury",
     "definition": "A loan you make to the government for 10 years.",
     "comparison": "The \"big brother\" rate: when it moves, mortgage rates usually follow within days.",
@@ -11,7 +22,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "2-Year Treasury",
     "definition": "A loan you make to the government for 2 years.",
     "comparison": "The \"Fed whisperer\": it reacts fastest to what traders think the Fed will do.",
@@ -19,7 +30,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "30-Year Treasury (the long bond)",
     "definition": "A loan you make to the government for 30 years.",
     "comparison": "The slow, steady grandpa of the bond family.",
@@ -27,7 +38,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Treasury bills (T-bills)",
     "definition": "Government loans that last a year or less.",
     "comparison": "A short-term parking spot for cash.",
@@ -35,7 +46,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Treasury yield",
     "definition": "The interest rate the government pays on its bonds.",
     "comparison": "A thermometer for borrowing costs across the country.",
@@ -43,7 +54,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Yield",
     "definition": "What an investor earns on a bond each year, as a percent.",
     "comparison": "Rent you collect for letting someone use your money.",
@@ -51,7 +62,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Bond price vs. yield",
     "definition": "When a bond's price goes up, its yield goes down, and the other way around.",
     "comparison": "A seesaw.",
@@ -59,7 +70,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Mortgage bonds (MBS)",
     "definition": "Bundles of home loans that investors buy.",
     "comparison": "A seesaw: when bond prices go up, rates go down.",
@@ -67,7 +78,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "UMBS",
     "definition": "The standard Fannie Mae / Freddie Mac mortgage bond traded today.",
     "comparison": "One ticket that works at two theaters.",
@@ -75,7 +86,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Ginnie Mae bonds (GNMA)",
     "definition": "Mortgage bonds built from FHA, VA and USDA loans, backed by the government.",
     "comparison": "The government-loan cousin of Fannie and Freddie bonds.",
@@ -83,7 +94,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Agency MBS",
     "definition": "Mortgage bonds guaranteed by Fannie Mae, Freddie Mac or Ginnie Mae.",
     "comparison": "Name-brand products with a warranty.",
@@ -91,7 +102,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Non-agency MBS (private label)",
     "definition": "Mortgage bonds with no government-related guarantee.",
     "comparison": "Store-brand: no big-name warranty.",
@@ -99,7 +110,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Coupon",
     "definition": "The fixed interest rate a bond pays.",
     "comparison": "The interest rate stamped on the ticket.",
@@ -107,7 +118,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "The spread",
     "definition": "The gap between the 10-year Treasury rate and mortgage rates.",
     "comparison": "A store's markup.",
@@ -115,7 +126,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Basis point (bp)",
     "definition": "A tiny slice of a percent: 25 bps = 0.25%.",
     "comparison": "Pennies to a dollar.",
@@ -123,7 +134,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Yield curve",
     "definition": "A line showing rates from short-term to long-term bonds.",
     "comparison": "A smile or a frown drawn on a chart.",
@@ -131,7 +142,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Inverted yield curve",
     "definition": "When short-term rates are higher than long-term rates.",
     "comparison": "An upside-down smile.",
@@ -139,7 +150,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Steepening / flattening",
     "definition": "The gap between short and long rates getting bigger (steepening) or smaller (flattening).",
     "comparison": "Stretching or squishing an accordion.",
@@ -147,7 +158,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Bond rally",
     "definition": "Investors buying bonds, pushing prices up and yields down.",
     "comparison": "A crowd rushing into a sale.",
@@ -155,7 +166,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Bond sell-off",
     "definition": "Investors dumping bonds, pushing prices down and yields up.",
     "comparison": "A crowd heading for the exits.",
@@ -163,7 +174,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Flight to safety",
     "definition": "Investors fleeing stocks for bonds when the news gets scary.",
     "comparison": "Running inside when a storm hits.",
@@ -171,7 +182,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Risk-on / risk-off",
     "definition": "Whether investors feel brave (buying stocks) or nervous (buying bonds).",
     "comparison": "A mood ring for the market.",
@@ -179,7 +190,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Treasury auction",
     "definition": "When the government sells new bonds to investors.",
     "comparison": "An eBay auction for government IOUs.",
@@ -187,7 +198,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Bid-to-cover ratio",
     "definition": "How many dollars of bids came in for every dollar of bonds sold.",
     "comparison": "People in line for each concert ticket.",
@@ -195,7 +206,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Auction tail",
     "definition": "When bonds sell at a higher yield than expected.",
     "comparison": "Selling your car for less than you hoped.",
@@ -203,7 +214,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Duration",
     "definition": "How much a bond's price swings when rates move.",
     "comparison": "How much a boat rocks in the waves.",
@@ -211,7 +222,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Prepayment risk",
     "definition": "The chance borrowers pay off early by refinancing or selling.",
     "comparison": "A tenant who might move out early.",
@@ -219,7 +230,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Convexity",
     "definition": "How mortgage bonds react differently from Treasuries when rates move.",
     "comparison": "A car that speeds up slowly but brakes hard.",
@@ -227,7 +238,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Term premium",
     "definition": "Extra pay investors want for tying up money a long time.",
     "comparison": "Charging more rent for a long lease.",
@@ -235,7 +246,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Real yield",
     "definition": "A bond's yield after subtracting inflation.",
     "comparison": "Your paycheck after the cost of living goes up.",
@@ -243,7 +254,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "TIPS",
     "definition": "Treasury bonds that adjust for inflation.",
     "comparison": "A raise that automatically matches rising prices.",
@@ -251,7 +262,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Breakeven inflation",
     "definition": "The market's guess at future inflation (regular Treasury yield minus TIPS yield).",
     "comparison": "The crowd's bet on how much prices will rise.",
@@ -259,7 +270,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Primary vs. secondary market",
     "definition": "Primary: the lender makes the loan. Secondary: the loan gets sold to investors.",
     "comparison": "A bakery vs. the grocery store that resells the bread.",
@@ -267,7 +278,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Quantitative easing (QE)",
     "definition": "The Fed buying bonds to push long-term rates down.",
     "comparison": "The Fed becoming the biggest buyer at the sale.",
@@ -275,7 +286,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Bonds & Treasuries",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Quantitative tightening (QT)",
     "definition": "The Fed shrinking its pile of bonds.",
     "comparison": "The biggest buyer leaving the store.",
@@ -283,7 +294,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "The Fed",
     "definition": "The Federal Reserve: the U.S. central bank that sets short-term rates and watches inflation and jobs.",
     "comparison": "The thermostat for the economy.",
@@ -291,7 +302,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Fed funds rate",
     "definition": "The overnight rate banks charge each other, set by the Fed.",
     "comparison": "The Fed's thermostat setting.",
@@ -299,7 +310,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "FOMC meeting",
     "definition": "The Fed's rate-setting meeting, held 8 times a year.",
     "comparison": "The big family meeting where the house rules get set.",
@@ -307,7 +318,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Fed rate cut",
     "definition": "The Fed lowering its short-term rate.",
     "comparison": "Turning down the thermostat.",
@@ -315,7 +326,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Fed rate hike",
     "definition": "The Fed raising its short-term rate.",
     "comparison": "Turning up the thermostat.",
@@ -323,7 +334,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Priced in",
     "definition": "The market already expected the news and moved before it happened.",
     "comparison": "A spoiler you already heard.",
@@ -331,7 +342,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Dot plot",
     "definition": "A chart where each Fed official marks where they think rates are going.",
     "comparison": "Everyone's guess on the weather forecast.",
@@ -339,7 +350,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Fed minutes",
     "definition": "Notes from the Fed meeting, released about 3 weeks later.",
     "comparison": "The meeting notes getting passed around.",
@@ -347,7 +358,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Fedspeak",
     "definition": "The careful, coded way Fed officials talk.",
     "comparison": "Reading between the lines of a carefully worded text.",
@@ -355,7 +366,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Hawkish",
     "definition": "Leaning toward higher rates to fight inflation.",
     "comparison": "A hawk: sharp and aggressive.",
@@ -363,7 +374,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Dovish",
     "definition": "When the Federal Reserve leans toward supporting economic growth and jobs, usually by keeping rates low or cutting them.",
     "comparison": "A dove: calm and gentle, easing off the brakes.",
@@ -371,7 +382,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Fed pivot",
     "definition": "When the Fed switches direction, from hiking to cutting or the reverse.",
     "comparison": "A car making a U-turn.",
@@ -379,7 +390,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Higher for longer",
     "definition": "The idea that rates will stay high for an extended time.",
     "comparison": "A heat wave that won't break.",
@@ -387,7 +398,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Prime rate",
     "definition": "The rate banks give their best customers, usually 3 points above the fed funds rate.",
     "comparison": "The fed funds rate's tag-along buddy.",
@@ -395,7 +406,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "SOFR",
     "definition": "A benchmark short-term rate that most new adjustable-rate mortgages follow.",
     "comparison": "The yardstick ARMs measure against.",
@@ -403,7 +414,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Inflation",
     "definition": "Prices going up over time.",
     "comparison": "Your dollar shrinking in the wash.",
@@ -411,7 +422,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "CPI",
     "definition": "The monthly government report on price changes for everyday stuff.",
     "comparison": "The receipt for the nation's shopping cart.",
@@ -419,7 +430,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Core inflation",
     "definition": "Inflation without food and energy, which jump around a lot.",
     "comparison": "Taking the class photo without the kids who won't sit still.",
@@ -427,7 +438,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "PCE",
     "definition": "The Fed's favorite inflation measure.",
     "comparison": "The Fed's go-to bathroom scale.",
@@ -435,7 +446,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "PPI",
     "definition": "Price changes at the wholesale level, before goods hit stores.",
     "comparison": "Inflation's early-warning siren.",
@@ -443,7 +454,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Jobs report (NFP)",
     "definition": "The monthly count of jobs added, usually out the first Friday of the month.",
     "comparison": "The economy's report card.",
@@ -451,7 +462,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Unemployment rate",
     "definition": "The share of people who want work but don't have it.",
     "comparison": "Empty seats at the job fair.",
@@ -459,7 +470,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Jobless claims",
     "definition": "The weekly count of new unemployment filings.",
     "comparison": "A weekly pulse check.",
@@ -467,7 +478,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "GDP",
     "definition": "The total value of everything the country produces.",
     "comparison": "The nation's paycheck.",
@@ -475,7 +486,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Recession",
     "definition": "The economy shrinking for a stretch of time.",
     "comparison": "The economy catching a cold.",
@@ -483,7 +494,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Soft landing",
     "definition": "Cooling inflation without causing a recession.",
     "comparison": "A pilot landing the plane without a bump.",
@@ -491,7 +502,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Stagflation",
     "definition": "High inflation and a weak economy at the same time.",
     "comparison": "Getting the bill with none of the meal.",
@@ -499,7 +510,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Consumer confidence",
     "definition": "A survey of how people feel about their money and the economy.",
     "comparison": "The mood of the shoppers.",
@@ -507,7 +518,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Retail sales",
     "definition": "How much people spent at stores each month.",
     "comparison": "Checking the cash register.",
@@ -515,7 +526,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Economic calendar",
     "definition": "The schedule of reports that move markets.",
     "comparison": "The TV guide for rates.",
@@ -523,7 +534,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Fed & Economy",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Stocks vs. bonds",
     "definition": "When stocks boom, money often leaves bonds, pushing rates up, and vice versa.",
     "comparison": "Two kids sharing one allowance.",
@@ -531,7 +542,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Interest rate (note rate)",
     "definition": "The rate charged on the loan.",
     "comparison": "The price tag for borrowing money.",
@@ -539,7 +550,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "APR",
     "definition": "The rate plus certain fees, shown as one yearly number.",
     "comparison": "The price with tax and shipping included.",
@@ -547,7 +558,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Rate lock",
     "definition": "A lender's promise to hold a rate for a set number of days.",
     "comparison": "Holding a dinner reservation.",
@@ -555,7 +566,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Lock period",
     "definition": "How long the rate lock lasts, often 30, 45 or 60 days.",
     "comparison": "How long the store holds your item.",
@@ -563,7 +574,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Floating",
     "definition": "Not locking yet, hoping rates drop.",
     "comparison": "Waiting for a sale that might not come.",
@@ -571,7 +582,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Float-down",
     "definition": "A one-time chance to grab a lower rate after locking.",
     "comparison": "A price-match guarantee.",
@@ -579,7 +590,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Lock extension",
     "definition": "Paying to keep a rate lock alive past its end date.",
     "comparison": "A late-checkout fee.",
@@ -587,7 +598,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Rate sheet",
     "definition": "A lender's daily price list for loans.",
     "comparison": "Today's menu with today's prices.",
@@ -595,7 +606,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Reprice",
     "definition": "A lender changing its rates mid-day because the market moved.",
     "comparison": "A gas station changing the sign mid-afternoon.",
@@ -603,7 +614,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Par rate",
     "definition": "The rate with no points paid and no credits given.",
     "comparison": "The sticker price with no coupons.",
@@ -611,7 +622,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Discount points",
     "definition": "Fees paid upfront to lower the rate; 1 point = 1% of the loan.",
     "comparison": "Prepaying to get a cheaper monthly bill.",
@@ -619,7 +630,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Lender credit",
     "definition": "Money from the lender toward closing costs in exchange for a higher rate.",
     "comparison": "Taking cash now, paying a little more each month.",
@@ -627,7 +638,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "YSP (yield spread premium)",
     "definition": "Money a lender pays when a loan's rate is above par; the opposite of discount points. Today it's mostly passed to the borrower as a lender credit, and its use to pay brokers is tightly regulated.",
     "comparison": "The flip side of buying points: take a higher rate, get cash back.",
@@ -635,7 +646,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Rate buydown",
     "definition": "Paying money upfront to lower a loan's interest rate, either for the whole loan (permanent) or for the first year or few (temporary). The seller, builder, lender or buyer can pay for it.",
     "comparison": "Pre-paying for a cheaper monthly bill.",
@@ -643,7 +654,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Temporary buydown (2-1)",
     "definition": "The rate is 2% lower in year one, 1% lower in year two, then normal.",
     "comparison": "Training wheels on the payment.",
@@ -651,7 +662,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "1-0 / 3-2-1 buydown",
     "definition": "Other temporary buydowns: 1% off for one year, or 3%, 2%, 1% off over three years.",
     "comparison": "Different sized training wheels.",
@@ -659,7 +670,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Permanent buydown",
     "definition": "Paying points to lower the rate for the whole loan.",
     "comparison": "Buying a lifetime discount.",
@@ -667,7 +678,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "LLPAs",
     "definition": "Extra pricing charges based on credit score, down payment, property type and more.",
     "comparison": "A rental car's young-driver fee.",
@@ -675,7 +686,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Fixed rate",
     "definition": "A rate that never changes for the life of the loan.",
     "comparison": "Locking in a price forever.",
@@ -683,7 +694,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Adjustable rate (ARM)",
     "definition": "A rate that's fixed for a few years, then can go up or down.",
     "comparison": "An intro price that changes later.",
@@ -691,7 +702,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "ARM index",
     "definition": "The benchmark rate an ARM follows after its fixed period.",
     "comparison": "The scoreboard the rate watches.",
@@ -699,7 +710,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "ARM margin",
     "definition": "A fixed amount added to the index to set an ARM's new rate.",
     "comparison": "The lender's markup.",
@@ -707,7 +718,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Fully indexed rate",
     "definition": "What an adjustable-rate mortgage would cost today without any caps or intro pricing: the index plus the margin. Example: 4.3% index + 2.75% margin = 7.05%.",
     "comparison": "The real price once the intro deal ends.",
@@ -715,7 +726,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "ARM caps",
     "definition": "Limits on how much an ARM rate can rise, like 2/1/5.",
     "comparison": "Speed limits on the rate.",
@@ -723,7 +734,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Payment shock",
     "definition": "A big jump in monthly payment, like from rent to mortgage or at an ARM reset.",
     "comparison": "The first big electric bill in July.",
@@ -731,7 +742,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Weekly rate survey (Freddie Mac PMMS)",
     "definition": "Freddie Mac's weekly average mortgage rate, released Thursdays.",
     "comparison": "The weekly report card on rates.",
@@ -739,7 +750,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Lock-in effect",
     "definition": "Owners staying put because they don't want to give up a low rate.",
     "comparison": "Golden handcuffs.",
@@ -747,7 +758,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Rates & Pricing",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Rate-and-payment sensitivity",
     "definition": "How much a payment changes when rates move; roughly, each 1% in rate shifts buying power about 10%.",
     "comparison": "Every rate step moves the price ceiling.",
@@ -755,7 +766,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Conventional loan",
     "definition": "A loan not backed by the government, following Fannie Mae or Freddie Mac rules.",
     "comparison": "The name-brand loan.",
@@ -763,7 +774,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Conforming loan",
     "definition": "A conventional loan under the yearly size limit.",
     "comparison": "A bag that fits in the overhead bin.",
@@ -771,7 +782,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Conforming loan limit",
     "definition": "The max loan size Fannie and Freddie will buy, reset every year and higher in pricey areas.",
     "comparison": "The size check at the airport gate.",
@@ -779,7 +790,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "High-balance loan",
     "definition": "A conforming loan in a high-cost area, above the standard limit.",
     "comparison": "The bigger carry-on allowed on certain routes.",
@@ -787,7 +798,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Jumbo loan",
     "definition": "A loan bigger than the conforming limit.",
     "comparison": "Oversized luggage.",
@@ -795,7 +806,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "FHA loan",
     "definition": "A government-insured loan with 3.5% down for scores of 580 and up.",
     "comparison": "The training-wheels loan.",
@@ -803,7 +814,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "FHA 203(b)",
     "definition": "The standard FHA purchase loan, named after the section of law that created it: as little as 3.5% down for one- to four-unit homes the buyer will live in.",
     "comparison": "The basic FHA model, no add-ons (the 203(k) is the version with a renovation budget).",
@@ -811,7 +822,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "VA loan",
     "definition": "A loan for veterans and service members, often with 0% down.",
     "comparison": "A thank-you for service.",
@@ -819,7 +830,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Certificate of Eligibility (COE)",
     "definition": "The document from the VA that proves a veteran or service member can get a VA loan.",
     "comparison": "The VA membership card.",
@@ -827,7 +838,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "DD-214",
     "definition": "A veteran's discharge papers, showing their service record.",
     "comparison": "Military graduation papers.",
@@ -835,7 +846,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "VA entitlement",
     "definition": "The amount the VA guarantees to the lender on a veteran's behalf.",
     "comparison": "The VA co-signing for part of the loan.",
@@ -843,7 +854,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Remaining (partial) entitlement",
     "definition": "What's left of a veteran's entitlement when some is still tied up in another VA loan.",
     "comparison": "Part of the gift card already spent.",
@@ -851,7 +862,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Restoration of entitlement",
     "definition": "Getting used entitlement back after a VA loan is paid off, usually by selling the home.",
     "comparison": "Refilling the gift card.",
@@ -859,7 +870,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Residual income",
     "definition": "The money left each month after the mortgage, debts, taxes and basic living costs, compared to a VA chart by family size and region.",
     "comparison": "Making sure there's grocery money left after the bills.",
@@ -867,7 +878,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "VA appraisal / Notice of Value (NOV)",
     "definition": "The VA-ordered appraisal and the official value letter that comes with it.",
     "comparison": "The VA's own price check.",
@@ -875,7 +886,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Minimum property requirements (MPRs)",
     "definition": "VA's basic standards a home must meet: safe, sound and sanitary.",
     "comparison": "A home that passes a basic safety check.",
@@ -883,7 +894,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Tidewater initiative",
     "definition": "When a VA appraiser thinks a home will come in low, they warn the lender first and give the agent a short window to send better comps.",
     "comparison": "The ref giving you a chance to show the replay before the call.",
@@ -891,7 +902,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Amendatory clause (VA escape clause)",
     "definition": "A required clause letting a VA buyer cancel without losing earnest money if the home appraises below the price.",
     "comparison": "A built-in appraisal safety net.",
@@ -899,7 +910,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "VA seller concessions",
     "definition": "VA caps seller concessions at 4% of the loan, but normal closing costs paid by the seller don't count toward the cap.",
     "comparison": "A cap on extras, but not on the basic bill.",
@@ -907,7 +918,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "VA non-allowable fees",
     "definition": "Certain fees a veteran isn't allowed to pay, which the seller or lender must cover.",
     "comparison": "Charges that can't go on the veteran's tab.",
@@ -915,7 +926,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "VA occupancy requirement",
     "definition": "The veteran (or spouse) must plan to live in the home, generally moving in within about 60 days.",
     "comparison": "It's a home benefit, not an investment benefit.",
@@ -923,7 +934,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "VA funding fee exemption",
     "definition": "Veterans getting VA disability compensation, and some others, don't pay the funding fee.",
     "comparison": "A waived toll.",
@@ -931,7 +942,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "VA IRRRL (VA streamline)",
     "definition": "A fast VA-to-VA refinance to lower the rate, with little paperwork and often no appraisal.",
     "comparison": "Express lane for VA owners.",
@@ -939,7 +950,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "VA cash-out refinance",
     "definition": "A VA refinance that lets eligible veterans pull out equity, or move from another loan type into VA.",
     "comparison": "Trading in your loan for a VA one, with cash back.",
@@ -947,7 +958,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "VA loan assumption",
     "definition": "A buyer takes over a seller's VA loan and its rate. Anyone who qualifies can assume, not just veterans.",
     "comparison": "Inheriting a cheap phone plan.",
@@ -955,7 +966,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "VA Loans",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Surviving spouse eligibility",
     "definition": "Some surviving spouses of service members or veterans can use the VA loan benefit.",
     "comparison": "The benefit carrying on for the family.",
@@ -963,7 +974,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "USDA loan",
     "definition": "A 0% down loan for eligible rural and some suburban areas, with income limits.",
     "comparison": "The country-living perk.",
@@ -971,7 +982,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "HomeReady / Home Possible",
     "definition": "Fannie and Freddie low-down-payment loans for low-to-moderate income buyers.",
     "comparison": "A conventional loan with a first-timer discount.",
@@ -979,7 +990,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "FHA 203(k)",
     "definition": "An FHA loan that rolls renovation costs into the mortgage.",
     "comparison": "Buying the fixer-upper and the toolbox together.",
@@ -987,7 +998,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "HomeStyle renovation",
     "definition": "The conventional version of a renovation loan.",
     "comparison": "The name-brand fixer-upper bundle.",
@@ -995,7 +1006,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "30-year fixed",
     "definition": "A loan paid off over 30 years with one rate the whole time.",
     "comparison": "The comfy family sedan.",
@@ -1003,7 +1014,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "15-year fixed",
     "definition": "A loan paid off over 15 years with one rate.",
     "comparison": "The sports car: faster, costs more each month.",
@@ -1011,7 +1022,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "5/6 ARM (and 7/6, 10/6)",
     "definition": "Fixed for 5 (or 7, or 10) years, then adjusts every 6 months.",
     "comparison": "An intro price with a timer.",
@@ -1019,7 +1030,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Interest-only loan",
     "definition": "A loan where early payments cover only interest.",
     "comparison": "Renting the money.",
@@ -1027,7 +1038,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Balloon payment (balloon loan)",
     "definition": "A loan with smaller payments for a set time, then one big payment of the remaining balance at the end.",
     "comparison": "Paying small installments, then the whole rest of the bill at once.",
@@ -1035,7 +1046,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Non-QM loan",
     "definition": "Loans outside standard rules, for self-employed, investors and unique cases.",
     "comparison": "Ordering off the menu.",
@@ -1043,7 +1054,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Bank statement loan",
     "definition": "Qualifying with bank deposits instead of tax returns.",
     "comparison": "Showing your receipts instead of your report card.",
@@ -1051,7 +1062,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "DSCR loan",
     "definition": "An investor loan approved based on whether the rent covers the payment.",
     "comparison": "The property pays its own way.",
@@ -1059,7 +1070,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Asset-based loan",
     "definition": "Qualifying based on savings and investments instead of a paycheck.",
     "comparison": "Your piggy bank vouches for you.",
@@ -1067,7 +1078,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "ITIN loan",
     "definition": "A loan for borrowers who use a tax ID number instead of a Social Security number.",
     "comparison": "A different key that opens the same door.",
@@ -1075,7 +1086,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Reverse mortgage (HECM)",
     "definition": "A loan for people 62 and up that pulls from home equity with no monthly mortgage payment.",
     "comparison": "The house paying you back.",
@@ -1083,7 +1094,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "HELOC (home equity line of credit)",
     "definition": "A credit line backed by home equity: borrow what you need, when you need it, usually at a variable rate tied to prime.",
     "comparison": "A credit card backed by the house.",
@@ -1091,7 +1102,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "HELOAN (home equity loan / second mortgage)",
     "definition": "A one-time lump sum borrowed against home equity, usually at a fixed rate with a set payment.",
     "comparison": "A second loan stacked on the first. A HELOC is a tap you turn on and off; a HELOAN is one bucket of water.",
@@ -1099,7 +1110,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Piggyback loan (80/10/10)",
     "definition": "Two loans at once to avoid mortgage insurance or a jumbo.",
     "comparison": "A sidecar on the motorcycle.",
@@ -1107,7 +1118,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Bridge loan",
     "definition": "A short-term loan to buy the next home before selling the current one.",
     "comparison": "A bridge between two homes.",
@@ -1115,7 +1126,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Construction loan",
     "definition": "A loan that pays a builder in stages while a home is built.",
     "comparison": "Paying the contractor one room at a time.",
@@ -1123,7 +1134,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Construction-to-perm (one-time close)",
     "definition": "A construction loan that turns into a regular mortgage when the home is done.",
     "comparison": "A caterpillar becoming a butterfly.",
@@ -1131,7 +1142,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Assumable loan",
     "definition": "A buyer takes over the seller's existing loan and rate.",
     "comparison": "Inheriting someone's cheap phone plan.",
@@ -1139,7 +1150,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Cash-out refinance",
     "definition": "A new, bigger loan that pays off the old one and gives cash back.",
     "comparison": "Trading in your car and getting a check.",
@@ -1147,7 +1158,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Rate-and-term refinance",
     "definition": "Replacing a loan to get a better rate or a different term, no cash out.",
     "comparison": "Swapping to a better phone plan.",
@@ -1155,7 +1166,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Streamline refinance",
     "definition": "A fast, low-paperwork refinance for FHA (or VA, called an IRRRL).",
     "comparison": "The express checkout lane.",
@@ -1163,7 +1174,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Portfolio loan",
     "definition": "A loan the lender keeps instead of selling, with its own rules.",
     "comparison": "A family recipe instead of the chain-restaurant menu.",
@@ -1171,7 +1182,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Down payment assistance (DPA)",
     "definition": "Grants or second loans that help with the down payment.",
     "comparison": "A boost to reach the top shelf.",
@@ -1179,7 +1190,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Gift funds",
     "definition": "Down payment money given by family, documented with a gift letter.",
     "comparison": "Mom and Dad chipping in, with a receipt.",
@@ -1187,7 +1198,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Gift of equity",
     "definition": "When a family member sells a home for less than it's worth, and the difference counts as the buyer's down payment.",
     "comparison": "Mom selling you her car below sticker price, with the discount counting as your down payment.",
@@ -1195,7 +1206,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Recast",
     "definition": "Paying a lump sum so the lender lowers the payment, keeping the same rate.",
     "comparison": "Re-slicing a smaller pie.",
@@ -1203,7 +1214,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Manufactured home loan",
     "definition": "Financing for a factory-built home placed on a lot.",
     "comparison": "A house that arrived on a truck.",
@@ -1211,7 +1222,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "HUD data plate",
     "definition": "A paper label inside a manufactured home, often in a kitchen cabinet, closet or near the electrical panel, listing the maker, serial number and build standards.",
     "comparison": "The home's birth certificate, taped inside.",
@@ -1219,7 +1230,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "HUD certification label (HUD tag)",
     "definition": "A small metal plate on the outside of each section of a manufactured home, proving it was built to HUD code.",
     "comparison": "A VIN plate for the house.",
@@ -1227,7 +1238,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Types",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Modular home label (state seal)",
     "definition": "The label a modular home gets instead of HUD tags, showing it was built to state or local building codes. It's often inside a cabinet or the electrical panel door.",
     "comparison": "The factory's stamp that it meets the same codes as a site-built home.",
@@ -1235,7 +1246,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Prequalification",
     "definition": "A quick estimate of what a buyer might borrow, based on what they say.",
     "comparison": "Window shopping.",
@@ -1243,7 +1254,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Preapproval",
     "definition": "A lender checked credit, income and assets and set a borrowing amount.",
     "comparison": "A store credit approval.",
@@ -1251,7 +1262,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Underwritten preapproval (TBD approval)",
     "definition": "An underwriter fully approves the buyer before a home is picked.",
     "comparison": "As close to a cash offer as financing gets.",
@@ -1259,7 +1270,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Loan application (1003 / URLA)",
     "definition": "The standard mortgage application form.",
     "comparison": "The official sign-up sheet.",
@@ -1267,7 +1278,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Loan Estimate (LE)",
     "definition": "A 3-page form with the rate, payment and costs, due within 3 business days of applying.",
     "comparison": "The price quote.",
@@ -1275,7 +1286,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Closing Disclosure (CD)",
     "definition": "The final numbers, due at least 3 business days before closing.",
     "comparison": "The final bill.",
@@ -1283,7 +1294,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "TRID",
     "definition": "The rules that govern the Loan Estimate and Closing Disclosure.",
     "comparison": "The referee for disclosure timing.",
@@ -1291,7 +1302,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Underwriting",
     "definition": "The lender's review to decide if the loan gets approved.",
     "comparison": "The final exam.",
@@ -1299,7 +1310,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Underwriter",
     "definition": "The person who approves or denies the loan.",
     "comparison": "The referee.",
@@ -1307,7 +1318,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "AUS (DU / LPA)",
     "definition": "Automated approval systems from Fannie Mae (DU) and Freddie Mac (LPA).",
     "comparison": "A computer doing the first grading.",
@@ -1315,7 +1326,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Manual underwrite",
     "definition": "When a human underwriter reviews and approves the loan by hand because the automated system (AUS) didn't give an approval, or the buyer has no credit score.",
     "comparison": "The teacher grading the essay by hand instead of the Scantron machine.",
@@ -1323,7 +1334,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Conditional approval",
     "definition": "Approved, as long as the buyer provides a list of items.",
     "comparison": "\"Yes, but bring me these.\"",
@@ -1331,7 +1342,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Conditions",
     "definition": "The items underwriting still needs before final approval.",
     "comparison": "The to-do list.",
@@ -1339,7 +1350,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Prior-to-doc / prior-to-funding conditions",
     "definition": "Items needed before closing docs go out or before money is sent.",
     "comparison": "Last-call items at the bar.",
@@ -1347,7 +1358,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Clear to close (CTC)",
     "definition": "Every condition is met and the loan can close.",
     "comparison": "The green light.",
@@ -1355,7 +1366,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Suspended loan",
     "definition": "Underwriting paused because something big is missing or wrong.",
     "comparison": "A game delayed by rain.",
@@ -1363,7 +1374,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Letter of explanation (LOE)",
     "definition": "A short note from the buyer explaining something odd in their file.",
     "comparison": "A note from home for the teacher.",
@@ -1371,7 +1382,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Verification of employment (VOE)",
     "definition": "The lender confirming the buyer's job, often right before closing.",
     "comparison": "The coach calling your reference.",
@@ -1379,7 +1390,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Verification of mortgage (VOM)",
     "definition": "The lender confirming a buyer's payment history on a current or past mortgage.",
     "comparison": "A reference check from the last landlord, but for a home loan.",
@@ -1387,7 +1398,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Large deposit",
     "definition": "A deposit that's big compared to income and needs a paper trail.",
     "comparison": "Unexplained cash under the mattress.",
@@ -1395,7 +1406,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Seasoning",
     "definition": "How long money, a job, credit or ownership has been in place.",
     "comparison": "Letting the steak rest.",
@@ -1403,7 +1414,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Reserves",
     "definition": "Savings left after closing, counted in months of payments.",
     "comparison": "A rainy-day fund.",
@@ -1411,7 +1422,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "DTI (debt-to-income)",
     "definition": "The share of a buyer's monthly gross (pre-tax) income that goes to debts: the new house payment plus car loans, student loans, credit card minimums and the like. Example: $3,000 in debts / $7,500 income = 40% DTI.",
     "comparison": "How much of the paycheck is already spoken for.",
@@ -1419,7 +1430,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Front-end vs. back-end ratio",
     "definition": "Front-end: housing costs only. Back-end: housing plus all other debts.",
     "comparison": "Rent alone vs. rent plus every other bill.",
@@ -1427,7 +1438,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "LTV (loan-to-value)",
     "definition": "The loan amount divided by the home's value.",
     "comparison": "How much of the house the bank owns.",
@@ -1435,7 +1446,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "CLTV",
     "definition": "Combined loan-to-value: all loans on the home divided by its value.",
     "comparison": "Adding up every slice the banks own.",
@@ -1443,7 +1454,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraisal",
     "definition": "A licensed appraiser's opinion of the home's value.",
     "comparison": "A referee for the price.",
@@ -1451,7 +1462,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraisal gap",
     "definition": "When the appraisal comes in below the contract price.",
     "comparison": "A shortfall between price and value.",
@@ -1459,7 +1470,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraisal waiver (value acceptance)",
     "definition": "When Fannie Mae or Freddie Mac's automated system accepts the home's value from its own data, so no full appraisal is needed. It's offered only on some conventional loans; it can't be ordered or requested.",
     "comparison": "A hall pass on the appraisal.",
@@ -1467,7 +1478,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Reconsideration of value (ROV)",
     "definition": "A formal request, sent through the lender, asking the appraiser to take another look at a value that seems too low, backed by better comps or corrections of factual errors.",
     "comparison": "Asking the ref to look at the replay.",
@@ -1475,7 +1486,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Comps",
     "definition": "Recently sold homes similar to the subject property.",
     "comparison": "Comparing apples to apples.",
@@ -1483,7 +1494,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraiser (licensed / certified)",
     "definition": "A state-licensed professional who gives an unbiased opinion of a home's value for the lender.",
     "comparison": "A neutral referee for the price.",
@@ -1491,7 +1502,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "AMC (appraisal management company)",
     "definition": "A company that orders and manages appraisals for lenders.",
     "comparison": "A dispatcher sending out the referee.",
@@ -1499,7 +1510,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraisal independence (AIR)",
     "definition": "Rules that keep lenders, agents and borrowers from pressuring or steering the appraiser.",
     "comparison": "No talking to the ref about the score before the game.",
@@ -1507,7 +1518,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Subject property",
     "definition": "The home being appraised.",
     "comparison": "The star of the show.",
@@ -1515,7 +1526,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Sales comparison approach",
     "definition": "Valuing a home by comparing it to similar recent sales and adjusting for differences.",
     "comparison": "Pricing your car by what similar cars just sold for.",
@@ -1523,7 +1534,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Cost approach",
     "definition": "Valuing a home by what it would cost to rebuild, minus wear and tear, plus the land.",
     "comparison": "Pricing a bike by the cost of its parts.",
@@ -1531,7 +1542,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Income approach",
     "definition": "Valuing a property by the rent it brings in.",
     "comparison": "Pricing a vending machine by how much it earns.",
@@ -1539,7 +1550,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Adjustments",
     "definition": "Dollar amounts added to or subtracted from comps for differences like a pool, an extra bedroom or a bigger lot.",
     "comparison": "Leveling the playing field.",
@@ -1547,7 +1558,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Bracketing",
     "definition": "Choosing comps that fall above and below the subject home on price, size and features.",
     "comparison": "Bookends on a shelf.",
@@ -1555,7 +1566,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "GLA (gross living area)",
     "definition": "The finished, above-ground living space, measured by the appraiser.",
     "comparison": "The real square footage, not the marketing number.",
@@ -1563,7 +1574,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Market value",
     "definition": "The most likely price a home would sell for in a fair, open sale.",
     "comparison": "What a willing buyer and willing seller would agree on.",
@@ -1571,7 +1582,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Highest and best use",
     "definition": "The legal, physically possible, financially workable use of a property that gives it the highest value. Appraisers check it on every report.",
     "comparison": "Asking what the land is really best for, not just what's on it today.",
@@ -1579,7 +1590,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Zoning",
     "definition": "Local rules that say how land can be used, such as residential, commercial or agricultural, and what can be built on it.",
     "comparison": "The rule book for what each piece of land is allowed to be.",
@@ -1587,7 +1598,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Zoning designation (e.g., R-1, R-2)",
     "definition": "The code the city or county gives a property, like R-1 for single-family or R-2 for duplexes.",
     "comparison": "The land's official job title.",
@@ -1595,7 +1606,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Legal nonconforming use (grandfathered)",
     "definition": "A property that was legal when built but doesn't meet today's zoning, and is allowed to stay as is.",
     "comparison": "Grandfathered into the old rules.",
@@ -1603,7 +1614,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Variance",
     "definition": "Permission from the city or county to break a zoning rule for one property.",
     "comparison": "A special hall pass from the principal.",
@@ -1611,7 +1622,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Rezoning",
     "definition": "Changing a property's zoning designation through the local government.",
     "comparison": "Getting the land a new job title.",
@@ -1619,7 +1630,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Setbacks",
     "definition": "Required distances between buildings and property lines or streets.",
     "comparison": "The personal-space bubble around a house.",
@@ -1627,7 +1638,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Permits / unpermitted work",
     "definition": "Permits are city approvals for construction; unpermitted work was done without them.",
     "comparison": "Building with or without a permission slip.",
@@ -1635,7 +1646,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Effective date",
     "definition": "The date the appraiser's value applies to, usually the inspection date.",
     "comparison": "The date stamped on the snapshot.",
@@ -1643,7 +1654,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "As-is vs. subject-to",
     "definition": "As-is: valued in current condition. Subject-to: valued assuming repairs or construction are finished.",
     "comparison": "Buying the car today vs. after the mechanic is done.",
@@ -1651,7 +1662,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Final inspection (1004D / completion report)",
     "definition": "The appraiser's follow-up visit to confirm repairs or construction are done; the same form can update an older appraisal.",
     "comparison": "The re-check after the fix.",
@@ -1659,7 +1670,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Health and safety items",
     "definition": "Problems an appraiser must call out, like missing handrails, exposed wiring or broken windows, especially on FHA and VA loans.",
     "comparison": "Items that fail the safety check.",
@@ -1667,7 +1678,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Condition rating (C1-C6)",
     "definition": "The appraiser's grade of a home's condition, from C1 (brand new) to C6 (major damage).",
     "comparison": "A report-card grade for wear and tear.",
@@ -1675,7 +1686,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Quality rating (Q1-Q6)",
     "definition": "The appraiser's grade of build quality and materials, from Q1 (custom luxury) to Q6 (basic).",
     "comparison": "A grade for how well the house was built.",
@@ -1683,7 +1694,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "URAR (Form 1004)",
     "definition": "The standard appraisal report for single-family homes, now being replaced by a redesigned version.",
     "comparison": "The appraiser's standard report-card form.",
@@ -1691,7 +1702,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Condo appraisal (Form 1073)",
     "definition": "The appraisal form used for condos.",
     "comparison": "The condo version of the report card.",
@@ -1699,7 +1710,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Rent schedule (Form 1007)",
     "definition": "An add-on that estimates market rent for the home.",
     "comparison": "A rent price check.",
@@ -1707,7 +1718,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Desktop appraisal",
     "definition": "An appraisal done without visiting the home, using records, MLS data and floor plans.",
     "comparison": "A valuation done from the office.",
@@ -1715,7 +1726,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Hybrid appraisal",
     "definition": "A trained third party visits and collects photos and data, and the appraiser values the home remotely.",
     "comparison": "Someone else takes the pictures, the appraiser grades them.",
@@ -1723,7 +1734,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Exterior-only (drive-by) appraisal",
     "definition": "An appraisal based on viewing only the outside of the home.",
     "comparison": "Judging the book by its cover, on purpose.",
@@ -1731,7 +1742,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraisal transfer",
     "definition": "Moving an existing appraisal to a different lender.",
     "comparison": "Taking your report card to a new school.",
@@ -1739,7 +1750,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "FHA appraisal (sticks to the property)",
     "definition": "An FHA appraisal is tied to the property for a period of time, so another FHA buyer may have to use the same value.",
     "comparison": "A grade that stays on the permanent record.",
@@ -1747,7 +1758,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Second appraisal",
     "definition": "A second, separate appraisal, sometimes required for high-priced or flipped homes.",
     "comparison": "A second opinion from another doctor.",
@@ -1755,7 +1766,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Appraisal",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraisal fee",
     "definition": "What the buyer pays for the appraisal, usually upfront.",
     "comparison": "The ref's fee.",
@@ -1763,7 +1774,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Title search",
     "definition": "A review of public records to confirm who owns the home and what's owed.",
     "comparison": "A background check on the house.",
@@ -1771,7 +1782,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Title insurance",
     "definition": "Insurance that protects against ownership problems from the past.",
     "comparison": "A warranty on the deed.",
@@ -1779,7 +1790,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Escrow (the process)",
     "definition": "A neutral party holds money and documents until the deal closes.",
     "comparison": "A referee holding the bets.",
@@ -1787,7 +1798,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Escrow account (impounds)",
     "definition": "An account the lender uses to pay taxes and insurance from the monthly payment.",
     "comparison": "A piggy bank built into the payment.",
@@ -1795,7 +1806,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Mortgage insurance (MI)",
     "definition": "Insurance that protects the lender when a buyer puts down less than 20%. Conventional loans have PMI, FHA has MIP, VA has a funding fee and no monthly MI, and USDA has a guarantee fee.",
     "comparison": "A safety net for the bank that makes low down payments possible.",
@@ -1803,7 +1814,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Conventional mortgage insurance (PMI)",
     "definition": "Monthly insurance on conventional loans with less than 20% down; it protects the lender, not the buyer. The cost depends on credit score and down payment.",
     "comparison": "A safety net for the bank that the buyer pays for.",
@@ -1811,7 +1822,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Borrower-paid vs. lender-paid MI (BPMI / LPMI)",
     "definition": "BPMI: the buyer pays PMI monthly and it can come off later. LPMI: the lender pays it in exchange for a higher rate that never drops.",
     "comparison": "Paying the insurance bill yourself vs. having it baked into the price for good.",
@@ -1819,7 +1830,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Single-premium MI",
     "definition": "Paying conventional mortgage insurance all at once at closing instead of monthly.",
     "comparison": "Paying for the year of insurance upfront.",
@@ -1827,7 +1838,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "FHA mortgage insurance (MIP)",
     "definition": "FHA charges two kinds: an upfront fee (UFMIP) rolled into the loan, plus a monthly premium (annual MIP) in the payment.",
     "comparison": "The FHA membership fee: a sign-up charge plus monthly dues.",
@@ -1835,7 +1846,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Upfront MIP (UFMIP)",
     "definition": "FHA's one-time mortgage insurance charge, 1.75% of the loan, usually added to the loan balance.",
     "comparison": "The sign-up fee for FHA.",
@@ -1843,7 +1854,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "VA funding fee (VA has no monthly MI)",
     "definition": "VA loans have no monthly mortgage insurance. Instead there's a one-time funding fee, usually rolled into the loan, that depends on the down payment and whether it's the first VA loan.",
     "comparison": "A one-time toll instead of a monthly subscription.",
@@ -1851,7 +1862,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "USDA guarantee fee",
     "definition": "USDA's small upfront and yearly fees.",
     "comparison": "The USDA's version of mortgage insurance.",
@@ -1859,7 +1870,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "PITI",
     "definition": "Principal, interest, taxes and insurance: the full monthly housing payment.",
     "comparison": "The whole meal, not just the burger.",
@@ -1867,7 +1878,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Homeowners insurance (HOI)",
     "definition": "Insurance that covers damage to the home.",
     "comparison": "A helmet for the house.",
@@ -1875,7 +1886,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Flood certification / flood insurance",
     "definition": "A check on whether the home is in a flood zone; required insurance if it is.",
     "comparison": "A weather check before the picnic.",
@@ -1883,7 +1894,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Mortgage note",
     "definition": "The buyer's written promise to repay the loan.",
     "comparison": "An IOU.",
@@ -1891,7 +1902,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Deed of trust / mortgage",
     "definition": "The document that ties the loan to the home as security.",
     "comparison": "The bank's claim ticket.",
@@ -1899,7 +1910,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Lien",
     "definition": "A legal claim on a property for money owed.",
     "comparison": "A sticky note saying \"someone's owed money here.\"",
@@ -1907,7 +1918,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Loan servicer",
     "definition": "The company that collects payments after closing.",
     "comparison": "The landlord's management company.",
@@ -1915,7 +1926,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Loan officer (LO / MLO)",
     "definition": "The licensed person who helps buyers get a mortgage.",
     "comparison": "The quarterback of the financing.",
@@ -1923,7 +1934,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "NMLS (Nationwide Multistate Licensing System)",
     "definition": "The national registry where mortgage loan officers and companies are licensed. Every LO and lender gets an NMLS number that must appear on their ads, emails and business cards.",
     "comparison": "A badge number you can look up.",
@@ -1931,7 +1942,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Loan processor",
     "definition": "The person who gathers documents and preps the file for underwriting.",
     "comparison": "The stage manager.",
@@ -1939,7 +1950,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Mortgage broker vs. lender",
     "definition": "A broker shops loans from many lenders; a lender (banker) lends its own money.",
     "comparison": "A travel agent vs. booking direct with the airline.",
@@ -1947,7 +1958,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Rescission period",
     "definition": "A 3-business-day cancel window after closing a refinance on a primary home.",
     "comparison": "A cooling-off period.",
@@ -1955,7 +1966,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Early payoff (EPO)",
     "definition": "When a loan is paid off or refinanced within the first few months after closing, often 120-180 days.",
     "comparison": "Returning a gift before the tags come off.",
@@ -1963,7 +1974,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Loan Process",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Early payment default (EPD)",
     "definition": "When a borrower misses one of the first few mortgage payments after closing.",
     "comparison": "Flunking the first quiz of the semester.",
@@ -1971,7 +1982,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Closing costs",
     "definition": "Fees to finalize the loan and purchase, often 2-5% of the price.",
     "comparison": "The tax and tip on the bill.",
@@ -1979,7 +1990,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Cash to close",
     "definition": "The total the buyer brings to closing: down payment plus costs, minus credits.",
     "comparison": "The final check at the register.",
@@ -1987,7 +1998,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Prepaids",
     "definition": "Upfront amounts for insurance, interest and escrow cushion.",
     "comparison": "Paying the first month's bills early.",
@@ -1995,7 +2006,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Seller concessions (seller credits)",
     "definition": "Money the seller puts toward the buyer's costs.",
     "comparison": "The seller paying part of the tab.",
@@ -2003,7 +2014,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Concession limits (IPC)",
     "definition": "Caps on seller credits, like 3%, 6% or 9% on conventional depending on down payment.",
     "comparison": "The maximum coupon value.",
@@ -2011,7 +2022,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Origination fee",
     "definition": "The lender's fee for making the loan.",
     "comparison": "A service charge.",
@@ -2019,7 +2030,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Recording fees",
     "definition": "County fees to record the deed and loan.",
     "comparison": "The filing fee at the courthouse.",
@@ -2027,7 +2038,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Transfer tax (RPTT in Nevada)",
     "definition": "A tax charged by a state, county or city when a property's deed changes hands, usually figured as a set amount per $1,000 of the sale price. In Nevada it's called the Real Property Transfer Tax (RPTT).",
     "comparison": "A toll for moving the deed from seller to buyer.",
@@ -2035,7 +2046,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Per-diem interest",
     "definition": "Daily interest from closing until the end of the month.",
     "comparison": "Paying rent for the rest of the month.",
@@ -2043,7 +2054,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "First payment date (first coupon payment)",
     "definition": "The buyer's first mortgage payment, usually due on the 1st of the second month after closing (close in March, first payment May 1).",
     "comparison": "Not a skipped payment: interest is paid in arrears, and the days left in the closing month are prepaid at closing.",
@@ -2051,7 +2062,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "First payment coupon (first payment letter)",
     "definition": "The slip or letter given at closing showing the first payment's amount, due date and where to send it, before the servicer's statements start arriving.",
     "comparison": "The first bill, handed over before the mail catches up.",
@@ -2059,7 +2070,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Wire fraud",
     "definition": "Scammers sending fake wiring instructions by email.",
     "comparison": "A burglar wearing a mail carrier costume.",
@@ -2067,7 +2078,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Final walkthrough",
     "definition": "The buyer's last look at the home before closing.",
     "comparison": "The last check before you drive the car off the lot.",
@@ -2075,7 +2086,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Closing (settlement)",
     "definition": "Signing the documents to complete the sale.",
     "comparison": "The finish line.",
@@ -2083,7 +2094,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Funding",
     "definition": "When the lender sends the loan money.",
     "comparison": "The money hitting the account.",
@@ -2091,7 +2102,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Recording",
     "definition": "When the county officially records the new owner.",
     "comparison": "The name officially going on the trophy.",
@@ -2099,7 +2110,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Seller's net sheet",
     "definition": "An estimate of what the seller walks away with.",
     "comparison": "The seller's take-home pay stub.",
@@ -2107,7 +2118,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Itemization (itemized fees)",
     "definition": "The line-by-line breakdown of every loan and closing charge on the Loan Estimate and Closing Disclosure.",
     "comparison": "The itemized receipt instead of just the total.",
@@ -2115,7 +2126,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Closing & Costs",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Itemizing deductions (mortgage interest deduction)",
     "definition": "Listing deductions like mortgage interest and property taxes on a tax return instead of taking the standard deduction.",
     "comparison": "Adding up your coupons vs. taking the flat discount.",
@@ -2123,7 +2134,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Title",
     "definition": "The legal right to own and use a property.",
     "comparison": "Ownership papers for the house, like a car's pink slip.",
@@ -2131,7 +2142,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Clear title (marketable title)",
     "definition": "Title with no liens, disputes or problems that stop a sale.",
     "comparison": "A clean car history report.",
@@ -2139,7 +2150,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Title company",
     "definition": "The company that searches title, issues title insurance and often runs the closing.",
     "comparison": "The referee and the record keeper in one.",
@@ -2147,7 +2158,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Preliminary title report (prelim)",
     "definition": "An early report showing who owns the home and what's recorded against it.",
     "comparison": "A sneak peek at the house's background check.",
@@ -2155,7 +2166,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Title commitment",
     "definition": "The title company's promise to insure the home once listed requirements are met.",
     "comparison": "A conditional yes from the insurer.",
@@ -2163,7 +2174,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Schedule B exceptions",
     "definition": "Items the title policy won't cover, like recorded easements or CC&Rs.",
     "comparison": "The fine print of what's not covered.",
@@ -2171,7 +2182,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Requirements (curative items)",
     "definition": "Things that must be fixed or signed before title can be insured, like paying off a lien.",
     "comparison": "The to-do list to get a clean bill of health.",
@@ -2179,7 +2190,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Title curative",
     "definition": "The work of fixing title problems.",
     "comparison": "Repairing the paperwork instead of the house.",
@@ -2187,7 +2198,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Owner's title policy",
     "definition": "Title insurance protecting the buyer's ownership for as long as they own the home.",
     "comparison": "A warranty for the buyer.",
@@ -2195,7 +2206,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Lender's title policy",
     "definition": "Title insurance protecting the lender's loan.",
     "comparison": "A warranty for the bank.",
@@ -2203,7 +2214,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "ALTA",
     "definition": "The American Land Title Association, which sets standard title forms and policies.",
     "comparison": "The rule book for title companies.",
@@ -2211,7 +2222,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Title endorsements",
     "definition": "Add-ons that expand title coverage for specific risks.",
     "comparison": "Extra riders on an insurance policy.",
@@ -2219,7 +2230,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Simultaneous issue rate",
     "definition": "A discount for buying the owner's and lender's policies together.",
     "comparison": "A combo-meal discount.",
@@ -2227,7 +2238,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Reissue rate",
     "definition": "A discount on title insurance when the home was insured recently.",
     "comparison": "A returning-customer discount.",
@@ -2235,7 +2246,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Chain of title",
     "definition": "The history of every owner of a property, in order.",
     "comparison": "The house's family tree.",
@@ -2243,7 +2254,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Cloud on title (title defect)",
     "definition": "Anything that puts ownership in question, like an old lien or a missing signature.",
     "comparison": "A smudge on the ownership papers.",
@@ -2251,7 +2262,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Quiet title action",
     "definition": "A lawsuit to settle who owns a property.",
     "comparison": "Asking a judge to settle the argument.",
@@ -2259,7 +2270,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Legal description",
     "definition": "The official written description of a property's boundaries.",
     "comparison": "The house's official ID, beyond the street address.",
@@ -2267,7 +2278,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "APN (parcel number)",
     "definition": "The county's ID number for a property.",
     "comparison": "A Social Security number for the land.",
@@ -2275,7 +2286,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Vesting",
     "definition": "How the buyers will hold title, and in whose names.",
     "comparison": "How names are written on the ownership papers.",
@@ -2283,7 +2294,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Joint tenancy (right of survivorship)",
     "definition": "Owners share equally, and if one dies, the others automatically own their share.",
     "comparison": "Last one standing keeps the house.",
@@ -2291,7 +2302,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Tenancy in common",
     "definition": "Owners can hold unequal shares, and each share passes to their heirs.",
     "comparison": "Business partners with their own slices.",
@@ -2299,7 +2310,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Community property",
     "definition": "In some states, property bought during a marriage belongs to both spouses.",
     "comparison": "Ours, not mine.",
@@ -2307,7 +2318,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Tenancy by the entirety",
     "definition": "A form of ownership for married couples in some states, with survivorship and creditor protection.",
     "comparison": "A married couple holding the house as one team.",
@@ -2315,7 +2326,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Living trust vesting",
     "definition": "Title held in the name of a trust instead of a person.",
     "comparison": "The house owned by a family plan instead of a person.",
@@ -2323,7 +2334,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Grant deed / warranty deed",
     "definition": "Deeds where the seller promises they own the home and haven't hidden claims against it.",
     "comparison": "A sale with a guarantee.",
@@ -2331,7 +2342,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Special warranty deed",
     "definition": "A deed where the seller only guarantees title for the time they owned it.",
     "comparison": "A limited warranty.",
@@ -2339,7 +2350,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Quitclaim deed",
     "definition": "A deed that hands over whatever interest someone has, with no promises.",
     "comparison": "\"Whatever I've got, it's yours.\"",
@@ -2347,7 +2358,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Power of attorney (POA)",
     "definition": "A legal document letting one person (the agent or attorney-in-fact) sign for another. For real estate it's usually a specific POA naming the property and the deal.",
     "comparison": "A signing stand-in with a permission slip.",
@@ -2355,7 +2366,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Mechanic's lien",
     "definition": "A claim filed by a contractor who wasn't paid for work on the home.",
     "comparison": "An unpaid repair bill stuck to the house.",
@@ -2363,7 +2374,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Tax lien",
     "definition": "A claim filed by a government for unpaid taxes.",
     "comparison": "The IRS or county calling dibs.",
@@ -2371,7 +2382,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Judgment lien",
     "definition": "A claim against a property from a court judgment against the owner.",
     "comparison": "A court-ordered IOU on the house.",
@@ -2379,7 +2390,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Lien priority / subordination",
     "definition": "Which lien gets paid first; subordination lets a newer loan move ahead of an older one.",
     "comparison": "Who's first in line to get paid.",
@@ -2387,7 +2398,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Payoff statement (payoff demand)",
     "definition": "The exact amount needed to pay off a loan on a given date.",
     "comparison": "The final bill to close out the account.",
@@ -2395,7 +2406,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Reconveyance (lien release)",
     "definition": "The record showing a loan was paid off and the lien removed.",
     "comparison": "The \"paid in full\" stamp.",
@@ -2403,7 +2414,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Estoppel letter (HOA demand)",
     "definition": "A statement from the HOA showing dues owed and any violations.",
     "comparison": "The HOA's final bill.",
@@ -2411,7 +2422,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Statement of information (SI)",
     "definition": "A form buyers and sellers fill out so title can tell them apart from people with similar names.",
     "comparison": "Proving you're not the other John Smith.",
@@ -2419,7 +2430,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Owner's affidavit",
     "definition": "A sworn statement from the seller that there are no unknown liens, repairs or claims.",
     "comparison": "Swearing the house has no secrets.",
@@ -2427,7 +2438,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Prorations",
     "definition": "Splitting costs like taxes and HOA dues between buyer and seller by closing date.",
     "comparison": "Splitting the bill by who stayed how many nights.",
@@ -2435,7 +2446,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Settlement statement",
     "definition": "The itemized list of all money in and out for buyer and seller.",
     "comparison": "The full receipt for the deal.",
@@ -2443,7 +2454,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Remote online notarization (RON)",
     "definition": "Signing closing documents online with a notary on video.",
     "comparison": "Closing over Zoom.",
@@ -2451,7 +2462,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Wet state (wet funding)",
     "definition": "A state where the loan money must be sent at or right when the documents are signed, so the deal can close and record the same day.",
     "comparison": "Paying at the register and walking out with the goods.",
@@ -2459,7 +2470,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Dry state (dry funding)",
     "definition": "A state where documents are signed first and the loan funds and records a day or more later, after the lender reviews them. Nevada, California and Arizona are dry states.",
     "comparison": "Signing for the car today, picking it up tomorrow.",
@@ -2467,7 +2478,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Title",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "FIRPTA",
     "definition": "A federal rule that can require tax withholding when the seller is a foreign person.",
     "comparison": "A tax hold at the border.",
@@ -2475,7 +2486,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Credit score (FICO)",
     "definition": "A 3-digit number that shows how a person handles debt.",
     "comparison": "A report card for borrowing.",
@@ -2483,7 +2494,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Tri-merge credit report",
     "definition": "A report combining all three credit bureaus.",
     "comparison": "Three teachers grading the same test.",
@@ -2491,7 +2502,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Credit bureaus (credit reporting agencies)",
     "definition": "The three companies that collect credit histories and supply credit reports: Equifax, Experian and TransUnion.",
     "comparison": "Three different scorekeepers watching the same game.",
@@ -2499,7 +2510,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Equifax",
     "definition": "One of the three major U.S. credit bureaus.",
     "comparison": "Scorekeeper #1.",
@@ -2507,7 +2518,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Experian",
     "definition": "One of the three major U.S. credit bureaus.",
     "comparison": "Scorekeeper #2.",
@@ -2515,7 +2526,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "TransUnion",
     "definition": "One of the three major U.S. credit bureaus.",
     "comparison": "Scorekeeper #3.",
@@ -2523,7 +2534,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Middle score",
     "definition": "The middle of the three bureau scores, which lenders often use.",
     "comparison": "Throwing out the highest and lowest judge.",
@@ -2531,7 +2542,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Rapid rescore",
     "definition": "A fast update of a credit report after fixing an item.",
     "comparison": "Re-taking the test the same week.",
@@ -2539,7 +2550,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Hard pull (hard inquiry)",
     "definition": "A credit pull from applying for credit.",
     "comparison": "A small scuff on the report card.",
@@ -2547,7 +2558,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Soft pull (soft inquiry)",
     "definition": "A credit check that shows the score and history without affecting it.",
     "comparison": "Peeking at the report card without the teacher marking it.",
@@ -2555,7 +2566,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Trigger leads",
     "definition": "Credit bureaus selling a buyer's info to other lenders after a credit pull.",
     "comparison": "A buyer's phone blowing up after applying.",
@@ -2563,7 +2574,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Credit utilization",
     "definition": "How much of the credit limits are being used.",
     "comparison": "How full the gas tank is.",
@@ -2571,7 +2582,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Collections / derogatory items",
     "definition": "Unpaid debts or serious late marks on a credit report.",
     "comparison": "Red marks on the report card.",
@@ -2579,7 +2590,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Waiting period",
     "definition": "Required time after a bankruptcy, foreclosure or short sale before a new loan.",
     "comparison": "A timeout.",
@@ -2587,7 +2598,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Chapter 7 bankruptcy",
     "definition": "A \"fresh start\" bankruptcy where most debts are wiped out, sometimes by selling assets; usually done in a few months.",
     "comparison": "Hitting the reset button.",
@@ -2595,7 +2606,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Chapter 13 bankruptcy",
     "definition": "A repayment-plan bankruptcy where the person pays back debts over 3 to 5 years.",
     "comparison": "A payment plan instead of a reset.",
@@ -2603,7 +2614,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Chapter 11 bankruptcy",
     "definition": "A reorganization bankruptcy, mostly for businesses or people with very large debts.",
     "comparison": "Restructuring the business instead of closing the doors.",
@@ -2611,7 +2622,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Discharge vs. dismissal",
     "definition": "Discharge: the bankruptcy is finished and debts are forgiven. Dismissal: the case was thrown out before finishing.",
     "comparison": "Graduating vs. dropping out.",
@@ -2619,7 +2630,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Authorized user",
     "definition": "Someone added to another person's credit card.",
     "comparison": "Riding along on someone else's good record.",
@@ -2627,7 +2638,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Non-traditional credit",
     "definition": "Rent, utilities or phone bills used to show credit history.",
     "comparison": "Showing other homework when there's no report card.",
@@ -2635,7 +2646,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Credit",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Credit freeze",
     "definition": "A lock that stops anyone from pulling a credit report.",
     "comparison": "A padlock on the report card.",
@@ -2643,7 +2654,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Months of supply",
     "definition": "How long it would take to sell every home for sale if no new ones were listed.",
     "comparison": "Under 4 months = seller's market; over 6 = buyer's market.",
@@ -2651,7 +2662,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Inventory (active listings)",
     "definition": "How many homes are for sale right now.",
     "comparison": "How full the store shelves are.",
@@ -2659,7 +2670,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Days on market (DOM)",
     "definition": "How long a listing has been for sale.",
     "comparison": "How long the item's been on the shelf.",
@@ -2667,7 +2678,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Cumulative days on market (CDOM)",
     "definition": "Total time on market, even if relisted.",
     "comparison": "The real age of the leftovers.",
@@ -2675,7 +2686,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Absorption rate",
     "definition": "How fast homes are selling in an area.",
     "comparison": "How fast the bakery sells out.",
@@ -2683,7 +2694,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Sale-to-list price ratio",
     "definition": "Final sale price divided by list price.",
     "comparison": "How close to sticker price shoppers pay.",
@@ -2691,7 +2702,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Median sale price",
     "definition": "The middle sale price: half sold higher, half sold lower.",
     "comparison": "The kid in the middle of the line.",
@@ -2699,7 +2710,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Price per square foot",
     "definition": "Sale price divided by living space.",
     "comparison": "Price per pound at the deli.",
@@ -2707,7 +2718,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "New listings",
     "definition": "Homes that just came on the market.",
     "comparison": "Fresh stock arriving.",
@@ -2715,7 +2726,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Pending sales",
     "definition": "Homes under contract but not closed yet.",
     "comparison": "Orders placed but not delivered.",
@@ -2723,7 +2734,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Price reductions",
     "definition": "Listings that lowered their price.",
     "comparison": "Markdown stickers.",
@@ -2731,7 +2742,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Existing home sales",
     "definition": "Monthly count of previously owned homes that sold.",
     "comparison": "The store's monthly sales total.",
@@ -2739,7 +2750,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "New home sales",
     "definition": "Monthly count of newly built homes sold.",
     "comparison": "Sales at the brand-new store.",
@@ -2747,7 +2758,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Housing starts / building permits",
     "definition": "Homes that started construction / got approved to build.",
     "comparison": "Seeds planted for future supply.",
@@ -2755,7 +2766,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Case-Shiller index",
     "definition": "A widely cited measure of home price changes over time.",
     "comparison": "A long-running price history book.",
@@ -2763,7 +2774,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "FHFA house price index",
     "definition": "A government measure of home price changes on Fannie/Freddie loans.",
     "comparison": "A second opinion on prices.",
@@ -2771,7 +2782,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Mortgage applications (MBA weekly)",
     "definition": "Weekly count of purchase and refi applications, out Wednesdays.",
     "comparison": "Counting people walking into the store.",
@@ -2779,7 +2790,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Affordability index",
     "definition": "Whether a typical family can afford a typical home.",
     "comparison": "A ruler for \"can people actually buy?\"",
@@ -2787,7 +2798,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Payment-to-income",
     "definition": "The share of income a typical mortgage payment takes.",
     "comparison": "Rent as a slice of the paycheck.",
@@ -2795,7 +2806,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Seller's market",
     "definition": "More buyers than homes.",
     "comparison": "More kids than chairs in musical chairs.",
@@ -2803,7 +2814,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Buyer's market",
     "definition": "More homes than buyers.",
     "comparison": "More chairs than kids.",
@@ -2811,7 +2822,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Balanced market",
     "definition": "Supply and demand roughly even.",
     "comparison": "Everyone gets a chair.",
@@ -2819,7 +2830,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Seasonality",
     "definition": "Predictable yearly swings in home sales.",
     "comparison": "Retail's holiday rush, but for houses in spring.",
@@ -2827,7 +2838,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Shadow inventory",
     "definition": "Homes likely to hit the market but not listed yet.",
     "comparison": "Stock in the back room.",
@@ -2835,7 +2846,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Market Stats",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Delisted / withdrawn listings",
     "definition": "Homes pulled off the market without selling.",
     "comparison": "Items pulled from the shelf.",
@@ -2843,7 +2854,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "MLS",
     "definition": "The shared listing database agents use.",
     "comparison": "The master catalog.",
@@ -2851,7 +2862,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Active / pending / contingent",
     "definition": "Active: for sale. Contingent: under contract with conditions open. Pending: conditions mostly done.",
     "comparison": "Open, on hold, almost sold.",
@@ -2859,7 +2870,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Active under contract (AUC)",
     "definition": "Under contract but still accepting backup offers.",
     "comparison": "Taken, but there's a waiting list.",
@@ -2867,7 +2878,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Back on market (BOM)",
     "definition": "A listing that went under contract, then fell out.",
     "comparison": "Back on the shelf.",
@@ -2875,7 +2886,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Contingency",
     "definition": "A condition that must be met or the buyer can walk away.",
     "comparison": "An escape hatch.",
@@ -2883,7 +2894,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Financing contingency",
     "definition": "The buyer can cancel if the loan doesn't come through.",
     "comparison": "A seatbelt for the buyer's deposit.",
@@ -2891,7 +2902,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Appraisal contingency",
     "definition": "The buyer can renegotiate or cancel if the home appraises low.",
     "comparison": "Insurance on the price.",
@@ -2899,7 +2910,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Inspection contingency",
     "definition": "The buyer can back out or negotiate after the inspection.",
     "comparison": "A test drive.",
@@ -2907,7 +2918,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Home sale contingency",
     "definition": "The buyer must sell their current home first.",
     "comparison": "Needing to sell the old car before buying the new one.",
@@ -2915,7 +2926,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Due diligence / option period",
     "definition": "The window to inspect and investigate before deposits get locked in.",
     "comparison": "The free-return window.",
@@ -2923,7 +2934,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Earnest money (EMD)",
     "definition": "A good-faith deposit made with the offer.",
     "comparison": "Money on the table to show you're serious.",
@@ -2931,7 +2942,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Going hard",
     "definition": "When earnest money becomes non-refundable.",
     "comparison": "The no-refund line.",
@@ -2939,7 +2950,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Escalation clause",
     "definition": "An offer that automatically outbids others up to a cap.",
     "comparison": "Auto-bidding on eBay.",
@@ -2947,7 +2958,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Appraisal gap coverage",
     "definition": "The buyer agrees to cover some or all of a low appraisal.",
     "comparison": "A promise to make up the difference.",
@@ -2955,7 +2966,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Highest and best",
     "definition": "A request for each buyer's final, best offer.",
     "comparison": "Last call at the auction.",
@@ -2963,7 +2974,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Multiple offers (bidding war)",
     "definition": "Several buyers competing for the same home.",
     "comparison": "Musical chairs with one chair.",
@@ -2971,7 +2982,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Counteroffer",
     "definition": "A response that changes the terms of an offer.",
     "comparison": "Haggling back and forth.",
@@ -2979,7 +2990,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Backup offer",
     "definition": "An offer that steps in if the first one falls through.",
     "comparison": "Next in line.",
@@ -2987,7 +2998,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "As-is",
     "definition": "Sold in current condition with no repairs promised.",
     "comparison": "Clearance rack, no returns.",
@@ -2995,7 +3006,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Non-contingent offer",
     "definition": "An offer with few or no escape hatches.",
     "comparison": "Paying full price, no take-backs.",
@@ -3003,7 +3014,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Seller's disclosure",
     "definition": "The seller's form listing known problems with the home.",
     "comparison": "The car's history report.",
@@ -3011,7 +3022,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "CMA (comparative market analysis)",
     "definition": "An agent's estimate of value based on comps.",
     "comparison": "Shopping around for the right price tag.",
@@ -3019,7 +3030,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "BPO (broker price opinion)",
     "definition": "An agent's value estimate, often for a bank.",
     "comparison": "A quick appraisal-lite.",
@@ -3027,7 +3038,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Buyer agreement",
     "definition": "A written agreement between a buyer and their agent, including compensation.",
     "comparison": "The ground rules before the game starts.",
@@ -3035,7 +3046,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Commission / compensation",
     "definition": "What agents get paid, negotiable and spelled out in writing.",
     "comparison": "The agent's paycheck.",
@@ -3043,7 +3054,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Dual agency",
     "definition": "One agent representing both buyer and seller.",
     "comparison": "One referee coaching both teams.",
@@ -3051,7 +3062,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Pocket listing / off-market",
     "definition": "A home sold without being marketed on the MLS.",
     "comparison": "A secret menu item.",
@@ -3059,7 +3070,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Coming soon",
     "definition": "A listing announced before showings start.",
     "comparison": "A movie trailer.",
@@ -3067,7 +3078,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "FSBO",
     "definition": "For sale by owner: no listing agent.",
     "comparison": "A garage sale.",
@@ -3075,7 +3086,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Expired listing",
     "definition": "A listing that ended without selling.",
     "comparison": "A product that didn't sell during the promo.",
@@ -3083,7 +3094,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Short sale",
     "definition": "Selling for less than the mortgage balance, with lender approval.",
     "comparison": "Asking the bank to take less.",
@@ -3091,7 +3102,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "REO (bank-owned)",
     "definition": "A home the lender took back through foreclosure.",
     "comparison": "The bank's leftovers.",
@@ -3099,7 +3110,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Foreclosure",
     "definition": "The lender taking back a home after missed payments.",
     "comparison": "Repossession, for houses.",
@@ -3107,7 +3118,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Pre-foreclosure",
     "definition": "An owner behind on payments before the foreclosure is final.",
     "comparison": "The warning stage.",
@@ -3115,7 +3126,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Home inspection",
     "definition": "A professional's review of the home's condition.",
     "comparison": "A doctor's checkup for the house.",
@@ -3123,7 +3134,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Repair request",
     "definition": "The buyer's list of fixes or credits after inspection.",
     "comparison": "The punch list.",
@@ -3131,7 +3142,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Home warranty",
     "definition": "A service plan covering repairs to systems and appliances.",
     "comparison": "An extended warranty.",
@@ -3139,7 +3150,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Closing date (COE)",
     "definition": "The date the deal is scheduled to close (close of escrow).",
     "comparison": "The due date.",
@@ -3147,7 +3158,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Seller rent-back",
     "definition": "The seller stays in the home for a while after closing.",
     "comparison": "Checking out late.",
@@ -3155,7 +3166,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "HOA",
     "definition": "Homeowners association: sets rules and charges dues.",
     "comparison": "A club with dues and rules.",
@@ -3163,7 +3174,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "CC&Rs",
     "definition": "The HOA's rule book.",
     "comparison": "The neighborhood rule book.",
@@ -3171,7 +3182,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Easement",
     "definition": "The right for someone else to use part of the property.",
     "comparison": "A shortcut someone's allowed to take.",
@@ -3179,7 +3190,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Encroachment",
     "definition": "Something built over the property line.",
     "comparison": "A neighbor's fence on your lawn.",
@@ -3187,7 +3198,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Survey",
     "definition": "A map showing exact property lines.",
     "comparison": "The official boundary map.",
@@ -3195,7 +3206,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Deed",
     "definition": "The document that transfers ownership.",
     "comparison": "The title to the car.",
@@ -3203,7 +3214,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Occupancy type",
     "definition": "Whether the home is a primary residence, second home or investment.",
     "comparison": "What the home will be used for.",
@@ -3211,7 +3222,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "SFR / condo / townhome / PUD",
     "definition": "Property types: single-family, condo, townhome, planned unit development.",
     "comparison": "Different kinds of homes on the menu.",
@@ -3219,7 +3230,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Warrantable vs. non-warrantable condo",
     "definition": "Whether a condo project meets Fannie/Freddie rules.",
     "comparison": "A car that qualifies for the dealer warranty or not.",
@@ -3227,7 +3238,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "ADU",
     "definition": "Accessory dwelling unit: a small second home on the lot.",
     "comparison": "A guest house or granny flat.",
@@ -3235,7 +3246,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "1031 exchange",
     "definition": "Selling an investment property and buying another to defer taxes.",
     "comparison": "Trading up without paying the tax bill yet.",
@@ -3243,7 +3254,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Cap rate",
     "definition": "A rental's yearly net income divided by its price.",
     "comparison": "The return on the investment.",
@@ -3251,7 +3262,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Cash flow",
     "definition": "Rent left over after all expenses.",
     "comparison": "Profit after the bills.",
@@ -3259,7 +3270,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "House hacking",
     "definition": "Buying a multi-unit or room-rental home, living in one part and renting the rest.",
     "comparison": "Living rent-free on the neighbors' dime.",
@@ -3267,7 +3278,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Fix-and-flip",
     "definition": "Buying, renovating and quickly reselling.",
     "comparison": "Buying a beater car, fixing it and selling it.",
@@ -3275,7 +3286,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "ARV (after repair value)",
     "definition": "What a home will be worth after fixes.",
     "comparison": "The \"after\" photo.",
@@ -3283,7 +3294,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Wholesaler",
     "definition": "Someone who gets a home under contract and sells that contract to an investor.",
     "comparison": "A middleman flipping the paperwork.",
@@ -3291,7 +3302,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "iBuyer",
     "definition": "A company that makes quick cash offers online.",
     "comparison": "A trade-in at the dealership.",
@@ -3307,7 +3318,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Buyer love letter",
     "definition": "A personal letter from a buyer to a seller.",
     "comparison": "A cover letter for a house.",
@@ -3315,7 +3326,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Sphere of influence (SOI)",
     "definition": "The people an agent already knows.",
     "comparison": "Your phone's contact list.",
@@ -3323,7 +3334,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Farming",
     "definition": "Marketing to one neighborhood over and over.",
     "comparison": "Planting and tending one garden.",
@@ -3331,7 +3342,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Hot sheet",
     "definition": "A daily MLS list of new, pending and changed listings.",
     "comparison": "The morning newspaper of your market.",
@@ -3339,7 +3350,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Brokerage split",
     "definition": "How commission is divided between agent and broker.",
     "comparison": "Splitting the tips.",
@@ -3347,7 +3358,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Transaction coordinator (TC)",
     "definition": "A person who handles contract paperwork and deadlines.",
     "comparison": "The air traffic controller.",
@@ -3355,7 +3366,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Listing presentation",
     "definition": "An agent's pitch to win a listing.",
     "comparison": "The job interview.",
@@ -3363,7 +3374,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Staging",
     "definition": "Arranging a home to look its best for buyers.",
     "comparison": "Dressing up for photo day.",
@@ -3371,7 +3382,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Realtor Lingo",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Curb appeal",
     "definition": "How good the home looks from the street.",
     "comparison": "A first impression.",
@@ -3475,7 +3486,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "CDA (commission disbursement authorization)",
     "definition": "The broker-signed form telling escrow or title how to pay out commissions at closing.",
     "comparison": "The payout instructions.",
@@ -3483,7 +3494,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Listing agreement",
     "definition": "The contract between a seller and a brokerage to market and sell the home.",
     "comparison": "Hiring the team to sell the house.",
@@ -3491,7 +3502,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Exclusive right to sell",
     "definition": "The most common listing type: the brokerage earns its fee no matter who finds the buyer.",
     "comparison": "Sole rights to the deal.",
@@ -3499,7 +3510,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Exclusive agency listing",
     "definition": "The brokerage gets paid unless the seller finds the buyer on their own.",
     "comparison": "Exclusive, with one exception.",
@@ -3507,7 +3518,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Open listing",
     "definition": "The seller can hire several agents; only the one who brings the buyer gets paid.",
     "comparison": "First one to the finish line wins.",
@@ -3515,7 +3526,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Protection period (safety clause)",
     "definition": "A period after a listing ends when the agent still earns a commission if a buyer they introduced buys the home.",
     "comparison": "A tail on the contract.",
@@ -3523,7 +3534,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Clear Cooperation Policy",
     "definition": "An NAR rule requiring listings to go into the MLS soon after they're publicly marketed, with limited exceptions.",
     "comparison": "No secret menus once you advertise.",
@@ -3531,7 +3542,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Office exclusive",
     "definition": "A listing shared only with agents inside one brokerage, usually at the seller's request.",
     "comparison": "An in-house-only sale.",
@@ -3539,7 +3550,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Cancelled vs. expired vs. withdrawn",
     "definition": "Cancelled: the listing agreement is ended. Expired: it ran out. Withdrawn: it's off the market, but the agreement is still active.",
     "comparison": "Fired, contract ended, or on a break.",
@@ -3555,7 +3566,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Floor time (up time / floor duty)",
     "definition": "Shifts where an agent answers the office's incoming calls and walk-ins.",
     "comparison": "Taking a turn at the front desk.",
@@ -3563,7 +3574,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Sign call",
     "definition": "A call from someone who saw a yard sign.",
     "comparison": "A customer who walked in off the street.",
@@ -3571,7 +3582,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Agent remarks (private remarks)",
     "definition": "MLS notes only agents can see, like offer instructions or the gate code.",
     "comparison": "The staff-only notes.",
@@ -3579,7 +3590,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Showing instructions",
     "definition": "The listing agent's directions for booking and accessing a showing.",
     "comparison": "The house rules for a visit.",
@@ -3587,7 +3598,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Showing feedback",
     "definition": "Comments from buyer agents after a showing.",
     "comparison": "The review card after a test drive.",
@@ -3595,7 +3606,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Sign rider",
     "definition": "A small add-on panel on a yard sign, like \"Pending,\" \"Pool\" or the agent's name.",
     "comparison": "A sticker on the sign.",
@@ -3603,7 +3614,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Transaction management system",
     "definition": "Software where agents store contracts, gather e-signatures and track deadlines.",
     "comparison": "The digital file cabinet.",
@@ -3611,7 +3622,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "File compliance (broker review)",
     "definition": "The brokerage checking each deal's paperwork for missing signatures and required forms.",
     "comparison": "The teacher checking homework before it's graded.",
@@ -3619,7 +3630,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Showing agent",
     "definition": "An agent paid a flat fee to show homes on another agent's behalf.",
     "comparison": "A substitute teacher for the tour.",
@@ -3635,7 +3646,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Hot / warm / cold leads",
     "definition": "How close a contact is to buying or selling: hot means now, warm means soon, cold means someday.",
     "comparison": "Ripe, ripening and still green.",
@@ -3651,7 +3662,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Circle prospecting",
     "definition": "Calling or door-knocking around a new listing or recent sale.",
     "comparison": "Spreading the word around the neighborhood.",
@@ -3659,7 +3670,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Just listed / just sold",
     "definition": "Postcards or posts telling neighbors about a new listing or closed sale.",
     "comparison": "Showing off your latest win.",
@@ -3675,7 +3686,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Brokerage",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Signed buyer",
     "definition": "A buyer who has signed a buyer agreement with an agent.",
     "comparison": "A committed client, not just a browser.",
@@ -3683,7 +3694,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Purchase agreement (purchase contract)",
     "definition": "The written contract where the buyer agrees to buy and the seller agrees to sell, with the price and all the terms.",
     "comparison": "The game plan everyone signs.",
@@ -3691,7 +3702,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Parties",
     "definition": "The people or companies signing the contract: the buyer(s) and seller(s).",
     "comparison": "The players listed on the roster.",
@@ -3699,7 +3710,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Offer",
     "definition": "A buyer's written proposal to buy a home on certain terms.",
     "comparison": "Putting your bid on the table.",
@@ -3707,7 +3718,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Acceptance",
     "definition": "The seller (or buyer, on a counter) agreeing to all the terms, in writing and delivered back.",
     "comparison": "Shaking hands, on paper.",
@@ -3715,7 +3726,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Mutual acceptance (binding agreement / ratification)",
     "definition": "The moment both sides have signed the same final terms and it's been delivered, making the contract binding.",
     "comparison": "The whistle that starts the game clock.",
@@ -3723,7 +3734,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Offer expiration (acceptance deadline)",
     "definition": "The date and time an offer automatically dies if it isn't accepted.",
     "comparison": "A coupon's expiration date.",
@@ -3731,7 +3742,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Withdrawing an offer",
     "definition": "Taking an offer back before it's accepted.",
     "comparison": "Taking your bid off the table.",
@@ -3739,7 +3750,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Purchase price",
     "definition": "The agreed sale price in the contract.",
     "comparison": "The number on the price tag.",
@@ -3747,7 +3758,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Consideration",
     "definition": "Something of value each side gives, which makes a contract legally binding; in a sale, the price and the earnest money.",
     "comparison": "What each side brings to the trade.",
@@ -3755,7 +3766,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Financing terms",
     "definition": "The part of the contract stating the loan type, down payment and loan amount the buyer will use.",
     "comparison": "The how-I'm-paying section.",
@@ -3763,7 +3774,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Contract timeline (deadlines)",
     "definition": "The list of dates for inspections, appraisal, loan approval and closing.",
     "comparison": "The game schedule.",
@@ -3771,7 +3782,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Mortgage contingency date (loan contingency deadline)",
     "definition": "The deadline in the contract for the buyer to get loan approval. Before it, a buyer who can't get the loan can usually cancel and keep their earnest money; after it passes, they may lose that protection.",
     "comparison": "The last day to use the money-back guarantee.",
@@ -3779,7 +3790,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Time is of the essence",
     "definition": "A clause saying deadlines are firm and must be met exactly.",
     "comparison": "A hard stop, not a suggestion.",
@@ -3787,7 +3798,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Business days vs. calendar days",
     "definition": "Business days skip weekends and holidays; calendar days count every day.",
     "comparison": "School days vs. every day on the calendar.",
@@ -3795,7 +3806,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Addendum",
     "definition": "An extra page added to the contract that covers more terms, like a VA clause or an HOA addendum.",
     "comparison": "A bonus chapter stapled to the book.",
@@ -3803,7 +3814,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Amendment",
     "definition": "A signed change to the contract after it's binding, like a new closing date or price.",
     "comparison": "Editing the rules after the game started.",
@@ -3811,7 +3822,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Fixtures",
     "definition": "Items attached to the home, like light fixtures, ceiling fans and built-ins, that normally stay with it.",
     "comparison": "Things nailed down go with the house.",
@@ -3819,7 +3830,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Personal property",
     "definition": "Movable items, like furniture or a washer and dryer, that don't automatically stay.",
     "comparison": "Things you can pack in a box.",
@@ -3827,7 +3838,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Inclusions / exclusions",
     "definition": "Items specifically listed as staying (inclusions) or going (exclusions).",
     "comparison": "The packing list.",
@@ -3835,7 +3846,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "6. Closing",
+    "stage": "Closing",
     "term": "Possession",
     "definition": "When the buyer gets the keys and can move in.",
     "comparison": "The day the keys change hands.",
@@ -3843,7 +3854,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Risk of loss",
     "definition": "Who's responsible if the home is damaged by fire, flood or storm before closing.",
     "comparison": "Who owns the problem if something breaks before the hand-off.",
@@ -3851,7 +3862,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Lead-based paint disclosure",
     "definition": "A federal form the seller must give for homes built before 1978.",
     "comparison": "A required warning label.",
@@ -3859,7 +3870,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Default",
     "definition": "When one side fails to do what the contract requires.",
     "comparison": "Breaking the rules of the game.",
@@ -3867,7 +3878,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Breach of contract",
     "definition": "Failing to keep a promise made in the contract.",
     "comparison": "Going back on your word, in writing.",
@@ -3875,7 +3886,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Liquidated damages",
     "definition": "A pre-agreed amount, often the earnest money, the seller keeps if the buyer defaults.",
     "comparison": "A cancellation fee agreed in advance.",
@@ -3883,7 +3894,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Specific performance",
     "definition": "A court order forcing a party to finish the sale as agreed.",
     "comparison": "A judge saying \"you have to sell.\"",
@@ -3891,7 +3902,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Termination / cancellation",
     "definition": "Ending the contract, usually under a contingency or a default.",
     "comparison": "Calling the game off.",
@@ -3899,7 +3910,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Release of earnest money",
     "definition": "The signed agreement saying who gets the deposit after a deal ends.",
     "comparison": "Deciding who gets the pot.",
@@ -3907,7 +3918,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Assignment",
     "definition": "Transferring the buyer's rights under the contract to someone else.",
     "comparison": "Handing your ticket to a friend.",
@@ -3915,7 +3926,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Contracts",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Mediation / arbitration",
     "definition": "Ways to settle a contract dispute outside of court.",
     "comparison": "Sitting down with a referee instead of going to court.",
@@ -3923,7 +3934,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "List price (asking price)",
     "definition": "The price the seller is asking for.",
     "comparison": "The sticker price.",
@@ -3931,7 +3942,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Must-haves vs. nice-to-haves",
     "definition": "The features a buyer can't live without vs. the ones they'd just like.",
     "comparison": "Needs vs. wants.",
@@ -3939,7 +3950,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Showing",
     "definition": "A scheduled tour of a listed home.",
     "comparison": "A test drive.",
@@ -3947,7 +3958,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Second showing",
     "definition": "Going back to see a home again.",
     "comparison": "A second date.",
@@ -3955,7 +3966,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Pre-offer inspection",
     "definition": "An inspection done before writing an offer.",
     "comparison": "Checking under the hood before you bid.",
@@ -3963,7 +3974,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Full-price offer",
     "definition": "An offer at the asking price.",
     "comparison": "Paying sticker price.",
@@ -3971,7 +3982,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Over asking",
     "definition": "An offer above the list price.",
     "comparison": "Paying more than the tag.",
@@ -3979,7 +3990,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Lowball offer",
     "definition": "An offer well below the asking price.",
     "comparison": "Haggling hard at a garage sale.",
@@ -3987,7 +3998,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Clean offer",
     "definition": "An offer with few contingencies, simple terms and a quick timeline.",
     "comparison": "An easy yes.",
@@ -3995,7 +4006,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Price vs. terms",
     "definition": "Price is the number; terms are everything else: closing date, contingencies, credits, deposit.",
     "comparison": "The headline vs. the fine print.",
@@ -4003,7 +4014,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Leverage",
     "definition": "Which side has more power in the negotiation.",
     "comparison": "Who's holding the better cards.",
@@ -4011,7 +4022,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Motivated seller",
     "definition": "A seller who needs to sell soon, for a move, divorce or financial reasons.",
     "comparison": "A store that needs to clear the shelves.",
@@ -4019,7 +4030,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Seller's net",
     "definition": "What the seller actually walks away with after payoffs, commissions and costs.",
     "comparison": "Take-home pay vs. salary.",
@@ -4027,7 +4038,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Walk-away point",
     "definition": "The point where a buyer or seller is ready to end talks.",
     "comparison": "Your line in the sand.",
@@ -4035,7 +4046,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Split the difference",
     "definition": "Meeting halfway between two numbers.",
     "comparison": "Meeting in the middle.",
@@ -4043,7 +4054,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Sweetener",
     "definition": "A small extra that makes an offer more appealing, like a flexible closing or a free rent-back.",
     "comparison": "The cherry on top.",
@@ -4051,7 +4062,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Waiving contingencies",
     "definition": "Giving up protections, like inspection or appraisal, to make an offer stronger.",
     "comparison": "Taking off the seatbelt to go faster.",
@@ -4059,7 +4070,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Offer deadline (offer review date)",
     "definition": "When the seller will look at all offers at once.",
     "comparison": "The deadline to turn in your test.",
@@ -4067,7 +4078,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Renegotiation",
     "definition": "Re-opening price or terms, usually after the inspection or a low appraisal.",
     "comparison": "Back to the bargaining table.",
@@ -4075,7 +4086,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Credit in lieu of repairs",
     "definition": "The seller gives money at closing instead of fixing items.",
     "comparison": "Cash instead of a repair.",
@@ -4083,7 +4094,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Deal killer",
     "definition": "An issue big enough to end the deal, like a major defect, a low appraisal or a financing problem.",
     "comparison": "A game-ending injury.",
@@ -4091,7 +4102,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Buyer's remorse",
     "definition": "Second thoughts after an offer is accepted.",
     "comparison": "Cold feet.",
@@ -4099,7 +4110,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Seller's remorse",
     "definition": "A seller regretting the sale after accepting an offer.",
     "comparison": "Cold feet on the other side.",
@@ -4107,7 +4118,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Comparable listings",
     "definition": "Similar homes currently for sale that compete with the one being shopped or listed.",
     "comparison": "Checking what else is on the shelf.",
@@ -4115,7 +4126,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "House Hunting & Negotiation",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Net sheet (buyer estimate)",
     "definition": "A breakdown of what a buyer will pay monthly and at closing for a given offer.",
     "comparison": "A price quote before you buy.",
@@ -4203,7 +4214,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Agencies & Acronyms",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "QM (qualified mortgage)",
     "definition": "A loan that meets federal safe-lending standards.",
     "comparison": "A safety-certified product.",
@@ -4211,7 +4222,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Agencies & Acronyms",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "FTHB",
     "definition": "First-time homebuyer: generally someone who hasn't owned a home in the past 3 years.",
     "comparison": "A fresh start, even for past owners.",
@@ -4219,7 +4230,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Agencies & Acronyms",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "PIW",
     "definition": "Property inspection waiver: an appraisal waiver.",
     "comparison": "A hall pass on the appraisal.",
@@ -4235,7 +4246,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "The 10-year",
     "definition": "Trader shorthand for the 10-Year Treasury yield.",
     "comparison": "The rate everyone's watching.",
@@ -4243,7 +4254,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Fannie, Freddie and Ginnie",
     "definition": "Nicknames for Fannie Mae, Freddie Mac and Ginnie Mae.",
     "comparison": "The three sisters of the mortgage world.",
@@ -4251,7 +4262,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Green day / red day",
     "definition": "On LO screens, green MBS prices mean better rates; red means worse.",
     "comparison": "Traffic lights for rates.",
@@ -4259,7 +4270,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Rates are getting crushed",
     "definition": "Rates going up sharply (bad for borrowers).",
     "comparison": "A rough day at the office.",
@@ -4267,7 +4278,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Hot / cool data",
     "definition": "Economic numbers stronger (hot) or weaker (cool) than expected.",
     "comparison": "A thermometer reading.",
@@ -4275,7 +4286,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "The long end / the short end",
     "definition": "Long-term bonds vs. short-term bonds.",
     "comparison": "The far end of the pool vs. the shallow end.",
@@ -4283,7 +4294,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Golden handcuffs",
     "definition": "Owners stuck in their home because of a low mortgage rate.",
     "comparison": "A cushy cell.",
@@ -4291,7 +4302,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "4. Offer & Negotiation",
+    "stage": "Offer & Negotiation",
     "term": "Marry the house, date the rate",
     "definition": "Buy the right home now, refinance if rates drop.",
     "comparison": "Commit to the house, not the rate.",
@@ -4299,7 +4310,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Refi wave / refi window",
     "definition": "A rush of refinancing when rates drop.",
     "comparison": "A busy season after a big sale.",
@@ -4307,7 +4318,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Skin in the game",
     "definition": "The buyer's own money in the deal.",
     "comparison": "Putting your own chips on the table.",
@@ -4315,7 +4326,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "House poor",
     "definition": "Spending so much on housing there's little left over.",
     "comparison": "A shiny car you can't afford to gas up.",
@@ -4323,7 +4334,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Underwater / upside down",
     "definition": "Owing more than the home is worth.",
     "comparison": "A boat taking on water.",
@@ -4331,7 +4342,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Sticker shock",
     "definition": "The surprise of seeing a high price or payment.",
     "comparison": "Gasping at the price tag.",
@@ -4339,7 +4350,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Ninja loan",
     "definition": "A 2000s-era loan with no income, no job and no assets verified.",
     "comparison": "A loan with a blindfold on.",
@@ -4347,7 +4358,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "1. Market Knowledge",
+    "stage": "Market Knowledge",
     "term": "Liar loan",
     "definition": "A 2000s-era stated-income loan with no proof required.",
     "comparison": "The honor system gone wrong.",
@@ -4355,7 +4366,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Boomerang buyer",
     "definition": "Someone buying again after a foreclosure or short sale.",
     "comparison": "A buyer coming back around.",
@@ -4363,7 +4374,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Move-up buyer",
     "definition": "An owner selling to buy a bigger or nicer home.",
     "comparison": "Upgrading the phone.",
@@ -4371,7 +4382,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Downsizer",
     "definition": "An owner selling to buy a smaller home.",
     "comparison": "Trading the minivan for a coupe.",
@@ -4379,7 +4390,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Tire kicker / lookie-loo",
     "definition": "Someone looking with no real plan to buy.",
     "comparison": "Browsing with no wallet.",
@@ -4387,7 +4398,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Unicorn",
     "definition": "A rare home that checks every box.",
     "comparison": "A four-leaf clover.",
@@ -4395,7 +4406,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Turnkey",
     "definition": "Move-in ready, no work needed.",
     "comparison": "Plug and play.",
@@ -4403,7 +4414,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Fixer-upper / handyman special",
     "definition": "A home that needs work.",
     "comparison": "A project car.",
@@ -4411,7 +4422,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Good bones",
     "definition": "Solid structure, dated finishes.",
     "comparison": "A great frame waiting for new paint.",
@@ -4419,7 +4430,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Cozy",
     "definition": "Listing-speak for small.",
     "comparison": "A compliment for a tiny space.",
@@ -4427,7 +4438,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Price improvement",
     "definition": "Listing-speak for a price cut.",
     "comparison": "A markdown with a nicer name.",
@@ -4435,7 +4446,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "5. Under Contract",
+    "stage": "Under Contract",
     "term": "Deal fell out / fell through",
     "definition": "A contract that canceled before closing.",
     "comparison": "A game called off.",
@@ -4451,7 +4462,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "2. Getting Ready",
+    "stage": "Getting Ready",
     "term": "Rate shopping",
     "definition": "Comparing quotes from several lenders.",
     "comparison": "Comparison shopping for groceries.",
@@ -4459,7 +4470,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "7. After Closing",
+    "stage": "After Closing",
     "term": "Sweat equity",
     "definition": "Value added through the owner's own work.",
     "comparison": "Paying with elbow grease.",
@@ -4467,7 +4478,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Buy box",
     "definition": "An investor's exact property criteria.",
     "comparison": "A shopping list.",
@@ -4475,7 +4486,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     "category": "Slang & Nicknames",
-    "stage": "3. Searching & Listing",
+    "stage": "Searching & Listing",
     "term": "Bird dog",
     "definition": "Someone paid to find deals for investors.",
     "comparison": "A scout.",

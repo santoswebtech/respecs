@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ModalContainer } from './ModalContainer';
-import { GLOSSARY_TERMS } from '../../data/glossaryData';
+import { GLOSSARY_STAGE_ORDER, GLOSSARY_TERMS } from '../../data/glossaryData';
 import { Search } from 'lucide-react';
 
 interface Props {
@@ -22,9 +22,13 @@ export const GlossaryModal: React.FC<Props> = ({ isOpen, onClose, initialTerm })
   const stages = useMemo(
     () =>
       [...new Set(GLOSSARY_TERMS.map((item) => item.stage))].sort((a, b) => {
-        const orderA = Number(a.match(/^\d+/)?.[0] ?? 99);
-        const orderB = Number(b.match(/^\d+/)?.[0] ?? 99);
-        return orderA - orderB || a.localeCompare(b);
+        const orderA = GLOSSARY_STAGE_ORDER.indexOf(a);
+        const orderB = GLOSSARY_STAGE_ORDER.indexOf(b);
+        return (
+          (orderA === -1 ? GLOSSARY_STAGE_ORDER.length : orderA) -
+            (orderB === -1 ? GLOSSARY_STAGE_ORDER.length : orderB) ||
+          a.localeCompare(b)
+        );
       }),
     []
   );
