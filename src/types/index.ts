@@ -270,7 +270,8 @@ export type PrimaryNavSection =
   | 'housing_inventory'
   | 'financing_options'
   | 'calculators'
-  | 'learn';
+  | 'learn'
+  | 'resources';
 
 export type DepthLevel = 'short' | 'more' | 'dirty';
 

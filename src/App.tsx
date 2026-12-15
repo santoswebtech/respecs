@@ -10,6 +10,7 @@ import { HousingInventoryView } from './components/views/HousingInventoryView';
 import { FinancingOptionsView } from './components/views/FinancingOptionsView';
 import { CalculatorsView } from './components/views/CalculatorsView';
 import { LearnView } from './components/views/LearnView';
+import { ResourcesView } from './components/views/ResourcesView';
 import { useLiveMarketData } from './hooks/useLiveMarketData';
 import {
   ensureUserProfile,
@@ -366,6 +367,8 @@ export default function App() {
         {activeSection === 'learn' && (
           <LearnView activeTab={learnTab} onChangeTab={setLearnTab} />
         )}
+
+        {activeSection === 'resources' && <ResourcesView />}
       </main>
 
       {/* Clean Minimal Footer */}
@@ -407,6 +410,14 @@ export default function App() {
               className="text-cyan-400 hover:underline cursor-pointer"
             >
               Definitions & Formulas
+            </button>
+            <span>·</span>
+            <button
+              type="button"
+              onClick={() => handleNavigate({ section: 'resources' })}
+              className="text-slate-400 hover:text-cyan-300 transition-colors cursor-pointer"
+            >
+              Resources
             </button>
           </div>
         </div>
