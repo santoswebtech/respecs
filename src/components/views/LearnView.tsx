@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { GLOSSARY_STAGE_ORDER, GLOSSARY_TERMS } from '../../data/glossaryData';
+import { LOAN_PROGRAMS } from '../../data/loanProgramData';
 import { LearnTab } from '../../types';
 import { BookOpen, CheckCircle2, FileText, Layers, Search, ShieldCheck } from 'lucide-react';
 
@@ -10,6 +11,7 @@ interface Props {
 
 const TABS: Array<{ id: LearnTab; label: string }> = [
   { id: 'definitions', label: 'Definitions' },
+  { id: 'loan_programs', label: 'Loan Programs' },
   { id: 'market_loan_edu', label: 'Market / Loan Edu' },
   { id: 'product_edu', label: 'Product Edu' },
   { id: 'home_buying_process', label: 'Home Buying Process' },
@@ -90,6 +92,9 @@ export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
   const [glossaryCat, setGlossaryCat] = useState<string>('All');
   const [glossaryStage, setGlossaryStage] = useState<string>('All');
   const [glossaryPage, setGlossaryPage] = useState(1);
+  const [loanProgramSearch, setLoanProgramSearch] = useState('');
+  const [loanProgramCategory, setLoanProgramCategory] = useState('All');
+  const [loanProgramPage, setLoanProgramPage] = useState(1);
 
   const categories = useMemo(
     () => [...new Set(GLOSSARY_TERMS.map((item) => item.category))].sort((a, b) => a.localeCompare(b)),
@@ -107,6 +112,46 @@ export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
         );
       }),
     []
+  );
+  const loanProgramCategories = useMemo(
+    () =>
+      [...new Set(LOAN_PROGRAMS.map((program) => program.category))].sort((a, b) =>
+        a.localeCompare(b)
+      ),
+    []
+  );
+  const filteredLoanPrograms = useMemo(() => {
+    const query = loanProgramSearch.trim().toLowerCase();
+    return LOAN_PROGRAMS.filter((program) => {
+      const matchesCategory =
+        loanProgramCategory === 'All' || program.category === loanProgramCategory;
+      const matchesQuery =
+        !query ||
+        [
+          program.program,
+          program.category,
+          program.typicalMinimumDown,
+          program.description,
+          program.intendedFor,
+          program.funFacts,
+        ].some((value) => value.toLowerCase().includes(query));
+      return matchesCategory && matchesQuery;
+    });
+  }, [loanProgramCategory, loanProgramSearch]);
+  const loanProgramPageSize = 24;
+  const loanProgramPageCount = Math.max(
+    1,
+    Math.ceil(filteredLoanPrograms.length / loanProgramPageSize)
+  );
+  const visibleLoanPrograms = filteredLoanPrograms.slice(
+    (loanProgramPage - 1) * loanProgramPageSize,
+    loanProgramPage * loanProgramPageSize
+  );
+  const firstLoanProgram =
+    filteredLoanPrograms.length === 0 ? 0 : (loanProgramPage - 1) * loanProgramPageSize + 1;
+  const lastLoanProgram = Math.min(
+    loanProgramPage * loanProgramPageSize,
+    filteredLoanPrograms.length
   );
   const filteredTerms = useMemo(() => {
     const query = searchTerm.trim().toLowerCase();
@@ -186,7 +231,7 @@ export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
                   setGlossaryCat(event.target.value);
                   setGlossaryPage(1);
                 }}
-                aria-label="Filter Word Bank by category"
+                aria-label="Filter glossary by category"
                 className="rounded-lg border border-slate-700 bg-white px-3 py-2 text-xs text-slate-800"
               >
                 <option value="All">All categories</option>
@@ -198,7 +243,7 @@ export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
                   setGlossaryStage(event.target.value);
                   setGlossaryPage(1);
                 }}
-                aria-label="Filter Word Bank by stage"
+                aria-label="Filter glossary by stage"
                 className="rounded-lg border border-slate-700 bg-white px-3 py-2 text-xs text-slate-800"
               >
                 <option value="All">All stages</option>
@@ -256,6 +301,108 @@ export const LearnView: React.FC<Props> = ({ activeTab, onChangeTab }) => {
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {activeTab === 'loan_programs' && (
+        <div className="space-y-5">
+          <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="relative max-w-md flex-1">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={loanProgramSearch}
+                onChange={(event) => {
+                  setLoanProgramSearch(event.target.value);
+                  setLoanProgramPage(1);
+                }}
+                placeholder="Search program, category, down payment, or details..."
+                aria-label="Search loan programs"
+                className="w-full rounded-xl border border-slate-800 bg-slate-900 py-2 pl-9 pr-4 text-xs text-white placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none"
+              />
+            </div>
+            <select
+              value={loanProgramCategory}
+              onChange={(event) => {
+                setLoanProgramCategory(event.target.value);
+                setLoanProgramPage(1);
+              }}
+              aria-label="Filter loan programs by category"
+              className="rounded-lg border border-slate-700 bg-white px-3 py-2 text-xs text-slate-800"
+            >
+              <option value="All">All loan categories</option>
+              {loanProgramCategories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {visibleLoanPrograms.map((program) => (
+              <article
+                key={program.program}
+                className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/80 p-5"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-slate-800 pb-2">
+                  <h2 className="text-base font-bold text-cyan-700">{program.program}</h2>
+                  <span className="text-xs font-medium text-slate-600">{program.category}</span>
+                </div>
+                <p className="text-sm leading-relaxed text-slate-700">
+                  <strong className="text-slate-800">Typical minimum down: </strong>
+                  {program.typicalMinimumDown}
+                </p>
+                <p className="text-sm leading-relaxed text-slate-700">
+                  <strong className="mb-1 block text-slate-800">What it is</strong>
+                  {program.description}
+                </p>
+                <p className="text-sm leading-relaxed text-slate-700">
+                  <strong className="mb-1 block text-emerald-700">Who it may help</strong>
+                  {program.intendedFor}
+                </p>
+                <div className="space-y-1 rounded-xl bg-slate-950/70 p-3">
+                  <strong className="block text-slate-800">Fun fact</strong>
+                  <p className="text-sm leading-relaxed text-slate-700">{program.funFacts}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+            <span>
+              {filteredLoanPrograms.length === 0
+                ? 'No matching loan programs'
+                : `Showing ${firstLoanProgram}–${lastLoanProgram} of ${filteredLoanPrograms.length} programs`}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setLoanProgramPage((page) => Math.max(1, page - 1))}
+                disabled={loanProgramPage === 1}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Previous
+              </button>
+              <span aria-live="polite">
+                Page {loanProgramPage} of {loanProgramPageCount}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setLoanProgramPage((page) => Math.min(loanProgramPageCount, page + 1))
+                }
+                disabled={loanProgramPage >= loanProgramPageCount}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500">
+            Down payment guidelines and availability vary by borrower, property, lender, and program.
+            Confirm current requirements with a licensed mortgage professional.
+          </p>
         </div>
       )}
 

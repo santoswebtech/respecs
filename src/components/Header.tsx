@@ -26,7 +26,7 @@ const NAV_ITEMS: Array<{ id: PrimaryNavSection; label: string; subTab?: string }
   { id: 'housing_inventory', label: 'My Market', subTab: 'supply' },
   { id: 'financing_options', label: 'Loan Options', subTab: 'loan_programs' },
   { id: 'calculators', label: 'What Can They Afford?', subTab: 'side_by_side' },
-  { id: 'learn', label: 'Word Bank', subTab: 'definitions' },
+  { id: 'learn', label: 'Glossary', subTab: 'definitions' },
 ];
 
 const DEPTH_OPTIONS: Array<{ id: DepthLevel; label: string; nickname: string }> = [

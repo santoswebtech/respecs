@@ -264,6 +264,15 @@ export interface GlossaryTerm {
   whyItMatters: string;
 }
 
+export interface LoanProgramReference {
+  category: string;
+  program: string;
+  typicalMinimumDown: string;
+  description: string;
+  intendedFor: string;
+  funFacts: string;
+}
+
 export type PrimaryNavSection =
   | 'home'
   | 'market_low_down'
@@ -287,6 +296,7 @@ export type FinancingOptionsTab =
 export type CalculatorsTab = 'rent_vs_own' | 'mortgage_calc' | 'rate_buydown' | 'side_by_side';
 export type LearnTab =
   | 'definitions'
+  | 'loan_programs'
   | 'market_loan_edu'
   | 'product_edu'
   | 'home_buying_process'
