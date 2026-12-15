@@ -65,6 +65,27 @@ function monthlyPrincipalAndInterest(
   );
 }
 
+function findClosestRate(points: TimeSeriesPoint[], targetIsoDate: string): number | undefined {
+  if (points.length === 0) return undefined;
+  const target = new Date(`${targetIsoDate}T12:00:00`).getTime();
+  return [...points].sort(
+    (a, b) =>
+      Math.abs(new Date(`${a.isoDate}T12:00:00`).getTime() - target) -
+      Math.abs(new Date(`${b.isoDate}T12:00:00`).getTime() - target)
+  )[0]?.value;
+}
+
+function isoDateDaysAgo(isoDate: string, days: number): string {
+  const date = new Date(`${isoDate}T12:00:00`);
+  date.setUTCDate(date.getUTCDate() - days);
+  return date.toISOString().slice(0, 10);
+}
+
+function formatRateDelta(delta: number): string {
+  if (Math.abs(delta) < 0.005) return '0.00';
+  return Math.abs(delta).toFixed(2);
+}
+
 export const HomeSummaryView: React.FC<Props> = ({
   market,
   locations,
@@ -78,7 +99,34 @@ export const HomeSummaryView: React.FC<Props> = ({
   const [paymentView, setPaymentView] = useState<'percent' | 'payment'>('percent');
 
   const rate = market.current30YearRate;
-  const rateChange = 0.06;
+  const mortgageHistory = market.historicalSeries.mortgage30y;
+  const latestMortgagePoint = mortgageHistory[mortgageHistory.length - 1];
+  const latestMortgageDate = latestMortgagePoint?.isoDate;
+  const previousMortgagePoint =
+    mortgageHistory.length >= 2 ? mortgageHistory[mortgageHistory.length - 2] : undefined;
+  const weekAgoRate =
+    latestMortgageDate
+      ? findClosestRate(mortgageHistory, isoDateDaysAgo(latestMortgageDate, 7))
+      : undefined;
+  const monthAgoRate =
+    latestMortgageDate
+      ? findClosestRate(mortgageHistory, isoDateDaysAgo(latestMortgageDate, 31))
+      : undefined;
+  const yearAgoRate =
+    latestMortgageDate
+      ? findClosestRate(mortgageHistory, isoDateDaysAgo(latestMortgageDate, 365))
+      : undefined;
+  const weekAgoRateValue = previousMortgagePoint?.value ?? weekAgoRate ?? rate;
+  const rateChange = Number((rate - weekAgoRateValue).toFixed(2));
+  const monthChange =
+    monthAgoRate === undefined ? undefined : Number((rate - monthAgoRate).toFixed(2));
+  const yearChange =
+    yearAgoRate === undefined ? undefined : Number((rate - yearAgoRate).toFixed(2));
+  const weeklyDirection = rateChange > 0.005 ? 'Up' : rateChange < -0.005 ? 'Down' : 'Unchanged';
+  const monthlyPaymentChange =
+    monthlyPrincipalAndInterest(400000, weekAgoRateValue) -
+    monthlyPrincipalAndInterest(400000, rate);
+  const rate30Source = market.indicators.find((indicator) => indicator.id === 'rate-30y');
   const spread = Math.round((rate - market.current10YearTreasury) * 100);
   const rateChartData = useMemo(
     () => asChartData(market.historicalSeries.mortgage30y, rate),
@@ -99,9 +147,19 @@ export const HomeSummaryView: React.FC<Props> = ({
     [paymentView, rateChartData]
   );
 
-  const talkingPoints = depth === 'short'
-    ? "Good news: rates slipped a bit this week. On a $400K loan that's about $16 a month back in your pocket. It's a good time to lock in your preapproval."
-    : "Rates dipped a little this week and are well below where they were a year ago. On a $400K loan, that's about $162 a month less than last year. Lender markups are wider than usual, so there's room for rates to keep easing.";
+  const weeklyAmount = Math.abs(monthlyPaymentChange);
+  const weeklyComparison =
+    monthlyPaymentChange >= 0
+      ? `$${weeklyAmount}/mo less`
+      : `$${weeklyAmount}/mo more`;
+  const talkingPoints =
+    depth === 'short'
+      ? `${weeklyDirection === 'Down' ? 'Good news:' : weeklyDirection === 'Up' ? 'Heads up:' : 'Latest:'} the 30-year rate is ${weeklyDirection === 'Unchanged' ? 'unchanged' : `${weeklyDirection.toLowerCase()} ${formatRateDelta(rateChange)} percentage point${Math.abs(rateChange) === 1 ? '' : 's'}`} this week at ${rate.toFixed(2)}%. On a $400K loan, that is about ${weeklyComparison} than last week.`
+      : `The 30-year fixed rate is ${weeklyDirection === 'Unchanged' ? 'unchanged' : `${weeklyDirection.toLowerCase()} ${formatRateDelta(rateChange)} percentage point${Math.abs(rateChange) === 1 ? '' : 's'}`} this week at ${rate.toFixed(2)}%${
+          yearChange === undefined
+            ? '.'
+            : `, ${yearChange > 0.005 ? 'up' : yearChange < -0.005 ? 'down' : 'unchanged'} ${formatRateDelta(yearChange)} percentage point${Math.abs(yearChange) === 1 ? '' : 's'} from ${yearAgoRate?.toFixed(2)}% a year ago`
+        }.`;
 
   const copyText = async () => {
     await navigator.clipboard?.writeText(talkingPoints);
@@ -110,7 +168,7 @@ export const HomeSummaryView: React.FC<Props> = ({
   };
 
   const paymentFor = (loan: number, yearAgo: boolean) => {
-    return monthlyPrincipalAndInterest(loan, yearAgo ? 7.44 : rate);
+    return monthlyPrincipalAndInterest(loan, yearAgo ? (yearAgoRate ?? rate) : rate);
   };
 
   const hottest = [...currentLocation.submarkets].sort((a, b) => b.heatScore - a.heatScore).slice(0, 3);
@@ -122,7 +180,7 @@ export const HomeSummaryView: React.FC<Props> = ({
         <div>
           <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#0F766E]">Your rate weather</p>
           <p className="mt-1 text-xs text-[#64748B]">
-            Updated {market.lastUpdated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} · Source: Freddie Mac
+            Latest observation: {rate30Source?.asOf ?? 'Unavailable'} · Source: {rate30Source?.source ?? 'Mortgage market data'} · App refreshed {market.lastUpdated.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
           </p>
         </div>
         <div className="relative">
@@ -147,26 +205,34 @@ export const HomeSummaryView: React.FC<Props> = ({
             <p className="text-6xl font-black leading-none tracking-[-0.06em] text-[#1E293B] sm:text-7xl">
               {rate.toFixed(2)}<span className="text-[0.55em]">%</span>
             </p>
-            <div className="mb-1 flex items-center gap-2 rounded-full bg-[#DDF7F0] px-3 py-2 text-sm font-extrabold text-[#0F766E]">
-              <ArrowDownRight className="h-4 w-4" />
-              Down {rateChange.toFixed(2)}% this week
+            <div className={`mb-1 flex items-center gap-2 rounded-full px-3 py-2 text-sm font-extrabold ${rateChange > 0.005 ? 'bg-[#FFF1D6] text-[#A84F16]' : 'bg-[#DDF7F0] text-[#0F766E]'}`}>
+              {rateChange > 0.005 ? <TrendingUp className="h-4 w-4" /> : <ArrowDownRight className="h-4 w-4" />}
+              {weeklyDirection === 'Unchanged' ? 'Unchanged' : `${weeklyDirection} ${formatRateDelta(rateChange)} pts`} this week
             </div>
           </div>
           <p className="mt-4 flex items-center gap-2 text-sm font-bold text-[#475569]">
-            <span className="rounded-full bg-[#DDF7F0] px-2 py-1 text-xs text-[#0F766E]">Mood: Calm</span>
-            Dipped a little this week
+            <span className="rounded-full bg-[#DDF7F0] px-2 py-1 text-xs text-[#0F766E]">Current PMMS</span>
+            {weeklyDirection === 'Unchanged'
+              ? 'No weekly change'
+              : `${weeklyDirection} ${formatRateDelta(rateChange)} percentage point${Math.abs(rateChange) === 1 ? '' : 's'} this week`}
           </p>
 
           {depth !== 'short' && (
             <div className="mt-5 grid grid-cols-3 gap-2 border-t border-[#EDF1ED] pt-4">
               {[
-                ['1 week', 'Down 0.06%'],
-                ['1 month', 'Down 0.60%'],
-                ['1 year', 'Down 0.60%'],
-              ].map(([label, value]) => (
+                ['1 week', rateChange],
+                ['1 month', monthChange],
+                ['1 year', yearChange],
+              ].map(([label, change]) => (
                 <div key={label}>
                   <p className="text-[10px] font-bold uppercase text-[#64748B]">{label}</p>
-                  <p className="mt-1 text-sm font-extrabold text-[#0F766E]">{value}</p>
+                  <p className="mt-1 text-sm font-extrabold text-[#0F766E]">
+                    {typeof change !== 'number'
+                      ? 'Unavailable'
+                      : Math.abs(change) < 0.005
+                        ? 'Unchanged'
+                        : `${change > 0 ? 'Up' : 'Down'} ${formatRateDelta(change)} pts`}
+                  </p>
                 </div>
               ))}
               {depth === 'dirty' && (
@@ -182,7 +248,9 @@ export const HomeSummaryView: React.FC<Props> = ({
           {depth === 'short' && (
             <p className="mt-4 text-xs text-[#64748B]">
               <TrendingDown className="mr-1 inline h-3.5 w-3.5 text-[#2DB8A6]" />
-              Lower than a year ago: 7.44% then, {rate.toFixed(2)}% now
+              {yearAgoRate === undefined
+                ? 'Year-over-year comparison unavailable'
+                : `${yearChange && yearChange < 0 ? 'Lower' : yearChange && yearChange > 0 ? 'Higher' : 'Same'} than a year ago: ${yearAgoRate.toFixed(2)}% then, ${rate.toFixed(2)}% now`}
             </p>
           )}
         </div>
@@ -190,20 +258,20 @@ export const HomeSummaryView: React.FC<Props> = ({
         <div className="rounded-2xl border border-[#F1D9B7] bg-[#FFF6E7] p-5 sm:p-6">
           <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#A84F16]">Why it moved</p>
           <p className="mt-3 text-base font-bold leading-relaxed text-[#1E293B]">
-            Wholesale prices cooled, investors bought more mortgage bonds, and rates eased.
+            The latest PMMS observation is {weeklyDirection === 'Unchanged' ? 'unchanged' : `${weeklyDirection.toLowerCase()} ${formatRateDelta(rateChange)} percentage point${Math.abs(rateChange) === 1 ? '' : 's'}`} from the previous weekly survey. This card does not infer a causal market explanation.
           </p>
           {depth === 'short' ? (
             <div className="mt-5 border-t border-[#EED8B7] pt-4">
               <p className="text-[11px] font-extrabold uppercase text-[#64748B]">What it means in dollars</p>
-              <p className="mt-1 text-2xl font-black text-[#0F766E]">About $16/mo less</p>
+              <p className="mt-1 text-2xl font-black text-[#0F766E]">{weeklyComparison}</p>
               <p className="text-sm text-[#64748B]">on a $400K loan, compared with last week</p>
             </div>
           ) : (
             <div className="mt-5 grid grid-cols-2 gap-2">
               {[
-                ['Wholesale prices cooled', 'Inflation worry eased'],
-                ['Bond auction went well', 'Investors bought more bonds'],
-                ['Lender markup stayed wide', 'Room for rates to fall'],
+                ['Current survey', `${rate.toFixed(2)}% 30-year fixed`],
+                ['Previous survey', `${weekAgoRateValue.toFixed(2)}% 30-year fixed`],
+                ['Change', `${weeklyDirection === 'Unchanged' ? 'No change' : `${weeklyDirection} ${formatRateDelta(rateChange)} pts`}`],
               ].map(([cause, effect]) => (
                 <div key={cause} className="rounded-xl border border-[#ECDDC5] bg-white/80 p-3">
                   <p className="text-xs font-bold text-[#1E293B]">{cause}</p>
@@ -238,7 +306,13 @@ export const HomeSummaryView: React.FC<Props> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#0F766E]">The big picture</p>
-              <h2 className="mt-1 text-xl font-black text-[#1E293B]">Rates are 0.6% lower than a year ago</h2>
+              <h2 className="mt-1 text-xl font-black text-[#1E293B]">
+                {yearAgoRate === undefined
+                  ? 'Year-over-year rate comparison unavailable'
+                  : yearChange === undefined || Math.abs(yearChange) < 0.005
+                    ? 'Rates are unchanged from a year ago'
+                    : `Rates are ${formatRateDelta(yearChange)} pts ${yearChange < 0 ? 'lower' : 'higher'} than a year ago`}
+              </h2>
             </div>
             <div className="flex rounded-lg border border-[#DCE9E3] p-1">
               <button type="button" aria-pressed={paymentView === 'percent'} onClick={() => setPaymentView('percent')} className={`rounded-md px-3 py-1.5 text-xs font-bold ${paymentView === 'percent' ? 'bg-[#0F766E] text-white' : 'text-[#64748B]'}`}>% Rate</button>
